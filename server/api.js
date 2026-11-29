@@ -425,7 +425,7 @@ function clearFailedLogin(email) {
 // ==========================================
 apiRouter.post('/auth/register', authLimiter, (req, res) => {
   try {
-    const { fullName, email, password, board, grade, parentName, parentPin, referredByCode } = req.body;
+    const { fullName, email, password, board, grade, parentName, parentPin, referredByCode, accountType, schoolName } = req.body;
     if (!fullName || !email || !board || !grade) {
       return res.status(400).json({ success: false, error: 'Missing required registration fields.' });
     }
@@ -459,18 +459,19 @@ apiRouter.post('/auth/register', authLimiter, (req, res) => {
 
     const phoneFromEmail = cleanEmail.match(/(\d{10})@special49/);
     const phoneToSet = req.body.phone ? String(req.body.phone).trim() : (phoneFromEmail ? phoneFromEmail[1] : null);
-    // Role escalation prevention: public registration ALWAYS creates STUDENT accounts
-    const roleToSet = 'STUDENT';
+    // Role escalation prevention: public registration only permits STUDENT or TEACHER (never SUPER_ADMIN)
+    const roleToSet = String(accountType || '').toUpperCase() === 'TEACHER' ? 'TEACHER' : 'STUDENT';
+    const schoolToSet = schoolName ? String(schoolName).trim().slice(0, 120) : null;
 
     db.prepare(`
       INSERT INTO learners (
         id, email, fullName, phone, board, grade, parentName, parentPin,
-        role, isActive, quizzesCompletedCount, levelsCompletedCount,
+        role, schoolName, isActive, quizzesCompletedCount, levelsCompletedCount,
         classChangesUsedPremium, classChangesUsedPostExpiry, referralCode,
         referredBy, referralQualified, currentStreakDays, longestStreakDays,
         lastStudyDate, streakFreezesAvailable, coinBalance, passwordHash, passwordSalt,
         createdAt, updatedAt
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       learnerId,
       cleanEmail,
@@ -481,6 +482,7 @@ apiRouter.post('/auth/register', authLimiter, (req, res) => {
       parentName ? String(parentName).trim() : null,
       parentPin ? String(parentPin).trim() : '1234',
       roleToSet,
+      schoolToSet,
       1,
       0,
       0,

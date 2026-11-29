@@ -81,6 +81,8 @@ export class ApiClient {
     referredByCode?: string;
     planTier?: string;
     utrReference?: string;
+    accountType?: 'STUDENT' | 'TEACHER';
+    schoolName?: string;
   }): Promise<{ success: boolean; learner: Learner; token: string }> {
     return this.request('/auth/register', {
       method: 'POST',

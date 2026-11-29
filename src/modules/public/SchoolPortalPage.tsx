@@ -194,7 +194,9 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
             grade: 10,
             parentName: schoolName.trim() || 'School Administration',
             parentPin: '1234',
-            password: teacherPassword.trim()
+            password: teacherPassword.trim(),
+            accountType: 'TEACHER',
+            schoolName: schoolName.trim() || 'School Administration'
           });
         } catch (regErr: any) {
           const msg = String(regErr?.message || '');
@@ -936,6 +938,17 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
                       {authError && (
                         <p className="text-xs text-rose-600 font-semibold text-center">{authError}</p>
+                      )}
+
+                      {activationMessage && (
+                        <div className={`p-3 rounded-xl border text-xs font-semibold flex items-start space-x-2 ${
+                          activationMessage.type === 'success'
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                            : 'bg-rose-50 border-rose-200 text-rose-800'
+                        }`}>
+                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+                          <span>{activationMessage.text}</span>
+                        </div>
                       )}
                     </div>
                   </div>
