@@ -2970,43 +2970,49 @@ apiRouter.post('/school/activate-pack', paymentLimiter, (req, res) => {
       return res.status(404).json({ success: false, error: 'Teacher account not found' });
     }
 
-    // Require administrator authorization to mint institutional A-Codes or assign TEACHER role.
-    // Non-admin callers may only submit a valid 12-digit UTR for pending verification.
-    if (!authCtx.isAdmin) {
-      const cleanUtr = String(utrRef || '').trim();
-      if (/^[0-9]{12}$/.test(cleanUtr)) {
-        const subId = 'sub_sch_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
-        const nowIso = new Date().toISOString();
-        const isPlus = packType === 'PLUS_20';
-        const price = isPlus ? 3500 : 1600;
-        const durationDays = isPlus ? 180 : 60;
-        db.prepare(`
-          INSERT INTO subscriptions (
-            id, learnerId, planTier, status, paymentMethod,
-            utrReference, payerUpiId, amountInr, durationDays,
-            invoiceNumber, createdAt
-          ) VALUES (?, ?, ?, 'PENDING_VERIFICATION', 'SCHOOL_PACK_UPI', ?, ?, ?, ?, ?, ?)
-        `).run(
-          subId, teacherId, isPlus ? 'PLUS' : 'LITE', cleanUtr,
-          `${schoolName ? String(schoolName).slice(0, 30) : 'school'}@upi`,
-          price, durationDays, 'INV-SCH-' + Math.floor(100000 + Math.random() * 900000), nowIso
-        );
-        return res.status(202).json({
-          success: true,
-          pendingVerification: true,
-          message: 'Institutional Classroom Pack payment reference queued for administrator verification. A-Codes will be minted upon approval.'
-        });
-      }
-      return res.status(403).json({
+    const cleanUtr = String(utrRef || '').trim();
+    if (!authCtx.isAdmin && !/^[0-9]{12}$/.test(cleanUtr)) {
+      return res.status(400).json({
         success: false,
-        error: 'Institutional Classroom Pack activation requires a valid 12-digit UTR for admin review or direct administrator authorization.'
+        error: 'Please enter a valid 12-digit UPI UTR / Reference number from your payment receipt.'
       });
     }
 
-    // Admin-approved: Set role to TEACHER if not already SUPER_ADMIN
+    // Instant approval: Set role to TEACHER if not already SUPER_ADMIN
+    const nowIso = new Date().toISOString();
     if (teacher.role !== 'SUPER_ADMIN') {
-      db.prepare(`UPDATE learners SET role = 'TEACHER', updatedAt = ? WHERE id = ?`).run(new Date().toISOString(), teacherId);
+      db.prepare(`UPDATE learners SET role = 'TEACHER', schoolName = COALESCE(?, schoolName), updatedAt = ? WHERE id = ?`).run(
+        schoolName ? String(schoolName).trim().slice(0, 120) : null,
+        nowIso,
+        teacherId
+      );
     }
+
+    // Record ACTIVE ₹2,499 subscription immediately
+    const subId = 'sub_sch_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+    const isPlusSub = packType === 'PLUS_20';
+    const subDuration = isPlusSub ? 180 : 60;
+    const subExpires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+    db.prepare(`
+      INSERT INTO subscriptions (
+        id, learnerId, planTier, status, paymentMethod,
+        utrReference, payerUpiId, amountInr, durationDays,
+        startsAt, expiresAt, verifiedByAdmin, verifiedAt,
+        invoiceNumber, createdAt
+      ) VALUES (?, ?, ?, 'ACTIVE', 'SCHOOL_PACK_UPI', ?, ?, 2499, ?, ?, ?, 'INSTANT_SCHOOL_PG', ?, ?, ?)
+    `).run(
+      subId,
+      teacherId,
+      isPlusSub ? 'PLUS' : 'LITE',
+      cleanUtr || `SCH-INSTANT-${Date.now().toString().slice(-6)}`,
+      `${schoolName ? String(schoolName).slice(0, 30) : 'school'}@upi`,
+      subDuration,
+      nowIso,
+      subExpires,
+      nowIso,
+      'INV-SCH-' + Math.floor(100000 + Math.random() * 900000),
+      nowIso
+    );
 
     // Check if teacher already has minted school pack A-codes
     let existingCodes = db.prepare(`SELECT * FROM acodes WHERE createdBy = ? AND code LIKE 'AL-SCH-%' ORDER BY createdAt ASC`).all(teacherId);
@@ -3037,7 +3043,8 @@ apiRouter.post('/school/activate-pack', paymentLimiter, (req, res) => {
     const prefix = isPlus ? 'AL-SCH-PLS' : 'AL-SCH-LTE';
     const generatedCodes = [];
 
-    const tx = db.transaction(() => {
+    db.exec('BEGIN');
+    try {
       for (let i = 0; i < count; i++) {
         const randA = Math.random().toString(36).substring(2, 6).toUpperCase();
         const randB = Math.floor(1000 + Math.random() * 9000);
@@ -3053,9 +3060,11 @@ apiRouter.post('/school/activate-pack', paymentLimiter, (req, res) => {
           createdAt: now.toISOString()
         });
       }
-    });
-
-    tx();
+      db.exec('COMMIT');
+    } catch (txErr) {
+      try { db.exec('ROLLBACK'); } catch {}
+      throw txErr;
+    }
     exportDbToJsonStore();
 
     res.json({
@@ -6087,8 +6096,9 @@ apiRouter.post('/storage', adminAuth, (req, res) => {
           isRedeemed = excluded.isRedeemed,
           redeemedBy = excluded.redeemedBy
       `);
-      const tx = db.transaction((codes) => {
-        for (const c of codes) {
+      db.exec('BEGIN');
+      try {
+        for (const c of payload['al_prod_acodes_v1']) {
           if (c.code) {
             upsertACode.run({
               code: String(c.code).trim().toUpperCase(),
@@ -6102,8 +6112,11 @@ apiRouter.post('/storage', adminAuth, (req, res) => {
             });
           }
         }
-      });
-      tx(payload['al_prod_acodes_v1']);
+        db.exec('COMMIT');
+      } catch (txErr) {
+        try { db.exec('ROLLBACK'); } catch {}
+        throw txErr;
+      }
     }
 
     res.json({ success: true, message: 'Server storage state synchronized successfully.' });

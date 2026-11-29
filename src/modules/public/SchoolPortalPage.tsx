@@ -31,7 +31,8 @@ import {
   UserCheck,
   AlertCircle,
   LogOut,
-  Search
+  Search,
+  X
 } from 'lucide-react';
 
 interface SchoolPortalPageProps {
@@ -83,6 +84,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
   // 2-Step UPI PG Checkout States (Identical to Student Checkout)
   const [hasOpenedGateway, setHasOpenedGateway] = useState<boolean>(false);
+  const [showActivationModal, setShowActivationModal] = useState<boolean>(false);
   const [noticeLang, setNoticeLang] = useState<'EN' | 'HINGLISH'>('EN');
   const [customRef, setCustomRef] = useState<string>('');
   const [isActivating, setIsActivating] = useState<boolean>(false);
@@ -138,9 +140,10 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
     } catch {}
   }, [currentLearner]);
 
-  // Step 1: Open Secure UPI PG Gateway
+  // Step 1: Open Secure UPI PG Gateway & Show Activation Popup
   const handleOpenGateway = () => {
     setHasOpenedGateway(true);
+    setShowActivationModal(true);
     try {
       localStorage.setItem('al_school_gateway_opened', 'true');
     } catch {}
@@ -251,6 +254,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
         setServerAcodes(packRes.acodes);
         setIsTeacherDashboard(true);
         setIsTeacherActive(true);
+        setShowActivationModal(false);
         setActiveTab('ACODES');
         try {
           localStorage.setItem(`al_teacher_mode_${activeLearnerId}`, 'true');
@@ -457,15 +461,13 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
               ← Back to {isAuthenticated ? 'Dashboard' : 'Home'}
             </button>
             {!isTeacherDashboard ? (
-              <a
-                href={PaymentService.getSchoolGatewayUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setHasOpenedGateway(true)}
-                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black transition-all flex items-center space-x-1 shadow-sm"
+              <button
+                type="button"
+                onClick={handleOpenGateway}
+                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black transition-all flex items-center space-x-1 shadow-sm cursor-pointer"
               >
                 <span>Get School Pack (₹2,499) ↗</span>
-              </a>
+              </button>
             ) : (
               <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono font-bold flex items-center space-x-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -711,246 +713,36 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                 </div>
               </div>
 
-              {/* 2-STEP REAL UPI PG CHECKOUT & PAYMENT OK SCREEN (MATCHING STUDENT FLOW) */}
+              {/* SINGLE PAY BUTTON -> OPENS GATEWAY + INSTANT ACTIVATION POPUP */}
               <div className="border-t border-slate-200 pt-6 space-y-4">
-                <div className="flex items-center space-x-2 text-sm font-extrabold text-slate-900">
-                  <Sparkles className="w-4 h-4 text-amber-500" />
-                  <span>Instant Payment &amp; Automated Teacher Admin Activation Flow</span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {/* STEP 1: OPEN SECURE UPI PG GATEWAY */}
-                  <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-900 flex items-center space-x-1.5">
-                          <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center text-[11px] font-black">1</span>
-                          <span>Step 1: Open Secure Gateway</span>
-                        </span>
-                        <span className="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                          Official CIT UPI PG Gateway
-                        </span>
-                      </div>
-
-                      {/* Payment Return Notice with English & Hinglish Toggle */}
-                      <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-2 text-left">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center space-x-1.5 font-bold text-amber-900">
-                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-                            <span>Payment Return Notice</span>
-                          </div>
-                          <div className="flex bg-white rounded-lg p-0.5 text-[10px] font-bold border border-amber-200 shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => setNoticeLang('EN')}
-                              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'EN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-600 hover:text-slate-900'}`}
-                            >
-                              English
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setNoticeLang('HINGLISH')}
-                              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'HINGLISH' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-600 hover:text-slate-900'}`}
-                            >
-                              Hinglish
-                            </button>
-                          </div>
-                        </div>
-                        {noticeLang === 'EN' ? (
-                          <p className="text-[11px] leading-relaxed text-amber-900 font-medium">
-                            ⚠️ <strong>AFTER you have paid in UPI PG</strong>, instead of being stuck on that page, <strong>CLICK back and return here</strong>, otherwise we will forget your payment as we track payments and accounts by the pay now button click.
-                          </p>
-                        ) : (
-                          <p className="text-[11px] leading-relaxed text-amber-900 font-medium">
-                            ⚠️ <strong>UPI PG mein payment complete karne ke baad</strong>, wahan page par ruke rehne ke bajaye <strong>CLICK back karke yahan wapas aaiye</strong>, warna hum aapki payment bhool sakte hain kyunki hum payments aur accounts ko Pay Now button click ke through track karte hain.
-                          </p>
-                        )}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={handleOpenGateway}
-                        className="w-full py-4 px-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer transform hover:scale-[1.01]"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                        <span>BUY SCHOOL PACK (₹2,499) ↗</span>
-                      </button>
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                  <div className="space-y-1 text-center sm:text-left">
+                    <div className="flex items-center justify-center sm:justify-start space-x-2 text-sm font-extrabold text-slate-900">
+                      <Sparkles className="w-4 h-4 text-amber-500" />
+                      <span>Instant UPI Payment &amp; Immediate Teacher Dashboard Unlock</span>
                     </div>
-
-                    {/* Gateway Link Preview & Copy */}
-                    <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] font-mono text-slate-600 mt-2">
-                      <span className="truncate pr-2">{PaymentService.getSchoolGatewayUrl()}</span>
-                      <button
-                        type="button"
-                        onClick={handleCopyLink}
-                        className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-[10px] transition-colors flex items-center space-x-1 flex-shrink-0 cursor-pointer"
-                      >
-                        {copiedLink ? (
-                          <>
-                            <Check className="w-3 h-3 text-emerald-600" />
-                            <span className="text-emerald-700">Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3 h-3 text-slate-600" />
-                            <span>Copy Link</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
+                    <p className="text-xs text-slate-600">
+                      Click Pay Now to complete your ₹2,499 UPI payment. An activation popup will open automatically to unlock your {selectedPack === 'PLUS_20' ? '20 Plus' : '40 Lite'} A-Codes &amp; Wi-Fi Exam Portal instantly.
+                    </p>
                   </div>
 
-                  {/* STEP 2: PAYMENT OK SCREEN FOR TEACHER ADMIN ACCOUNT */}
-                  <div className="p-5 bg-slate-50 rounded-2xl border border-emerald-200 space-y-3 flex flex-col justify-between">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-900 flex items-center space-x-1.5">
-                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[11px] font-black">2</span>
-                          <span>{hasOpenedGateway ? 'Payment OK. Complete Activation:-' : 'Step 2: Instant Teacher Admin Activation'}</span>
-                        </span>
-                        <span className="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                          Zero Wait Time
-                        </span>
-                      </div>
+                  <div className="flex flex-col items-center sm:items-end space-y-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      onClick={handleOpenGateway}
+                      className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer transform hover:scale-[1.02]"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                      <span>BUY SCHOOL PACK (₹2,499) ↗</span>
+                    </button>
 
-                      {/* Student Account Warning if current session is a student */}
-                      {isAuthenticated && currentLearner?.role !== 'TEACHER' && currentLearner?.role !== 'SUPER_ADMIN' && (
-                        <div className="p-3.5 bg-amber-50 rounded-xl border border-amber-300 text-xs space-y-2">
-                          <div className="flex items-center space-x-1.5 text-amber-900 font-bold">
-                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-                            <span>Student Account Detected ({currentLearner?.fullName})</span>
-                          </div>
-                          <p className="text-[11px] text-amber-900 leading-relaxed">
-                            To prevent quiz answer tampering and protect classroom assessments, <strong>Teacher Admin accounts are strictly isolated from student learner accounts</strong>. Please set up your separate Educator account below.
-                          </p>
-                          <div className="flex items-center space-x-2 pt-1">
-                            <button
-                              type="button"
-                              onClick={() => logout()}
-                              className="px-3 py-1 bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold rounded-lg text-[10px] transition-colors cursor-pointer"
-                            >
-                              Sign Out of Student Account
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* If user is NOT a verified Teacher yet: Dedicated Educator Setup */}
-                      {(!isAuthenticated || (currentLearner && currentLearner.role !== 'TEACHER' && currentLearner.role !== 'SUPER_ADMIN')) ? (
-                        <div className="space-y-2.5 bg-white p-3.5 rounded-xl border border-slate-200">
-                          <div className="flex items-center space-x-2 text-xs font-bold text-slate-900">
-                            <UserCheck className="w-4 h-4 text-indigo-600" />
-                            <span>Setup Dedicated Teacher Admin Account</span>
-                          </div>
-                          <p className="text-[11px] text-slate-600">
-                            Create your official educator credentials to access the Teacher Dashboard, Wi-Fi Exam Builder, and distribute your {selectedPack === 'PLUS_20' ? '20' : '40'} A-Codes.
-                          </p>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <div>
-                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Teacher Name</label>
-                              <input
-                                type="text"
-                                placeholder="e.g. Mrs. Sunita Sharma"
-                                value={teacherName}
-                                onChange={e => setTeacherName(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">School Email</label>
-                              <input
-                                type="email"
-                                placeholder="teacher@dps-school.edu.in"
-                                value={teacherEmail}
-                                onChange={e => setTeacherEmail(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
-                              />
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <div>
-                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Account Password</label>
-                              <input
-                                type="password"
-                                placeholder="Choose login password"
-                                value={teacherPassword}
-                                onChange={e => setTeacherPassword(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">School / Center Name</label>
-                              <input
-                                type="text"
-                                placeholder="e.g. Delhi Public School"
-                                value={schoolName}
-                                onChange={e => setSchoolName(e.target.value)}
-                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs space-y-1">
-                          <div className="flex items-center space-x-1.5 text-emerald-800 font-bold">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                            <span>Verified Educator Account: {currentLearner?.fullName}</span>
-                          </div>
-                          <p className="text-[11px] text-emerald-700">
-                            Teacher Admin role confirmed ({currentLearner?.email}). Ready to unlock classroom license.
-                          </p>
-                        </div>
-                      )}
-
-                      <div>
-                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                          12-Digit UPI PG Reference / UTR *
-                        </label>
-                        <input
-                          type="text"
-                          maxLength={12}
-                          placeholder="Enter 12-digit UTR number from payment receipt"
-                          value={customRef}
-                          onChange={e => setCustomRef(e.target.value.replace(/[^0-9]/g, '').slice(0, 12))}
-                          className="w-full bg-white border border-slate-300 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400 font-mono focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="pt-2 space-y-2">
-                      <button
-                        type="button"
-                        onClick={handleActivateSchoolPack}
-                        disabled={isActivating}
-                        className="w-full py-4 px-4 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
-                      >
-                        {isActivating ? (
-                          <span>Activating Teacher Dashboard &amp; Minting Vouchers...</span>
-                        ) : (
-                          <>
-                            <Zap className="w-4 h-4 fill-slate-950" />
-                            <span>I Have Paid — Open Teacher Dashboard &amp; View {selectedPack === 'PLUS_20' ? '20' : '40'} A-Codes</span>
-                          </>
-                        )}
-                      </button>
-
-                      {authError && (
-                        <p className="text-xs text-rose-600 font-semibold text-center">{authError}</p>
-                      )}
-
-                      {activationMessage && (
-                        <div className={`p-3 rounded-xl border text-xs font-semibold flex items-start space-x-2 ${
-                          activationMessage.type === 'success'
-                            ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                            : 'bg-rose-50 border-rose-200 text-rose-800'
-                        }`}>
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
-                          <span>{activationMessage.text}</span>
-                        </div>
-                      )}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowActivationModal(true)}
+                      className="text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
+                    >
+                      Already Paid? Enter UTR &amp; Activate Instantly →
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1303,6 +1095,183 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
           />
         )}
       </div>
+
+      {/* POST-PAYMENT INSTANT ACTIVATION POPUP MODAL */}
+      {showActivationModal && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="max-w-lg w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8 space-y-4">
+            <button
+              type="button"
+              onClick={() => setShowActivationModal(false)}
+              className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer transition-colors"
+              aria-label="Close activation popup"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="space-y-1 pr-8">
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider">
+                <Zap className="w-3 h-3" />
+                <span>Instant Teacher Activation</span>
+              </span>
+              <h3 className="text-lg sm:text-xl font-black text-slate-900">
+                Payment OK. Activate Teacher Account:-
+              </h3>
+              <p className="text-xs text-slate-500">
+                Enter your 12-digit UPI UTR &amp; Teacher details below to unlock your <strong>{selectedPack === 'PLUS_20' ? '20 Plus' : '40 Lite'} A-Codes</strong> immediately.
+              </p>
+            </div>
+
+            {/* Payment Return Notice (English / Hinglish) */}
+            <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center space-x-1.5 font-bold text-amber-900">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>Payment Return Notice</span>
+                </div>
+                <div className="flex bg-white rounded-lg p-0.5 text-[10px] font-bold border border-amber-200 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setNoticeLang('EN')}
+                    className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'EN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-600 hover:text-slate-900'}`}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNoticeLang('HINGLISH')}
+                    className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'HINGLISH' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-600 hover:text-slate-900'}`}
+                  >
+                    Hinglish
+                  </button>
+                </div>
+              </div>
+              {noticeLang === 'EN' ? (
+                <p className="text-[11px] leading-relaxed text-amber-900 font-medium">
+                  ⚠️ <strong>AFTER you have paid in UPI PG</strong>, return to this popup and enter your 12-digit UTR below to unlock your Teacher Dashboard immediately.
+                </p>
+              ) : (
+                <p className="text-[11px] leading-relaxed text-amber-900 font-medium">
+                  ⚠️ <strong>UPI PG mein payment complete karne ke baad</strong>, is popup mein wapas aakar apna 12-digit UTR enter karein aur Teacher Dashboard turant unlock karein.
+                </p>
+              )}
+            </div>
+
+            {/* Teacher Account Setup (if not already a Teacher) */}
+            {(!isAuthenticated || (currentLearner && currentLearner.role !== 'TEACHER' && currentLearner.role !== 'SUPER_ADMIN')) ? (
+              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <div className="flex items-center space-x-2 text-xs font-bold text-slate-900">
+                  <UserCheck className="w-4 h-4 text-indigo-600" />
+                  <span>Teacher Admin Account Details</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Teacher Name *</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Mrs. Sunita Sharma"
+                      value={teacherName}
+                      onChange={e => setTeacherName(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-0.5">School Email *</label>
+                    <input
+                      type="email"
+                      placeholder="teacher@school.edu.in"
+                      value={teacherEmail}
+                      onChange={e => setTeacherEmail(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Password (min 6 chars) *</label>
+                    <input
+                      type="password"
+                      placeholder="Choose login password"
+                      value={teacherPassword}
+                      onChange={e => setTeacherPassword(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-0.5">School / Center Name</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Delhi Public School"
+                      value={schoolName}
+                      onChange={e => setSchoolName(e.target.value)}
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs space-y-1">
+                <div className="flex items-center space-x-1.5 text-emerald-800 font-bold">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>Verified Educator Account: {currentLearner?.fullName}</span>
+                </div>
+                <p className="text-[11px] text-emerald-700">
+                  Logged in as {currentLearner?.email}. Ready to unlock your A-Codes immediately.
+                </p>
+              </div>
+            )}
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                12-Digit UPI PG Reference / UTR *
+              </label>
+              <input
+                type="text"
+                maxLength={12}
+                placeholder="Enter 12-digit UTR number from payment receipt"
+                value={customRef}
+                onChange={e => setCustomRef(e.target.value.replace(/[^0-9]/g, '').slice(0, 12))}
+                className="w-full bg-slate-50 border border-slate-300 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 font-mono focus:outline-none"
+              />
+            </div>
+
+            {authError && (
+              <p className="text-xs text-rose-600 font-semibold text-center bg-rose-50 p-2.5 rounded-xl border border-rose-200">
+                {authError}
+              </p>
+            )}
+
+            <button
+              type="button"
+              onClick={handleActivateSchoolPack}
+              disabled={isActivating}
+              className="w-full py-3.5 px-4 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm rounded-2xl shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+            >
+              {isActivating ? (
+                <span>Activating Teacher Dashboard &amp; Minting Vouchers...</span>
+              ) : (
+                <>
+                  <Zap className="w-4 h-4 fill-slate-950" />
+                  <span>Activate Teacher Dashboard &amp; Unlock {selectedPack === 'PLUS_20' ? '20' : '40'} A-Codes</span>
+                </>
+              )}
+            </button>
+
+            <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+              <span>Need to reopen gateway?</span>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="text-indigo-600 font-bold hover:underline cursor-pointer"
+              >
+                {copiedLink ? 'Gateway Link Copied!' : 'Copy UPI PG Link'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
