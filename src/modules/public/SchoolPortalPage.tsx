@@ -4,7 +4,9 @@ import { ApiClient } from '../../core/api/apiClient';
 import { StorageRLSLayer } from '../../core/storage/StorageRLSLayer';
 import { PaymentService } from '../../services/paymentService';
 import { WhatsDifferentFromChatGPT } from '../shared/WhatsDifferentFromChatGPT';
+import { TeacherWifiTestManager } from './TeacherWifiTestManager';
 import {
+  Wifi,
   GraduationCap,
   School,
   CheckCircle2,
@@ -70,7 +72,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
-  const [activeTab, setActiveTab] = useState<'OFFER' | 'TRACKER' | 'WEAK_POINTS' | 'ACODES'>('OFFER');
+  const [activeTab, setActiveTab] = useState<'OFFER' | 'TRACKER' | 'WEAK_POINTS' | 'ACODES' | 'WIFI_TESTS'>('OFFER');
 
   // Teacher Dashboard Activation State
   const [isTeacherDashboard, setIsTeacherDashboard] = useState<boolean>(false);
@@ -579,6 +581,17 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                   <TrendingDown className="w-4 h-4" />
                   <span>🎯 Conceptual Weak Points</span>
                 </button>
+                <button
+                  onClick={() => setActiveTab('WIFI_TESTS')}
+                  className={`px-5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center space-x-2 ${
+                    activeTab === 'WIFI_TESTS'
+                      ? 'bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-black shadow-lg shadow-emerald-500/30'
+                      : 'bg-white border border-[#E0E0E0] text-[#424242] hover:text-[#212121]'
+                  }`}
+                >
+                  <Wifi className="w-4 h-4" />
+                  <span>🏫 School Wi-Fi Tests</span>
+                </button>
               </>
             )}
           </div>
@@ -691,7 +704,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                     {selectedPack === 'PLUS_20' ? 'Only ~₹124.95 / student (6 mo)' : 'Only ~₹62.47 / student (2 mo)'}
                   </span>
                   <div className="pt-2 text-[10px] text-[#616161] font-medium">
-                    Includes Teacher Dashboard, Live Quiz Tracker, Weak Points Diagnostics &amp; {selectedPack === 'PLUS_20' ? '20' : '40'} Student Vouchers.
+                    Includes Teacher Dashboard, <strong>In-School Wi-Fi Digital Tests</strong>, Live Quiz Tracker, Weak Points Diagnostics &amp; {selectedPack === 'PLUS_20' ? '20' : '40'} Student Vouchers.
                   </div>
                 </div>
               </div>
@@ -1267,6 +1280,14 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
               ))}
             </div>
           </div>
+        )}
+
+        {/* TAB 4: IN-SCHOOL SAME WI-FI DIGITAL TESTS (ONLY FOR VERIFIED TEACHER ACCOUNTS) */}
+        {activeTab === 'WIFI_TESTS' && isTeacherDashboard && currentLearner && (
+          <TeacherWifiTestManager
+            teacherId={currentLearner.id}
+            schoolName={schoolName || (currentLearner as any).schoolName || ''}
+          />
         )}
       </div>
     </div>

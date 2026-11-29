@@ -27,6 +27,7 @@ import { HallOfFamePage } from './modules/public/HallOfFamePage';
 import { InnovativeEdtechPage } from './modules/public/InnovativeEdtechPage';
 import { BlogPage } from './modules/public/BlogPage';
 import { DownloadsPage } from './modules/public/DownloadsPage';
+import { SchoolTestRunner } from './modules/public/SchoolTestRunner';
 import { NotFoundPika } from './modules/public/NotFoundPika';
 import { AccountDeletionPage } from './modules/public/AccountDeletionPage';
 import { SchoolPortalPage } from './modules/public/SchoolPortalPage';
@@ -216,6 +217,7 @@ function resolveRouteFromPath(path: string, isAuth: boolean): RouteResolution {
   if (p === '/sitemap' || p === '/sitemap.html') return { route: 'SITEMAP' };
   if (p === '/blog' || p.startsWith('/blog/') || p === '/changelog' || p === '/updates') return { route: 'BLOG' };
   if (p === '/downloads' || p === '/download') return { route: 'DOWNLOADS' };
+  if (p === '/school-test' || p === '/join-test' || p === '/class-test') return { route: 'SCHOOL_TEST' };
   
   // Dedicated Curriculum Board Routes with Sample Questions & Free Signup
   if (p === '/curriculum/cbse' || p === '/cbse') return { route: 'CURRICULUM_CBSE' };
@@ -274,6 +276,7 @@ function getPathForRoute(route: string): string {
     case 'INNOVATIVE_EDTECH': return '/most-innovative-edtech';
     case 'BLOG': return '/blog';
     case 'DOWNLOADS': return '/downloads';
+    case 'SCHOOL_TEST': return '/school-test';
     case 'SITEMAP': return '/sitemap';
     case 'VERIFY_CERTIFICATE': return '/verify';
     case 'DASHBOARD': return '/';
@@ -776,7 +779,32 @@ export const App: React.FC = () => {
                                 </span>
                               </div>
                               <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
-                                Institutional pack with 40 Lite or 20 Plus A-Codes
+                                40 Lite / 20 Plus A-Codes + Live Wi-Fi Class Tests
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              setActiveDropdown(null);
+                              navigateTo('SCHOOL_TEST');
+                            }}
+                            className="w-full flex items-start space-x-3 p-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors group cursor-pointer"
+                          >
+                            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-indigo-50 border border-indigo-200 text-indigo-600 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
+                              <Zap className="w-4 h-4" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between">
+                                <p className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                                  Join School Test (PIN)
+                                </p>
+                                <span className="text-[9px] font-black bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded border border-indigo-300">
+                                  WI-FI
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                                Enter 6-digit classroom PIN on school Wi-Fi
                               </p>
                             </div>
                           </button>
@@ -1736,6 +1764,11 @@ export const App: React.FC = () => {
             <DownloadsPage
               onBack={() => navigateTo(isAuthenticated ? 'DASHBOARD' : 'HOME')}
               onOpenWebApp={() => navigateTo(isAuthenticated ? 'DASHBOARD' : 'HOME')}
+            />
+          )}
+          {currentRoute === 'SCHOOL_TEST' && (
+            <SchoolTestRunner
+              onBack={() => navigateTo(isAuthenticated ? 'DASHBOARD' : 'HOME')}
             />
           )}
           {currentRoute === 'SITEMAP' && (

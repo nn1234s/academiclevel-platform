@@ -290,6 +290,41 @@ export function initDatabaseSchema() {
     );
     CREATE INDEX IF NOT EXISTS idx_qb_lookup ON question_bank(board, grade, subjectId, levelNode);
 
+    CREATE TABLE IF NOT EXISTS school_tests (
+      id TEXT PRIMARY KEY,
+      teacherId TEXT NOT NULL,
+      teacherName TEXT NOT NULL,
+      schoolName TEXT,
+      title TEXT NOT NULL,
+      grade INTEGER NOT NULL,
+      subject TEXT NOT NULL,
+      durationMinutes INTEGER NOT NULL DEFAULT 20,
+      pinCode TEXT UNIQUE NOT NULL,
+      networkIp TEXT NOT NULL,
+      requireSameWifi INTEGER NOT NULL DEFAULT 1,
+      status TEXT NOT NULL DEFAULT 'LIVE',
+      questionsJson TEXT NOT NULL,
+      createdAt TEXT NOT NULL,
+      endedAt TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_st_teacher ON school_tests(teacherId);
+    CREATE INDEX IF NOT EXISTS idx_st_pin ON school_tests(pinCode);
+
+    CREATE TABLE IF NOT EXISTS school_test_submissions (
+      id TEXT PRIMARY KEY,
+      testId TEXT NOT NULL,
+      studentId TEXT,
+      studentName TEXT NOT NULL,
+      rollNumber TEXT,
+      studentNetworkIp TEXT NOT NULL,
+      answersJson TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      maxScore INTEGER NOT NULL,
+      accuracy REAL NOT NULL,
+      submittedAt TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_sts_test ON school_test_submissions(testId);
+
     CREATE TABLE IF NOT EXISTS weekly_challenges (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,

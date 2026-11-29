@@ -3100,6 +3100,403 @@ apiRouter.get('/school/pack-status/:teacherId', (req, res) => {
 });
 
 // ==========================================
+// In-School Same-WiFi Digital Tests (Teacher ₹2,499 Pack)
+// ==========================================
+function normalizeNetworkIp(rawIp) {
+  let ip = String(rawIp || '').trim();
+  if (ip.startsWith('::ffff:')) ip = ip.slice(7);
+  if (ip === '::1' || ip === '0:0:0:0:0:0:0:1') ip = '127.0.0.1';
+  return ip || '127.0.0.1';
+}
+
+function isTeacherAuthorized(teacherId) {
+  const user = db.prepare('SELECT id, fullName, role, schoolName FROM learners WHERE id = ?').get(teacherId);
+  if (!user) return { ok: false, error: 'Teacher account not found.' };
+  if (user.role !== 'TEACHER' && user.role !== 'SUPER_ADMIN') {
+    return { ok: false, error: 'Only verified Teacher accounts can create School Wi-Fi Tests.' };
+  }
+  return { ok: true, user };
+}
+
+apiRouter.get('/school-tests/bank-questions', (req, res) => {
+  try {
+    const grade = Number(req.query.grade || 10);
+    const subject = String(req.query.subject || '').trim().toUpperCase();
+    const limit = Math.min(30, Math.max(1, Number(req.query.limit || 10)));
+
+    let rows = [];
+    if (subject) {
+      rows = db.prepare(`
+        SELECT id, text, optionsJson, correctIndex, explanation, subjectId, topicTag
+        FROM question_bank
+        WHERE grade = ? AND UPPER(subjectId) LIKE ?
+        ORDER BY RANDOM()
+        LIMIT ?
+      `).all(grade, `%${subject}%`, limit);
+    }
+    if (rows.length === 0) {
+      rows = db.prepare(`
+        SELECT id, text, optionsJson, correctIndex, explanation, subjectId, topicTag
+        FROM question_bank
+        WHERE grade = ?
+        ORDER BY RANDOM()
+        LIMIT ?
+      `).all(grade, limit);
+    }
+
+    const questions = rows.map(r => {
+      let options = [];
+      try { options = JSON.parse(r.optionsJson || '[]'); } catch {}
+      return {
+        id: r.id,
+        text: r.text,
+        options,
+        correctIndex: Number(r.correctIndex || 0),
+        explanation: r.explanation || '',
+        marks: 1
+      };
+    });
+
+    res.json({ success: true, questions });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/school-tests/create', (req, res) => {
+  try {
+    const {
+      teacherId,
+      title,
+      grade = 10,
+      subject = 'SCIENCE',
+      durationMinutes = 20,
+      requireSameWifi = true,
+      questions = [],
+      schoolName = ''
+    } = req.body || {};
+
+    if (!teacherId) return res.status(400).json({ success: false, error: 'teacherId is required' });
+    if (!requireSessionOrAdmin(req, res, teacherId)) return;
+
+    const authCheck = isTeacherAuthorized(teacherId);
+    if (!authCheck.ok) return res.status(403).json({ success: false, error: authCheck.error });
+
+    if (!title || !String(title).trim()) {
+      return res.status(400).json({ success: false, error: 'Test title is required.' });
+    }
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return res.status(400).json({ success: false, error: 'Please add at least 1 question.' });
+    }
+
+    const sanitizedQuestions = questions.map((q, idx) => ({
+      id: q.id || `q_${Date.now()}_${idx}`,
+      text: String(q.text || '').trim(),
+      options: Array.isArray(q.options) ? q.options.map(o => String(o || '').trim()) : [],
+      correctIndex: Number(q.correctIndex || 0),
+      explanation: String(q.explanation || '').trim(),
+      marks: Math.max(1, Number(q.marks || 1))
+    })).filter(q => q.text && q.options.length >= 2);
+
+    if (sanitizedQuestions.length === 0) {
+      return res.status(400).json({ success: false, error: 'Questions must have text and at least 2 options.' });
+    }
+
+    // Generate unique 6-digit PIN
+    let pinCode = '';
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const candidate = String(Math.floor(100000 + Math.random() * 900000));
+      const existing = db.prepare('SELECT id FROM school_tests WHERE pinCode = ?').get(candidate);
+      if (!existing) {
+        pinCode = candidate;
+        break;
+      }
+    }
+    if (!pinCode) pinCode = String(Date.now()).slice(-6);
+
+    const id = `st_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const networkIp = normalizeNetworkIp(getClientIp(req));
+    const nowIso = new Date().toISOString();
+
+    db.prepare(`
+      INSERT INTO school_tests (
+        id, teacherId, teacherName, schoolName, title, grade, subject,
+        durationMinutes, pinCode, networkIp, requireSameWifi, status, questionsJson, createdAt
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'LIVE', ?, ?)
+    `).run(
+      id,
+      teacherId,
+      authCheck.user.fullName,
+      schoolName || authCheck.user.schoolName || '',
+      String(title).trim(),
+      Number(grade),
+      String(subject).trim().toUpperCase(),
+      Math.max(5, Math.min(180, Number(durationMinutes))),
+      pinCode,
+      networkIp,
+      requireSameWifi ? 1 : 0,
+      JSON.stringify(sanitizedQuestions),
+      nowIso
+    );
+
+    res.json({
+      success: true,
+      test: {
+        id,
+        title: String(title).trim(),
+        grade: Number(grade),
+        subject: String(subject).trim().toUpperCase(),
+        durationMinutes: Math.max(5, Math.min(180, Number(durationMinutes))),
+        pinCode,
+        networkIp,
+        requireSameWifi: Boolean(requireSameWifi),
+        status: 'LIVE',
+        questionCount: sanitizedQuestions.length,
+        createdAt: nowIso
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.get('/school-tests/teacher/:teacherId', (req, res) => {
+  try {
+    const { teacherId } = req.params;
+    if (!teacherId) return res.status(400).json({ success: false, error: 'teacherId is required' });
+    if (!requireSessionOrAdmin(req, res, teacherId)) return;
+
+    const currentIp = normalizeNetworkIp(getClientIp(req));
+    const rows = db.prepare(`
+      SELECT st.*,
+        (SELECT COUNT(*) FROM school_test_submissions s WHERE s.testId = st.id) as submissionCount
+      FROM school_tests st
+      WHERE st.teacherId = ?
+      ORDER BY st.createdAt DESC
+    `).all(teacherId);
+
+    const tests = rows.map(r => {
+      let qCount = 0;
+      try { qCount = JSON.parse(r.questionsJson || '[]').length; } catch {}
+      return {
+        id: r.id,
+        title: r.title,
+        grade: r.grade,
+        subject: r.subject,
+        durationMinutes: r.durationMinutes,
+        pinCode: r.pinCode,
+        networkIp: r.networkIp,
+        requireSameWifi: Boolean(r.requireSameWifi),
+        status: r.status,
+        questionCount: qCount,
+        submissionCount: Number(r.submissionCount || 0),
+        createdAt: r.createdAt,
+        endedAt: r.endedAt
+      };
+    });
+
+    res.json({ success: true, currentIp, tests });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/school-tests/:testId/toggle', (req, res) => {
+  try {
+    const { testId } = req.params;
+    const { action = 'END' } = req.body || {};
+    const test = db.prepare('SELECT * FROM school_tests WHERE id = ?').get(testId);
+    if (!test) return res.status(404).json({ success: false, error: 'School test not found' });
+    if (!requireSessionOrAdmin(req, res, test.teacherId)) return;
+
+    if (action === 'RELOCK_WIFI') {
+      const newIp = normalizeNetworkIp(getClientIp(req));
+      db.prepare('UPDATE school_tests SET networkIp = ? WHERE id = ?').run(newIp, testId);
+      return res.json({ success: true, networkIp: newIp, message: `Test re-locked to current school Wi-Fi (${newIp}).` });
+    } else if (action === 'REOPEN') {
+      const newIp = normalizeNetworkIp(getClientIp(req));
+      db.prepare("UPDATE school_tests SET status = 'LIVE', endedAt = NULL, networkIp = ? WHERE id = ?").run(newIp, testId);
+      return res.json({ success: true, status: 'LIVE', networkIp: newIp });
+    } else {
+      const nowIso = new Date().toISOString();
+      db.prepare("UPDATE school_tests SET status = 'ENDED', endedAt = ? WHERE id = ?").run(nowIso, testId);
+      return res.json({ success: true, status: 'ENDED', endedAt: nowIso });
+    }
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.get('/school-tests/:testId/results', (req, res) => {
+  try {
+    const { testId } = req.params;
+    const test = db.prepare('SELECT * FROM school_tests WHERE id = ?').get(testId);
+    if (!test) return res.status(404).json({ success: false, error: 'School test not found' });
+    if (!requireSessionOrAdmin(req, res, test.teacherId)) return;
+
+    const submissions = db.prepare(`
+      SELECT id, studentId, studentName, rollNumber, studentNetworkIp, score, maxScore, accuracy, submittedAt
+      FROM school_test_submissions
+      WHERE testId = ?
+      ORDER BY score DESC, submittedAt ASC
+    `).all(testId);
+
+    res.json({
+      success: true,
+      test: {
+        id: test.id,
+        title: test.title,
+        grade: test.grade,
+        subject: test.subject,
+        pinCode: test.pinCode,
+        status: test.status,
+        networkIp: test.networkIp
+      },
+      submissions
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/school-tests/join', (req, res) => {
+  try {
+    const { pinCode } = req.body || {};
+    const cleanPin = String(pinCode || '').trim();
+    if (!cleanPin) return res.status(400).json({ success: false, error: 'Please enter the 6-digit Classroom PIN.' });
+
+    const test = db.prepare('SELECT * FROM school_tests WHERE pinCode = ?').get(cleanPin);
+    if (!test) {
+      return res.status(404).json({ success: false, error: 'Invalid Classroom PIN. Check with your teacher and try again.' });
+    }
+    if (test.status !== 'LIVE') {
+      return res.status(403).json({ success: false, error: 'This school test session has already ended.' });
+    }
+
+    const studentIp = normalizeNetworkIp(getClientIp(req));
+    if (test.requireSameWifi === 1 && studentIp !== test.networkIp) {
+      return res.status(403).json({
+        success: false,
+        wifiMismatch: true,
+        error: `Access Denied — Same School Wi-Fi Required. Your device IP (${studentIp}) does not match your teacher's classroom Wi-Fi (${test.networkIp}). Connect to your school Wi-Fi and try again.`
+      });
+    }
+
+    let rawQuestions = [];
+    try { rawQuestions = JSON.parse(test.questionsJson || '[]'); } catch {}
+
+    // Strip answers before sending to student client
+    const safeQuestions = rawQuestions.map(q => ({
+      id: q.id,
+      text: q.text,
+      options: q.options,
+      marks: q.marks || 1
+    }));
+
+    res.json({
+      success: true,
+      wifiVerified: true,
+      studentIp,
+      test: {
+        id: test.id,
+        title: test.title,
+        teacherName: test.teacherName,
+        schoolName: test.schoolName,
+        grade: test.grade,
+        subject: test.subject,
+        durationMinutes: test.durationMinutes,
+        pinCode: test.pinCode,
+        requireSameWifi: Boolean(test.requireSameWifi),
+        questions: safeQuestions
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/school-tests/:testId/submit', (req, res) => {
+  try {
+    const { testId } = req.params;
+    const { studentId = null, studentName, rollNumber = '', answers = {} } = req.body || {};
+
+    if (!studentName || !String(studentName).trim()) {
+      return res.status(400).json({ success: false, error: 'Student name is required.' });
+    }
+
+    const test = db.prepare('SELECT * FROM school_tests WHERE id = ?').get(testId);
+    if (!test) return res.status(404).json({ success: false, error: 'Test not found.' });
+    if (test.status !== 'LIVE') {
+      return res.status(403).json({ success: false, error: 'This test session is closed and no longer accepting submissions.' });
+    }
+
+    const studentIp = normalizeNetworkIp(getClientIp(req));
+    if (test.requireSameWifi === 1 && studentIp !== test.networkIp) {
+      return res.status(403).json({
+        success: false,
+        error: `Submission blocked: Device network (${studentIp}) does not match school Wi-Fi (${test.networkIp}).`
+      });
+    }
+
+    let questions = [];
+    try { questions = JSON.parse(test.questionsJson || '[]'); } catch {}
+
+    let score = 0;
+    let maxScore = 0;
+    const breakdown = questions.map(q => {
+      const marks = Number(q.marks || 1);
+      maxScore += marks;
+      const chosenIdx = answers && answers[q.id] !== undefined ? Number(answers[q.id]) : -1;
+      const isCorrect = chosenIdx === Number(q.correctIndex);
+      if (isCorrect) score += marks;
+      return {
+        id: q.id,
+        text: q.text,
+        options: q.options,
+        chosenIndex: chosenIdx,
+        correctIndex: Number(q.correctIndex),
+        isCorrect,
+        explanation: q.explanation || ''
+      };
+    });
+
+    const accuracy = maxScore > 0 ? Math.round((score / maxScore) * 1000) / 10 : 0;
+    const subId = `sts_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const nowIso = new Date().toISOString();
+
+    db.prepare(`
+      INSERT INTO school_test_submissions (
+        id, testId, studentId, studentName, rollNumber, studentNetworkIp,
+        answersJson, score, maxScore, accuracy, submittedAt
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      subId,
+      testId,
+      studentId ? String(studentId) : null,
+      String(studentName).trim(),
+      String(rollNumber || '').trim(),
+      studentIp,
+      JSON.stringify(answers || {}),
+      score,
+      maxScore,
+      accuracy,
+      nowIso
+    );
+
+    res.json({
+      success: true,
+      submissionId: subId,
+      score,
+      maxScore,
+      accuracy,
+      breakdown
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ==========================================
 // StudentPacks — Real-Time Peer & Messaging Engine
 // ==========================================
 apiRouter.get('/student-packs/peers', (req, res) => {

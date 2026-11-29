@@ -709,6 +709,93 @@ export class ApiClient {
   }
 
   // ==========================================
+  // In-School Same-WiFi Digital Tests
+  // ==========================================
+  public static async getSchoolTestBankQuestions(grade: number, subject: string, limit: number = 10): Promise<{
+    success: boolean;
+    questions: Array<{ id: string; text: string; options: string[]; correctIndex: number; explanation?: string; marks?: number }>;
+  }> {
+    return this.request(`/school-tests/bank-questions?grade=${grade}&subject=${encodeURIComponent(subject)}&limit=${limit}`);
+  }
+
+  public static async createSchoolTest(params: {
+    teacherId: string;
+    title: string;
+    grade: number;
+    subject: string;
+    durationMinutes: number;
+    requireSameWifi: boolean;
+    questions: Array<{ id?: string; text: string; options: string[]; correctIndex: number; explanation?: string; marks?: number }>;
+    schoolName?: string;
+  }): Promise<{ success: boolean; test?: any; error?: string }> {
+    return this.request('/school-tests/create', {
+      method: 'POST',
+      body: JSON.stringify(params)
+    });
+  }
+
+  public static async getTeacherSchoolTests(teacherId: string): Promise<{
+    success: boolean;
+    currentIp: string;
+    tests: any[];
+  }> {
+    return this.request(`/school-tests/teacher/${encodeURIComponent(teacherId)}`);
+  }
+
+  public static async toggleSchoolTest(testId: string, action: 'END' | 'REOPEN' | 'RELOCK_WIFI'): Promise<{
+    success: boolean;
+    status?: string;
+    networkIp?: string;
+    message?: string;
+  }> {
+    return this.request(`/school-tests/${encodeURIComponent(testId)}/toggle`, {
+      method: 'POST',
+      body: JSON.stringify({ action })
+    });
+  }
+
+  public static async getSchoolTestResults(testId: string): Promise<{
+    success: boolean;
+    test?: any;
+    submissions: any[];
+  }> {
+    return this.request(`/school-tests/${encodeURIComponent(testId)}/results`);
+  }
+
+  public static async joinSchoolTestByPin(pinCode: string): Promise<{
+    success: boolean;
+    wifiVerified?: boolean;
+    studentIp?: string;
+    test?: any;
+    error?: string;
+    wifiMismatch?: boolean;
+  }> {
+    return this.request('/school-tests/join', {
+      method: 'POST',
+      body: JSON.stringify({ pinCode })
+    });
+  }
+
+  public static async submitSchoolTest(testId: string, params: {
+    studentId?: string | null;
+    studentName: string;
+    rollNumber?: string;
+    answers: Record<string, number>;
+  }): Promise<{
+    success: boolean;
+    score?: number;
+    maxScore?: number;
+    accuracy?: number;
+    breakdown?: any[];
+    error?: string;
+  }> {
+    return this.request(`/school-tests/${encodeURIComponent(testId)}/submit`, {
+      method: 'POST',
+      body: JSON.stringify(params)
+    });
+  }
+
+  // ==========================================
   // Student Mailbox & Quiz Diagnostic Reports
   // ==========================================
   public static async getMailboxMessages(learnerId: string): Promise<{ success: boolean; messages: MailboxMessage[] }> {

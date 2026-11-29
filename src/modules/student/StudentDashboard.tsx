@@ -43,6 +43,7 @@ import {
   Mail,
   Printer,
   Swords,
+  Wifi,
   Share2
 } from 'lucide-react';
 import { StudentMailboxModal } from './StudentMailboxModal';
@@ -1024,6 +1025,25 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           <div>
             <p className="text-xs font-bold text-slate-900 leading-snug">{isHinglish ? 'Scholar Leagues 🏆' : 'Scholar Leagues 🏆'}</p>
             <span className="text-[10px] text-slate-500 block mt-0.5">{isHinglish ? 'Weekly ranking aur promotion' : 'Weekly Tier Promotion'}</span>
+          </div>
+        </button>
+
+        {/* School Live Wi-Fi Test (PIN) */}
+        <button
+          onClick={() => onNavigate('SCHOOL_TEST')}
+          className="bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-3.5 sm:p-4 text-left transition-all group shadow-xs cursor-pointer active:scale-[0.98] flex flex-col justify-between"
+        >
+          <div className="flex items-start justify-between gap-1.5 mb-2">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+              <Wifi className="w-4 h-4 sm:w-5 sm:h-5" />
+            </div>
+            <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[9px] font-black rounded-full uppercase tracking-wider shrink-0">
+              {isHinglish ? 'School PIN' : 'School PIN'}
+            </span>
+          </div>
+          <div>
+            <p className="text-xs font-bold text-slate-900 leading-snug">{isHinglish ? 'School Wi-Fi Test 🏫' : 'School Wi-Fi Test 🏫'}</p>
+            <span className="text-[10px] text-slate-500 block mt-0.5">{isHinglish ? 'Teacher PIN se class exam dein' : 'Join Live Exam via PIN'}</span>
           </div>
         </button>
 
