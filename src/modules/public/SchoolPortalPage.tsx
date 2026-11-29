@@ -428,20 +428,20 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   return (
     <div className="min-h-screen bg-[#EEEEEE] text-slate-100 pb-20 selection:bg-amber-500 selection:text-slate-950">
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-[#E0E0E0] px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 py-3.5 shadow-2xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div
             onClick={() => onNavigate(isAuthenticated ? 'DASHBOARD' : 'HOME')}
             className="flex items-center space-x-2.5 cursor-pointer group"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-slate-950 font-black text-sm shadow-md">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white font-black text-sm shadow-md">
               AL
             </div>
             <div>
-              <span className="font-extrabold text-sm tracking-tight text-[#212121] block leading-none">
+              <span className="font-extrabold text-sm tracking-tight text-slate-900 block leading-none">
                 AcademicLevel
               </span>
-              <span className="text-[10px] text-amber-400 font-semibold">
+              <span className="text-[10px] text-indigo-600 font-bold">
                 {isTeacherDashboard ? 'Teacher Admin Dashboard' : 'Institutional School Portal'}
               </span>
             </div>
@@ -450,7 +450,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
           <div className="flex items-center space-x-3 text-xs font-bold">
             <button
               onClick={() => onNavigate(isAuthenticated ? 'DASHBOARD' : 'HOME')}
-              className="px-3.5 py-1.5 rounded-xl bg-[#F5F5F5] hover:bg-slate-700 text-slate-200 transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
             >
               ← Back to {isAuthenticated ? 'Dashboard' : 'Home'}
             </button>
@@ -460,13 +460,13 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setHasOpenedGateway(true)}
-                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black transition-all flex items-center space-x-1 shadow-md shadow-amber-950/40"
+                className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black transition-all flex items-center space-x-1 shadow-sm"
               >
                 <span>Get School Pack (₹2,499) ↗</span>
               </a>
             ) : (
-              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-bold flex items-center space-x-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#00796B]" />
+              <span className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono font-bold flex items-center space-x-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Verified Teacher Admin</span>
               </span>
             )}
@@ -475,29 +475,29 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
       </header>
 
       {/* Top Banner / Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-indigo-950/60 via-slate-950 to-slate-950 border-b border-indigo-900/30 pt-10 pb-12 px-4 sm:px-8">
+      <div className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 border-b border-indigo-900/40 pt-10 pb-12 px-4 sm:px-8 text-white">
         <div className="max-w-5xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold shadow-lg shadow-amber-950/30">
-            <School className="w-4 h-4 text-amber-400" />
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold shadow-md">
+            <School className="w-4 h-4 text-amber-300" />
             <span>{isTeacherDashboard ? 'TEACHER ADMIN DASHBOARD' : 'ACADEMICLEVEL FOR SCHOOLS & EDUCATORS'}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-black text-[#212121] tracking-tight leading-tight max-w-4xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto">
             {isTeacherDashboard ? (
               <>
-                Classroom Vouchers &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">Teacher Portal</span>
+                Classroom Vouchers &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">Teacher Portal</span>
               </>
             ) : (
               <>
-                Institutional Classroom Pack • <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500">₹2,499 Flat</span>
+                Institutional Classroom Pack • <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">₹2,499 Flat</span>
               </>
             )}
           </h1>
 
-          <p className="text-sm sm:text-base text-[#424242] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
             {isTeacherDashboard
-              ? `Manage your classroom voucher keys, track live student quiz performance, and identify conceptual bottlenecks across Class 10.`
-              : `Equip your entire classroom with 40 Lite (60 Days) or 20 Plus (180 Days) A-Codes, live quiz tracking, and automated conceptual weak point diagnostics.`}
+              ? `Manage your classroom voucher keys, host same-Wi-Fi digital exams, and track live student quiz performance.`
+              : `Equip your entire classroom with 40 Lite (60 Days) or 20 Plus (180 Days) A-Codes, same-Wi-Fi digital class tests, live quiz tracking, and automated weak point diagnostics.`}
           </p>
 
           {/* Quick Tab Switcher */}
@@ -601,22 +601,22 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
       <div className="max-w-5xl mx-auto px-4 sm:px-8 mt-8 space-y-8">
         {/* TEACHER DASHBOARD HEADER (ONLY WHEN ACTIVE & UNLOCKED) */}
         {isTeacherDashboard && (
-          <div className="p-5 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-indigo-950/60 border-2 border-emerald-500/40 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+          <div className="p-5 bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 border border-emerald-500/40 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg text-white">
             <div className="flex items-center space-x-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-[#00796B] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0">
                 <School className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center space-x-2">
-                  <h3 className="text-base font-black text-[#212121]">
+                  <h3 className="text-base font-black text-white">
                     {currentLearner?.fullName || teacherName || 'Teacher Admin'}
                   </h3>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-300 font-bold border border-emerald-400/30">
                     Classroom Admin
                   </span>
                 </div>
-                <p className="text-xs text-[#424242] mt-0.5">
-                  Institutional School License Active • Batch: <strong className="text-amber-400">{selectedPack === 'PLUS_20' ? '20 Plus A-Codes (180 Days)' : '40 Lite A-Codes (60 Days)'}</strong>
+                <p className="text-xs text-slate-300 mt-0.5">
+                  Institutional School License Active • Batch: <strong className="text-amber-300">{selectedPack === 'PLUS_20' ? '20 Plus A-Codes (180 Days)' : '40 Lite A-Codes (60 Days)'}</strong>
                 </p>
               </div>
             </div>
@@ -624,14 +624,14 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
             <div className="flex items-center space-x-2 text-xs">
               <button
                 onClick={handleCopyAllCodes}
-                className="px-3.5 py-2 bg-[#F5F5F5] hover:bg-slate-700 text-slate-200 font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
+                className="px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
               >
-                {copiedAll ? <Check className="w-3.5 h-3.5 text-[#00796B]" /> : <Copy className="w-3.5 h-3.5 text-[#616161]" />}
+                {copiedAll ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5 text-slate-200" />}
                 <span>{copiedAll ? 'Copied!' : 'Copy Vouchers'}</span>
               </button>
               <button
                 onClick={handleWhatsAppShare}
-                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
+                className="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>WhatsApp Share</span>
@@ -643,17 +643,17 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
         {/* PUBLIC VIEW: THE ₹2,499 SCHOOL PACK OFFER & 2-STEP UPI PG CHECKOUT */}
         {!isTeacherDashboard && activeTab === 'OFFER' && (
           <div className="space-y-6">
-            <div className="bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 border-2 border-amber-500/50 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6 relative overflow-hidden">
+            <div className="bg-white border-2 border-indigo-200 rounded-3xl p-6 sm:p-10 shadow-xl space-y-6 relative overflow-hidden">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div className="space-y-3 max-w-xl">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="inline-block px-3 py-1 rounded-full text-[10px] font-mono font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
                     👑 Bulk Classroom License
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#212121]">
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
                     School &amp; Tutor Institutional Pack (₹2,499)
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#424242] leading-relaxed">
-                    Designed for schools, coaching institutes, and tuition centers. Get an all-in-one license with your choice of bulk student access passes.
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Designed for schools, coaching institutes, and tuition centers. Get an all-in-one license with bulk student access passes and live Wi-Fi classroom exams.
                   </p>
 
                   {/* Choice Selector: 40 Lite (Option B) OR 20 Plus (Option A) */}
@@ -661,105 +661,105 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                     <button
                       type="button"
                       onClick={() => setSelectedPack('LITE_40')}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                         selectedPack === 'LITE_40'
-                          ? 'bg-amber-500/20 border-amber-400 text-[#E65100] ring-2 ring-amber-500/30'
-                          : 'bg-[#EEEEEE] border-[#E0E0E0] text-[#616161] hover:border-[#E0E0E0]'
+                          ? 'bg-amber-50 border-amber-500 text-amber-950 ring-2 ring-amber-200 shadow-xs'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex justify-between items-center">
-                        <span className="font-extrabold text-sm text-[#212121]">Option B: 40 Lite A-Codes</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/30 text-amber-300 font-bold">60 Days</span>
+                        <span className="font-extrabold text-sm text-slate-900">Option B: 40 Lite A-Codes</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-bold">60 Days</span>
                       </div>
-                      <p className="text-[11px] text-[#424242] mt-1">
-                        2 Months Unlimited Quizzes &amp; Nova AI Tutor for 40 students. (~₹62.47 / student).
+                      <p className="text-[11px] text-slate-600 mt-1">
+                        2 Months Unlimited Quizzes &amp; Nova AI Tutor for 40 students (~₹62.47 / student).
                       </p>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedPack('PLUS_20')}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                         selectedPack === 'PLUS_20'
-                          ? 'bg-indigo-500/20 border-indigo-400 text-indigo-200 ring-2 ring-indigo-500/30'
-                          : 'bg-[#EEEEEE] border-[#E0E0E0] text-[#616161] hover:border-[#E0E0E0]'
+                          ? 'bg-indigo-50 border-indigo-500 text-indigo-950 ring-2 ring-indigo-200 shadow-xs'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
                       <div className="flex justify-between items-center">
-                        <span className="font-extrabold text-sm text-[#212121]">Option A: 20 Plus A-Codes</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-300 font-bold">180 Days</span>
+                        <span className="font-extrabold text-sm text-slate-900">Option A: 20 Plus A-Codes</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">180 Days</span>
                       </div>
-                      <p className="text-[11px] text-[#424242] mt-1">
-                        6 Months Full Access + Olympiad reasoning track for 20 students. (~₹124.95 / student).
+                      <p className="text-[11px] text-slate-600 mt-1">
+                        6 Months Full Access + Olympiad reasoning track for 20 students (~₹124.95 / student).
                       </p>
                     </button>
                   </div>
                 </div>
 
                 {/* Price Box */}
-                <div className="bg-[#EEEEEE] border border-[#E0E0E0] p-6 rounded-3xl text-center min-w-[240px] space-y-2 self-stretch md:self-auto flex flex-col justify-center">
-                  <span className="text-[10px] font-mono text-[#616161] uppercase tracking-widest block">Flat Institutional Fee</span>
+                <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 border border-indigo-800 p-6 rounded-3xl text-center min-w-[240px] space-y-2 self-stretch md:self-auto flex flex-col justify-center text-white shadow-lg">
+                  <span className="text-[10px] font-mono text-indigo-200 uppercase tracking-widest block">Flat Institutional Fee</span>
                   <div className="text-4xl font-black text-amber-400">₹2,499</div>
-                  <span className="text-[11px] text-[#00796B] font-bold block">
+                  <span className="text-[11px] text-emerald-300 font-bold block">
                     {selectedPack === 'PLUS_20' ? 'Only ~₹124.95 / student (6 mo)' : 'Only ~₹62.47 / student (2 mo)'}
                   </span>
-                  <div className="pt-2 text-[10px] text-[#616161] font-medium">
-                    Includes Teacher Dashboard, <strong>In-School Wi-Fi Digital Tests</strong>, Live Quiz Tracker, Weak Points Diagnostics &amp; {selectedPack === 'PLUS_20' ? '20' : '40'} Student Vouchers.
+                  <div className="pt-2 text-[10px] text-slate-300 font-medium leading-relaxed">
+                    Includes Teacher Dashboard, <strong className="text-white">In-School Wi-Fi Digital Tests</strong>, Live Quiz Tracker, Weak Points Diagnostics &amp; {selectedPack === 'PLUS_20' ? '20' : '40'} Student Vouchers.
                   </div>
                 </div>
               </div>
 
               {/* 2-STEP REAL UPI PG CHECKOUT & PAYMENT OK SCREEN (MATCHING STUDENT FLOW) */}
-              <div className="border-t border-[#E0E0E0] pt-6 space-y-4">
-                <div className="flex items-center space-x-2 text-sm font-bold text-amber-400">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
+              <div className="border-t border-slate-200 pt-6 space-y-4">
+                <div className="flex items-center space-x-2 text-sm font-extrabold text-slate-900">
+                  <Sparkles className="w-4 h-4 text-amber-500" />
                   <span>Instant Payment &amp; Automated Teacher Admin Activation Flow</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {/* STEP 1: OPEN SECURE UPI PG GATEWAY */}
-                  <div className="p-5 bg-[#EEEEEE] rounded-2xl border border-[#E0E0E0] space-y-3 flex flex-col justify-between">
+                  <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-amber-300 flex items-center space-x-1.5">
-                          <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[11px] font-black">1</span>
+                        <span className="text-xs font-bold text-slate-900 flex items-center space-x-1.5">
+                          <span className="w-5 h-5 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center text-[11px] font-black">1</span>
                           <span>Step 1: Open Secure Gateway</span>
                         </span>
-                        <span className="text-[10px] font-mono text-[#00796B] font-bold bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                        <span className="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                           Official CIT UPI PG Gateway
                         </span>
                       </div>
 
                       {/* Payment Return Notice with English & Hinglish Toggle */}
-                      <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-[#E65100] space-y-2 text-left">
+                      <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-2 text-left">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center space-x-1.5 font-bold text-amber-300">
-                            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                          <div className="flex items-center space-x-1.5 font-bold text-amber-900">
+                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                             <span>Payment Return Notice</span>
                           </div>
-                          <div className="flex bg-white rounded-lg p-0.5 text-[10px] font-bold border border-[#E0E0E0] shrink-0">
+                          <div className="flex bg-white rounded-lg p-0.5 text-[10px] font-bold border border-amber-200 shrink-0">
                             <button
                               type="button"
                               onClick={() => setNoticeLang('EN')}
-                              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'EN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-[#616161] hover:text-white'}`}
+                              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'EN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-600 hover:text-slate-900'}`}
                             >
                               English
                             </button>
                             <button
                               type="button"
                               onClick={() => setNoticeLang('HINGLISH')}
-                              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'HINGLISH' ? 'bg-amber-400 text-slate-950 font-black' : 'text-[#616161] hover:text-white'}`}
+                              className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${noticeLang === 'HINGLISH' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-600 hover:text-slate-900'}`}
                             >
                               Hinglish
                             </button>
                           </div>
                         </div>
                         {noticeLang === 'EN' ? (
-                          <p className="text-[11px] leading-relaxed text-[#E65100] font-medium">
+                          <p className="text-[11px] leading-relaxed text-amber-900 font-medium">
                             ⚠️ <strong>AFTER you have paid in UPI PG</strong>, instead of being stuck on that page, <strong>CLICK back and return here</strong>, otherwise we will forget your payment as we track payments and accounts by the pay now button click.
                           </p>
                         ) : (
-                          <p className="text-[11px] leading-relaxed text-[#E65100] font-medium">
+                          <p className="text-[11px] leading-relaxed text-amber-900 font-medium">
                             ⚠️ <strong>UPI PG mein payment complete karne ke baad</strong>, wahan page par ruke rehne ke bajaye <strong>CLICK back karke yahan wapas aaiye</strong>, warna hum aapki payment bhool sakte hain kyunki hum payments aur accounts ko Pay Now button click ke through track karte hain.
                           </p>
                         )}
@@ -768,7 +768,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                       <button
                         type="button"
                         onClick={handleOpenGateway}
-                        className="w-full py-4 px-4 bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-xl transition-all flex items-center justify-center space-x-2 cursor-pointer transform hover:scale-[1.01]"
+                        className="w-full py-4 px-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer transform hover:scale-[1.01]"
                       >
                         <ExternalLink className="w-5 h-5" />
                         <span>BUY SCHOOL PACK (₹2,499) ↗</span>
@@ -776,21 +776,21 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                     </div>
 
                     {/* Gateway Link Preview & Copy */}
-                    <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#E0E0E0] text-[11px] font-mono text-[#616161] mt-2">
+                    <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200 text-[11px] font-mono text-slate-600 mt-2">
                       <span className="truncate pr-2">{PaymentService.getSchoolGatewayUrl()}</span>
                       <button
                         type="button"
                         onClick={handleCopyLink}
-                        className="px-2.5 py-1 bg-[#F5F5F5] hover:bg-slate-700 text-amber-300 font-bold rounded-lg text-[10px] transition-colors flex items-center space-x-1 flex-shrink-0 cursor-pointer"
+                        className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-lg text-[10px] transition-colors flex items-center space-x-1 flex-shrink-0 cursor-pointer"
                       >
                         {copiedLink ? (
                           <>
-                            <Check className="w-3 h-3 text-[#00796B]" />
-                            <span className="text-emerald-300">Copied!</span>
+                            <Check className="w-3 h-3 text-emerald-600" />
+                            <span className="text-emerald-700">Copied!</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3 h-3 text-[#616161]" />
+                            <Copy className="w-3 h-3 text-slate-600" />
                             <span>Copy Link</span>
                           </>
                         )}
@@ -799,33 +799,33 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                   </div>
 
                   {/* STEP 2: PAYMENT OK SCREEN FOR TEACHER ADMIN ACCOUNT */}
-                  <div className="p-5 bg-[#EEEEEE] rounded-2xl border border-emerald-500/40 space-y-3 flex flex-col justify-between">
+                  <div className="p-5 bg-slate-50 rounded-2xl border border-emerald-200 space-y-3 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-emerald-300 flex items-center space-x-1.5">
-                          <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-[#00796B] flex items-center justify-center text-[11px] font-black">2</span>
+                        <span className="text-xs font-bold text-slate-900 flex items-center space-x-1.5">
+                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[11px] font-black">2</span>
                           <span>{hasOpenedGateway ? 'Payment OK. Complete Activation:-' : 'Step 2: Instant Teacher Admin Activation'}</span>
                         </span>
-                        <span className="text-[10px] font-mono text-[#00796B] font-bold bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                        <span className="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                           Zero Wait Time
                         </span>
                       </div>
 
                       {/* Student Account Warning if current session is a student */}
                       {isAuthenticated && currentLearner?.role !== 'TEACHER' && currentLearner?.role !== 'SUPER_ADMIN' && (
-                        <div className="p-3.5 bg-amber-950/60 rounded-xl border border-amber-500/40 text-xs space-y-2">
-                          <div className="flex items-center space-x-1.5 text-amber-300 font-bold">
-                            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                        <div className="p-3.5 bg-amber-50 rounded-xl border border-amber-300 text-xs space-y-2">
+                          <div className="flex items-center space-x-1.5 text-amber-900 font-bold">
+                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                             <span>Student Account Detected ({currentLearner?.fullName})</span>
                           </div>
-                          <p className="text-[11px] text-[#E65100] leading-relaxed">
-                            To prevent quiz answer tampering and protect classroom assessments, <strong>Teacher Admin accounts are strictly isolated from student learner accounts</strong>. Student accounts cannot view teacher answer keys or class diagnostics. Please set up your separate Educator account below.
+                          <p className="text-[11px] text-amber-900 leading-relaxed">
+                            To prevent quiz answer tampering and protect classroom assessments, <strong>Teacher Admin accounts are strictly isolated from student learner accounts</strong>. Please set up your separate Educator account below.
                           </p>
                           <div className="flex items-center space-x-2 pt-1">
                             <button
                               type="button"
                               onClick={() => logout()}
-                              className="px-3 py-1 bg-[#F5F5F5] hover:bg-slate-700 text-slate-200 font-bold rounded-lg text-[10px] transition-colors cursor-pointer"
+                              className="px-3 py-1 bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold rounded-lg text-[10px] transition-colors cursor-pointer"
                             >
                               Sign Out of Student Account
                             </button>
@@ -835,75 +835,75 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
                       {/* If user is NOT a verified Teacher yet: Dedicated Educator Setup */}
                       {(!isAuthenticated || (currentLearner && currentLearner.role !== 'TEACHER' && currentLearner.role !== 'SUPER_ADMIN')) ? (
-                        <div className="space-y-2.5 bg-slate-900/80 p-3.5 rounded-xl border border-[#E0E0E0]">
-                          <div className="flex items-center space-x-2 text-xs font-bold text-[#212121]">
-                            <UserCheck className="w-4 h-4 text-amber-400" />
-                            <span>Setup Dedicated Teacher Admin Account (Isolated from Student Accounts)</span>
+                        <div className="space-y-2.5 bg-white p-3.5 rounded-xl border border-slate-200">
+                          <div className="flex items-center space-x-2 text-xs font-bold text-slate-900">
+                            <UserCheck className="w-4 h-4 text-indigo-600" />
+                            <span>Setup Dedicated Teacher Admin Account</span>
                           </div>
-                          <p className="text-[11px] text-[#616161]">
-                            Create your official educator credentials to access the Teacher Dashboard, live quiz tracker, and distribute your {selectedPack === 'PLUS_20' ? '20' : '40'} A-Codes.
+                          <p className="text-[11px] text-slate-600">
+                            Create your official educator credentials to access the Teacher Dashboard, Wi-Fi Exam Builder, and distribute your {selectedPack === 'PLUS_20' ? '20' : '40'} A-Codes.
                           </p>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-[10px] font-semibold text-[#616161] mb-0.5">Teacher Name</label>
+                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Teacher Name</label>
                               <input
                                 type="text"
                                 placeholder="e.g. Mrs. Sunita Sharma"
                                 value={teacherName}
                                 onChange={e => setTeacherName(e.target.value)}
-                                className="w-full bg-[#EEEEEE] border border-[#E0E0E0] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
                               />
                             </div>
                             <div>
-                              <label className="block text-[10px] font-semibold text-[#616161] mb-0.5">School Email</label>
+                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">School Email</label>
                               <input
                                 type="email"
                                 placeholder="teacher@dps-school.edu.in"
                                 value={teacherEmail}
                                 onChange={e => setTeacherEmail(e.target.value)}
-                                className="w-full bg-[#EEEEEE] border border-[#E0E0E0] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
                               />
                             </div>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-[10px] font-semibold text-[#616161] mb-0.5">Account Password</label>
+                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Account Password</label>
                               <input
                                 type="password"
                                 placeholder="Choose login password"
                                 value={teacherPassword}
                                 onChange={e => setTeacherPassword(e.target.value)}
-                                className="w-full bg-[#EEEEEE] border border-[#E0E0E0] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
                               />
                             </div>
                             <div>
-                              <label className="block text-[10px] font-semibold text-[#616161] mb-0.5">School / Center Name</label>
+                              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">School / Center Name</label>
                               <input
                                 type="text"
                                 placeholder="e.g. Delhi Public School"
                                 value={schoolName}
                                 onChange={e => setSchoolName(e.target.value)}
-                                className="w-full bg-[#EEEEEE] border border-[#E0E0E0] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400"
+                                className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
                               />
                             </div>
                           </div>
                         </div>
                       ) : (
-                        <div className="p-3 bg-slate-900/90 rounded-xl border border-emerald-500/30 text-xs space-y-1">
-                          <div className="flex items-center space-x-1.5 text-[#00796B] font-bold">
-                            <CheckCircle2 className="w-4 h-4 text-[#00796B]" />
+                        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs space-y-1">
+                          <div className="flex items-center space-x-1.5 text-emerald-800 font-bold">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                             <span>Verified Educator Account: {currentLearner?.fullName}</span>
                           </div>
-                          <p className="text-[11px] text-[#424242]">
+                          <p className="text-[11px] text-emerald-700">
                             Teacher Admin role confirmed ({currentLearner?.email}). Ready to unlock classroom license.
                           </p>
                         </div>
                       )}
 
                       <div>
-                        <label className="block text-[11px] text-[#616161] mb-1">
+                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
                           12-Digit UPI PG Reference / UTR *
                         </label>
                         <input
@@ -912,7 +912,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                           placeholder="Enter 12-digit UTR number from payment receipt"
                           value={customRef}
                           onChange={e => setCustomRef(e.target.value.replace(/[^0-9]/g, '').slice(0, 12))}
-                          className="w-full bg-white border border-[#E0E0E0] focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-[#212121] placeholder-slate-500 font-mono focus:outline-none"
+                          className="w-full bg-white border border-slate-300 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400 font-mono focus:outline-none"
                         />
                       </div>
                     </div>
@@ -922,7 +922,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                         type="button"
                         onClick={handleActivateSchoolPack}
                         disabled={isActivating}
-                        className="w-full py-4 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-amber-950/40 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                        className="w-full py-4 px-4 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
                       >
                         {isActivating ? (
                           <span>Activating Teacher Dashboard &amp; Minting Vouchers...</span>
@@ -935,7 +935,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                       </button>
 
                       {authError && (
-                        <p className="text-xs text-rose-400 font-semibold text-center">{authError}</p>
+                        <p className="text-xs text-rose-600 font-semibold text-center">{authError}</p>
                       )}
                     </div>
                   </div>
@@ -1019,8 +1019,8 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
         {isTeacherDashboard && activeTab === 'ACODES' && (
           <div className="bg-white border border-[#E0E0E0] rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
             {activationMessage && (
-              <div className="p-3 bg-emerald-950/80 border border-emerald-500/40 rounded-xl text-xs text-emerald-300 flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-[#00796B] shrink-0" />
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center space-x-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>{activationMessage.text}</span>
               </div>
             )}
@@ -1098,7 +1098,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                   </button>
                   <button
                     onClick={() => setCodeFilter('REDEEMED')}
-                    className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${codeFilter === 'REDEEMED' ? 'bg-slate-700 text-[#212121]' : 'text-[#616161]'}`}
+                    className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${codeFilter === 'REDEEMED' ? 'bg-slate-800 text-white' : 'text-[#616161]'}`}
                   >
                     Redeemed
                   </button>
@@ -1109,19 +1109,19 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
             {/* Grid of A-Codes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {displayCodes.map((c) => (
-                <div key={c.code} className="p-3 bg-[#EEEEEE] border border-[#E0E0E0] rounded-2xl flex items-center justify-between text-xs hover:border-[#E0E0E0] transition-colors">
+                <div key={c.code} className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between text-xs hover:border-indigo-300 transition-colors">
                   <div className="pr-2">
                     <div className="flex items-center space-x-1.5">
-                      <span className="font-mono font-bold text-amber-300">{c.code}</span>
+                      <span className="font-mono font-black text-indigo-900">{c.code}</span>
                       <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
-                        c.isRedeemed ? 'bg-[#F5F5F5] text-[#616161]' : 'bg-emerald-500/20 text-emerald-300'
+                        c.isRedeemed ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-800'
                       }`}>
                         {c.isRedeemed ? 'REDEEMED' : 'AVAILABLE'}
                       </span>
                     </div>
-                    <span className="text-[10px] text-[#616161] block mt-0.5">
+                    <span className="text-[10px] text-slate-500 block mt-0.5">
                       {c.planTier || 'LITE'} ({c.durationDays || 60} Days) • {c.isRedeemed ? 'Student: ' : 'Assigned: '}
-                      <strong className={c.isRedeemed ? 'text-emerald-300 font-semibold' : 'text-slate-200'}>
+                      <strong className={c.isRedeemed ? 'text-emerald-700 font-semibold' : 'text-slate-700'}>
                         {c.studentName || 'Unassigned'}
                       </strong>
                     </span>
@@ -1129,10 +1129,10 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
                   <button
                     onClick={() => handleCopySingleCode(c.code)}
-                    className="p-2 bg-[#F5F5F5] hover:bg-slate-700 text-[#424242] hover:text-white rounded-xl transition-colors cursor-pointer shrink-0"
+                    className="p-2 bg-white border border-slate-200 hover:bg-indigo-600 text-slate-600 hover:text-white rounded-xl transition-colors cursor-pointer shrink-0 shadow-2xs"
                     title="Copy Voucher Code"
                   >
-                    {copiedCode === c.code ? <Check className="w-3.5 h-3.5 text-[#00796B]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedCode === c.code ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               ))}
@@ -1162,7 +1162,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/80 text-[#616161] font-mono uppercase text-[10px] border-b border-[#E0E0E0]">
+                <thead className="bg-slate-100 text-slate-600 font-mono uppercase text-[10px] border-b border-slate-200">
                   <tr>
                     <th className="p-3">Student Name</th>
                     <th className="p-3">Subject &amp; Class</th>
@@ -1173,39 +1173,39 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                     <th className="p-3 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-100">
                   {sampleScores.map(s => (
-                    <tr key={s.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="p-3 font-bold text-[#212121] flex items-center space-x-2">
-                        <span className="w-6 h-6 rounded-full bg-indigo-600/30 text-indigo-300 flex items-center justify-center text-[10px] font-bold">
+                    <tr key={s.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="p-3 font-bold text-slate-900 flex items-center space-x-2">
+                        <span className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] font-bold">
                           {s.name.charAt(0)}
                         </span>
                         <span>{s.name}</span>
                       </td>
-                      <td className="p-3 text-[#424242]">
+                      <td className="p-3 text-slate-600">
                         {s.subject} (Cl. {s.grade})
                       </td>
-                      <td className="p-3 text-[#424242] font-medium">
+                      <td className="p-3 text-slate-700 font-medium">
                         {s.topic}
                       </td>
-                      <td className="p-3 text-center font-mono font-bold text-[#212121]">
+                      <td className="p-3 text-center font-mono font-bold text-slate-900">
                         {s.score} / {s.maxScore}
                       </td>
                       <td className="p-3 text-center font-mono font-bold">
                         <span className={`px-2 py-0.5 rounded ${
-                          s.accuracy >= 80 ? 'bg-emerald-500/20 text-emerald-300' :
-                          s.accuracy >= 60 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
+                          s.accuracy >= 80 ? 'bg-emerald-100 text-emerald-800' :
+                          s.accuracy >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                         }`}>
                           {s.accuracy}%
                         </span>
                       </td>
-                      <td className="p-3 text-[#616161] text-[11px] font-mono">
+                      <td className="p-3 text-slate-500 text-[11px] font-mono">
                         {s.date}
                       </td>
                       <td className="p-3 text-right">
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          s.status === 'PASSED' ? 'bg-emerald-500/20 text-emerald-300' :
-                          s.status === 'NEEDS_REVIEW' ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'
+                          s.status === 'PASSED' ? 'bg-emerald-100 text-emerald-800' :
+                          s.status === 'NEEDS_REVIEW' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                         }`}>
                           {s.status === 'PASSED' ? 'Passed' : s.status === 'NEEDS_REVIEW' ? 'Review' : 'Critical Gap'}
                         </span>
@@ -1220,13 +1220,13 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
         {/* TAB 3: STUDENT WEAK POINTS DIAGNOSTICS */}
         {activeTab === 'WEAK_POINTS' && (
-          <div className="bg-white border border-[#E0E0E0] rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
             <div>
-              <h3 className="text-lg font-black text-[#212121] flex items-center space-x-2">
-                <TrendingDown className="w-5 h-5 text-rose-400" />
+              <h3 className="text-lg font-black text-slate-900 flex items-center space-x-2">
+                <TrendingDown className="w-5 h-5 text-rose-500" />
                 <span>Automated Conceptual Weak Point Diagnostics</span>
               </h3>
-              <p className="text-xs text-[#616161] mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 AI diagnostic scanner identifies chapters and concepts where multiple students failed mastery thresholds.
               </p>
             </div>
@@ -1237,44 +1237,44 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                   key={w.id}
                   className={`p-5 rounded-2xl border space-y-3 ${
                     w.severity === 'CRITICAL'
-                      ? 'bg-rose-950/30 border-rose-500/40 ring-1 ring-rose-500/20'
+                      ? 'bg-rose-50/70 border-rose-200 ring-1 ring-rose-100'
                       : w.severity === 'MODERATE'
-                      ? 'bg-amber-950/20 border-amber-500/30'
-                      : 'bg-emerald-950/20 border-emerald-500/30'
+                      ? 'bg-amber-50/70 border-amber-200'
+                      : 'bg-emerald-50/70 border-emerald-200'
                   }`}
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase text-[#616161]">
+                      <span className="text-[10px] font-mono font-bold uppercase text-slate-500">
                         {w.subject} • Class {w.grade}
                       </span>
-                      <h4 className="font-extrabold text-sm text-[#212121] mt-0.5">
+                      <h4 className="font-extrabold text-sm text-slate-900 mt-0.5">
                         {w.topic}
                       </h4>
                     </div>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-mono ${
-                      w.severity === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300' :
-                      w.severity === 'MODERATE' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'
+                      w.severity === 'CRITICAL' ? 'bg-rose-100 text-rose-800' :
+                      w.severity === 'MODERATE' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
                     }`}>
                       {w.avgAccuracy}% Avg Score
                     </span>
                   </div>
 
-                  <div className="text-xs text-[#424242] space-y-1">
-                    <p className="text-[#616161]">
-                      Struggling Students: <strong className="text-[#212121]">{w.strugglingCount} of {w.totalStudents}</strong>
+                  <div className="text-xs text-slate-700 space-y-1">
+                    <p className="text-slate-600">
+                      Struggling Students: <strong className="text-slate-900">{w.strugglingCount} of {w.totalStudents}</strong>
                     </p>
-                    <p className="text-[11px] text-[#424242] leading-relaxed italic bg-slate-950/60 p-2.5 rounded-xl border border-[#E0E0E0]">
+                    <p className="text-[11px] text-slate-700 leading-relaxed italic bg-white p-2.5 rounded-xl border border-slate-200">
                       💡 <strong>Teacher Diagnostic:</strong> {w.remedialNote}
                     </p>
                   </div>
 
                   <button
                     onClick={() => alert(`Launching 5-question remedial practice quiz for "${w.topic}". This will be assigned to all ${w.strugglingCount} struggling students!`)}
-                    className="w-full py-2 bg-[#F5F5F5] hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+                    className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
                   >
                     <span>Launch 5-Question Remedial Quiz</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
                   </button>
                 </div>
               ))}
