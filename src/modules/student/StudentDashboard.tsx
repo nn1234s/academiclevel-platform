@@ -601,8 +601,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       )}
 
       {/* 3. Class-Specific Specialized Feature Widget */}
-      {theme.stage === 'PRIMARY' ? (
-        /* PRIMARY (Classes 1-4): Fun Star Sticker & Adventure Trail */
+      {activeGrade === 1 ? (
+        /* CLASS 1: Leo's Star Sticker Book */
         <div
           onClick={() => setIsStickerBookOpen(true)}
           className="bg-white border border-amber-300 hover:border-amber-400 rounded-3xl p-6 shadow-sm relative overflow-hidden cursor-pointer transition-all hover:scale-[1.01] hover:shadow-amber-500/10 group"
@@ -617,7 +617,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 uppercase">
                     {theme.specialWidget.badgeText}
                   </span>
-                  <span className="text-xs font-bold text-slate-800">Class {activeGrade} Explorer Hub</span>
+                  <span className="text-xs font-bold text-slate-800">Class 1 Explorer Hub</span>
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center space-x-1">
                     <Sparkles className="w-3 h-3" />
                     <span>{isHinglish ? 'Interactive Album Ready ✨' : 'Interactive Book Ready'}</span>
@@ -652,6 +652,55 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               >
                 <BookOpen className="w-4 h-4" />
                 <span>{isHinglish ? 'Album Kholein 📖' : 'Open Book'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : theme.stage === 'PRIMARY' ? (
+        /* CLASSES 2-4: Class-Specific Adventure Hub (Sammy's Map, Turbo Sprint, Planetary Station) */
+        <div
+          onClick={() => onNavigate('COURSES')}
+          className="bg-white border border-emerald-200 hover:border-emerald-400 rounded-3xl p-6 shadow-sm relative overflow-hidden cursor-pointer transition-all hover:scale-[1.01] group"
+        >
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start space-x-4">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-3xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                {theme.specialWidget.emoji}
+              </div>
+              <div>
+                <div className="flex items-center space-x-2">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 uppercase">
+                    {theme.specialWidget.badgeText}
+                  </span>
+                  <span className="text-xs font-bold text-slate-700">Class {activeGrade} • {theme.mascot.name}</span>
+                </div>
+                <h3 className="text-lg font-black text-slate-900 mt-1 group-hover:text-emerald-700 transition-colors flex items-center space-x-2">
+                  <span>{theme.specialWidget.title}</span>
+                  <ArrowRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
+                </h3>
+                <p className="text-xs text-slate-600 mt-0.5 max-w-xl">
+                  {theme.specialWidget.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-3 self-stretch sm:self-auto justify-between sm:justify-start">
+              <div className="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 text-center min-w-[140px] flex-shrink-0">
+                <span className="text-[10px] text-slate-500 block font-medium uppercase tracking-wider">{theme.specialWidget.statLabel}</span>
+                <span className="text-lg font-black text-emerald-800 mt-1 block">
+                  {theme.specialWidget.statValue}
+                </span>
+              </div>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onNavigate('COURSES');
+                }}
+                className="px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs rounded-xl shadow-md flex items-center space-x-1.5 flex-shrink-0 active:scale-95 transition-transform cursor-pointer"
+              >
+                <Rocket className="w-4 h-4" />
+                <span>{isHinglish ? 'Shuru Karein' : 'Start Quest'}</span>
               </button>
             </div>
           </div>
@@ -1293,13 +1342,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
         </div>
       </div>
 
-      {/* Leo's Star Sticker Book Modal */}
-      <LeoStickerBookModal
-        isOpen={isStickerBookOpen}
-        onClose={() => setIsStickerBookOpen(false)}
-        learner={learner}
-        onStartQuiz={() => onNavigate('COURSES', { grade: activeGrade })}
-      />
+      {/* Leo's Star Sticker Book Modal (Class 1 Exclusive) */}
+      {activeGrade === 1 && (
+        <LeoStickerBookModal
+          isOpen={isStickerBookOpen}
+          onClose={() => setIsStickerBookOpen(false)}
+          learner={learner}
+          onStartQuiz={() => onNavigate('COURSES', { grade: activeGrade })}
+        />
+      )}
 
       {/* Student Mailbox Modal (Fallback if parent does not provide onOpenMailbox) */}
       {!onOpenMailbox && (
