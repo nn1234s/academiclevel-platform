@@ -7,6 +7,7 @@ import { useAuth } from '../../core/auth/AuthContext';
 import { StorageRLSLayer } from '../../core/storage/StorageRLSLayer';
 import { WhatsDifferentFromChatGPT } from '../shared/WhatsDifferentFromChatGPT';
 import { WindowsAppBanner } from '../shared/WindowsAppBanner';
+import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import {
   Sparkles,
@@ -714,6 +715,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* INTERACTIVE 6-SLICE FEATURE WHEEL */}
+      <FeatureWheelSection />
 
       {/* 7. WIDELY PRAISED BY PARENTS & STUDENTS (COMMUNITY WALL OF LOVE) */}
       <section className="max-w-6xl mx-auto px-4">

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 import { SiteConfigService } from '../../services/siteConfigService';
 import { WindowsAppBanner } from '../shared/WindowsAppBanner';
+import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import {
   Star,
@@ -1720,6 +1721,11 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
           </div>
         </div>
       </section>
+
+      {/* INTERACTIVE 6-SLICE FEATURE WHEEL */}
+      <div className="bg-white border-t border-slate-200 py-6">
+        <FeatureWheelSection />
+      </div>
 
       {/* ======================================================== */}
       {/* 6. SECTION 4 (IMAGE 4): WIDELY PRAISED BY STUDENTS       */}
