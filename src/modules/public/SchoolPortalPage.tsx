@@ -465,13 +465,17 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   };
 
   const handleWhatsAppShare = () => {
-    const tierName = selectedPack === 'PLUS_20' ? '20 Plus A-Codes (180 Days)' : '40 Lite A-Codes (60 Days)';
-    const text = encodeURIComponent(
-      `📚 *AcademicLevel School Pack - Student Vouchers*\n` +
-      `Batch: ${tierName}\n\n` +
-      `Students: Enter your assigned A-CODE at checkout or in your AcademicLevel profile to activate your full plan with unlimited quizzes & AI tutor!\n\n` +
-      `Redeem link: https://academiclevel.in/school`
-    );
+    const pool = serverAcodes.length > 0
+      ? serverAcodes
+      : (selectedPack === 'PLUS_20' ? plusCodesFallback : liteCodesFallback);
+    const availablePool = pool.filter(c => !c.isRedeemed);
+    if (availablePool.length === 0) {
+      alert('All classroom A-Codes have already been redeemed!');
+      return;
+    }
+    const randomItem = availablePool[Math.floor(Math.random() * availablePool.length)];
+    setPickedRandomCode(randomItem.code);
+    const text = encodeURIComponent(getStudentInviteText(randomItem.code));
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
