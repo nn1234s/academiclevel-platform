@@ -106,9 +106,14 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               >
                 ZingQuark (ZQ Technology)
               </a>{' '}
-              - UDYAM Reg: UDYAM-OD-19-0189385, provides online curriculum mastery learning, quizzes, courses, an AI study assistant called Nova, learner profiles, learning points, and paid membership subscription plans (Lite, Plus, 1-Year Gold VIP, and Institutional School Packs) required for active curriculum progression, unlimited practice, and verifiable certificates. Contact:{' '}
-              <a href={`mailto:${legalConfig.contactEmail || 'academiclevels@gmail.com'}`} className="text-indigo-600 hover:underline font-medium">
-                {legalConfig.contactEmail || 'academiclevels@gmail.com'}
+              - UDYAM Reg: UDYAM-OD-19-0189385, provides online curriculum mastery learning, quizzes, courses, an AI study assistant called Nova, learner profiles, learning points, and paid membership subscription plans (Lite, Plus, 1-Year Gold VIP, and Institutional School Packs) required for active curriculum progression, unlimited practice, and verifiable certificates. Support:{' '}
+              <a
+                href="https://sites.google.com/view/suppportal/home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 hover:underline font-medium"
+              >
+                Help Center (Live Chat, Email &amp; WhatsApp)
               </a>.
             </p>
 
@@ -155,9 +160,14 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
 
             <h3 className="text-base font-bold text-slate-900 mt-4">Your choices and requests</h3>
             <p>
-              You or your parent/guardian may ask to access, correct or delete learner information, withdraw consent where applicable, or raise a privacy concern by emailing{' '}
-              <a href="mailto:academiclevels@gmail.com" className="text-indigo-600 hover:underline font-medium">
-                academiclevels@gmail.com
+              You or your parent/guardian may ask to access, correct or delete learner information, withdraw consent where applicable, or raise a privacy concern via our{' '}
+              <a
+                href="https://sites.google.com/view/suppportal/home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 hover:underline font-medium"
+              >
+                Help Center (Live Chat, Email &amp; WhatsApp)
               </a>{' '}
               with the subject &quot;Privacy Request&quot;. Include the account email and enough detail to identify the request; do not send passwords or identity documents unless we specifically explain a safe and necessary process. We may need to verify authority before acting. We will respond within a reasonable time and handle requests under applicable law.
             </p>
@@ -200,9 +210,14 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               <li>Do not share personal contact details, school address, passwords, photos, precise location or private family information in Nova chats or public/support content.</li>
               <li>Nova is an automated study helper, not a person, counsellor, teacher replacement or emergency service. Do not rely on it for safety, health or other urgent decisions.</li>
               <li>
-                If you believe a child&apos;s information has been submitted without appropriate permission, contact{' '}
-                <a href="mailto:academiclevels@gmail.com" className="text-indigo-600 hover:underline font-medium">
-                  academiclevels@gmail.com
+                If you believe a child&apos;s information has been submitted without appropriate permission, contact our{' '}
+                <a
+                  href="https://sites.google.com/view/suppportal/home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-600 hover:underline font-medium"
+                >
+                  Help Center (Live Chat, Email &amp; WhatsApp)
                 </a>{' '}
                 so we can review the issue.
               </li>
@@ -265,11 +280,16 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               <li>Gateway transactions and payment confirmations are verified and recorded securely. Subscriptions activate instantly upon successful gateway completion or verified payment confirmation.</li>
               <li>ACodes are intended for one learner and one redemption. Treat a code like a voucher; do not publish it or share it with strangers. ACode creation in the app is not proof that payment was received.</li>
               <li>
-                Keep your payment receipt. For an incorrect activation, duplicate payment or payment dispute, contact{' '}
-                <a href={`mailto:${legalConfig.contactEmail || 'academiclevels@gmail.com'}`} className="text-indigo-600 hover:underline font-medium">
-                  {legalConfig.contactEmail || 'academiclevels@gmail.com'}
+                Keep your payment receipt. For an incorrect activation, duplicate payment or payment dispute, contact our{' '}
+                <a
+                  href="https://sites.google.com/view/suppportal/home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-600 hover:underline font-medium"
+                >
+                  Help Center (Live Chat, Email &amp; WhatsApp)
                 </a>{' '}
-                with the plan, date and transaction reference. Never email a UPI PIN, OTP or password.
+                with the plan, date and transaction reference. Never share a UPI PIN, OTP or password.
               </li>
             </ul>
           </section>
@@ -296,9 +316,14 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
             )}
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                Full refunds are available within a strict <strong>20-minute window</strong> from the time of transaction for accidental purchases, incorrect plan selections, or duplicate payments. To claim a full refund, email{' '}
-                <a href="mailto:academiclevels@gmail.com" className="text-indigo-600 hover:underline font-medium">
-                  academiclevels@gmail.com
+                Full refunds are available within a strict <strong>20-minute window</strong> from the time of transaction for accidental purchases, incorrect plan selections, or duplicate payments. To claim a full refund, reach out via our{' '}
+                <a
+                  href="https://sites.google.com/view/suppportal/home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-600 hover:underline font-medium"
+                >
+                  Help Center (Live Chat, Email &amp; WhatsApp)
                 </a>{' '}
                 within 20 minutes of payment with your registered account email, plan details, and UPI transaction reference/UTR. Eligible requests submitted within the 20-minute window are processed for a 100% full refund.
               </li>
@@ -329,13 +354,15 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
             </p>
             <div className="pt-1">
               <a
-                href="mailto:academiclevels@gmail.com"
+                href="https://sites.google.com/view/suppportal/home"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm font-semibold text-indigo-600 hover:underline"
               >
-                academiclevels@gmail.com
+                Open Help Center (Live Chat, Email &amp; WhatsApp) &rarr;
               </a>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                Subject suggestion: Privacy Request / Parent Query / Payment Support
+                Direct support portal for Privacy Requests, Parent Queries &amp; Payment Support
               </p>
             </div>
             <div className="pt-2 border-t border-slate-200 text-xs">

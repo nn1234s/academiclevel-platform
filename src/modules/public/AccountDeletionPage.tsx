@@ -355,9 +355,14 @@ export const AccountDeletionPage: React.FC<AccountDeletionPageProps> = ({
         {/* Footer Contact for Privacy Questions */}
         <div className="text-center text-xs text-slate-500 space-y-1">
           <p>
-            Need assistance or have privacy inquiries? Contact our Data Protection Officer at{' '}
-            <a href="mailto:academiclevels@gmail.com" className="text-[#3F51B5] hover:underline">
-              academiclevels@gmail.com
+            Need assistance or have privacy inquiries? Reach our Data Protection Officer via our{' '}
+            <a
+              href="https://sites.google.com/view/suppportal/home"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#3F51B5] hover:underline font-medium"
+            >
+              Help Center (Live Chat, Email &amp; WhatsApp)
             </a>
           </p>
           <p>© {new Date().getFullYear()} AcademicLevel. All data deletion requests processed under Google Play Data Safety specifications.</p>

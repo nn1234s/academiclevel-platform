@@ -1929,7 +1929,17 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                   ZingQuark (ZQ Technology)
                 </a>
               </p>
-              <p>UDYAM Reg: UDYAM-OD-19-0189385 • Contact: academiclevels@gmail.com</p>
+              <p>
+                UDYAM Reg: UDYAM-OD-19-0189385 • Support:{' '}
+                <a
+                  href="https://sites.google.com/view/suppportal/home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-300 hover:underline font-semibold"
+                >
+                  Help Center (Live Chat, Email &amp; WhatsApp)
+                </a>
+              </p>
             </div>
           </div>
 

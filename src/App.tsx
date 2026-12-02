@@ -2118,7 +2118,17 @@ export const App: React.FC = () => {
                     ZingQuark (ZQ Technology)
                   </a>
                 </p>
-                <p>UDYAM Reg: UDYAM-OD-19-0189385 • Contact: academiclevels@gmail.com</p>
+                <p>
+                  UDYAM Reg: UDYAM-OD-19-0189385 • Support:{' '}
+                  <a
+                    href="https://sites.google.com/view/suppportal/home"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-indigo-600 hover:underline font-semibold"
+                  >
+                    Help Center (Live Chat, Email &amp; WhatsApp)
+                  </a>
+                </p>
               </div>
             </div>
 
@@ -2369,10 +2379,12 @@ export const App: React.FC = () => {
                     </svg>
                   </a>
                   <a
-                    href="mailto:academiclevels@gmail.com"
+                    href="https://sites.google.com/view/suppportal/home"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-8 h-8 rounded-full border border-slate-200 hover:border-slate-800 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-all"
-                    title="Support Email: academiclevels@gmail.com"
-                    aria-label="Email Support"
+                    title="Help Center (Live Chat, Email & WhatsApp)"
+                    aria-label="Help Center"
                   >
                     <Mail className="w-3.5 h-3.5 text-slate-500" />
                   </a>
