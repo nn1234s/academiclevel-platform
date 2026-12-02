@@ -194,15 +194,15 @@ export const CLASS_THEMES: Record<Grade, ClassTheme> = {
 
   5: {
     grade: 5,
-    name: 'Middle School Cadets',
+    name: 'Final Primary Cadets',
     stage: 'MIDDLE',
-    stageTitle: 'Middle School Foundation',
-    motto: 'Gear up for structured inquiry, tactical thinking, and equations!',
+    stageTitle: 'Final Primary Milestone',
+    motto: 'Master final primary concepts and earn your Cadet graduation stamps!',
     mascot: {
       name: 'Iron Owl',
       emoji: '🦉',
       avatarBg: 'bg-blue-600/20 border-blue-500/40 text-blue-300',
-      description: 'Wise tactical strategist coaching you through fractions, decimals, and body systems.'
+      description: 'Wise tactical strategist coaching Final Primary Cadets through fractions, decimals, and body systems.'
     },
     gradientHero: 'from-blue-600 via-indigo-700 to-cyan-500',
     gradientBadge: 'from-blue-600 to-cyan-600 text-white',
@@ -212,12 +212,12 @@ export const CLASS_THEMES: Record<Grade, ClassTheme> = {
     pillColor: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
     quizStyle: 'TACTICAL_QUEST',
     specialWidget: {
-      title: 'Cadet Mission Radar & Tactical Tree',
-      subtitle: 'Track your middle school rank and unlock tactical streak multipliers.',
-      emoji: '🧭',
-      badgeText: 'Cadet Rank II',
-      statLabel: 'Mission Success',
-      statValue: '88.5% 🎯'
+      title: 'Final Primary Cadet Logbook',
+      subtitle: 'Complete Class 5 missions to stamp your interactive Cadet Logbook and earn Iron Owl medals!',
+      emoji: '📘',
+      badgeText: 'Final Primary Cadets',
+      statLabel: 'Cadet Stamps',
+      statValue: '16 Medals 🎖️'
     },
     badges: [
       { title: 'Middle School Entry', emoji: '🎖️', desc: 'Successfully onboarded into Middle School.' },

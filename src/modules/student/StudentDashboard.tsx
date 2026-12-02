@@ -10,6 +10,7 @@ import { ClassSwitcherBar } from '../shared/ClassSwitcherBar';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 import { WorldwideScholarships } from './WorldwideScholarships';
 import { LeoStickerBookModal, ALL_STICKERS } from './LeoStickerBookModal';
+import { CadetLogbookModal, ALL_CADET_STAMPS } from './CadetLogbookModal';
 import {
   Flame,
   Award,
@@ -264,10 +265,14 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       instructions: 'Direct cash transfer processed to your UPI address. Check your UPI app!'
     };
   };
-  // Leo's Star Sticker Book State
+  // Leo's Star Sticker Book State (Class 1) & Final Primary Cadet Logbook State (Class 5)
   const [isStickerBookOpen, setIsStickerBookOpen] = useState(false);
+  const [isCadetLogbookOpen, setIsCadetLogbookOpen] = useState(false);
 
   const unlockedStickersCount = ALL_STICKERS.filter(s =>
+    learner.role === 'SUPER_ADMIN' ? true : s.unlockCondition(learner)
+  ).length;
+  const unlockedCadetStampsCount = ALL_CADET_STAMPS.filter(s =>
     learner.role === 'SUPER_ADMIN' ? true : s.unlockCondition(learner)
   ).length;
 
@@ -701,6 +706,61 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               >
                 <Rocket className="w-4 h-4" />
                 <span>{isHinglish ? 'Shuru Karein' : 'Start Quest'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : activeGrade === 5 ? (
+        /* CLASS 5: Final Primary Cadets Interactive Logbook */
+        <div
+          onClick={() => setIsCadetLogbookOpen(true)}
+          className="bg-white border border-indigo-300 hover:border-indigo-500 rounded-3xl p-6 shadow-sm relative overflow-hidden cursor-pointer transition-all hover:scale-[1.01] hover:shadow-indigo-500/10 group"
+        >
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start space-x-4">
+              <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200 text-3xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                {theme.specialWidget.emoji}
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-300 uppercase">
+                    {theme.specialWidget.badgeText}
+                  </span>
+                  <span className="text-xs font-bold text-slate-800">Class 5 • Iron Owl 🦉</span>
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-300 flex items-center space-x-1">
+                    <Sparkles className="w-3 h-3" />
+                    <span>{isHinglish ? 'Interactive Logbook Ready' : 'Interactive Logbook Ready'}</span>
+                  </span>
+                </div>
+                <h3 className="text-lg font-black text-slate-900 mt-1 group-hover:text-indigo-700 transition-colors flex items-center space-x-2">
+                  <span>{theme.specialWidget.title}</span>
+                  <ArrowRight className="w-4 h-4 text-indigo-600 group-hover:translate-x-1 transition-transform" />
+                </h3>
+                <p className="text-xs text-slate-600 mt-0.5 max-w-xl">
+                  {isHinglish
+                    ? 'Apna Cadet Logbook kholein, earned medals stamp karein aur sabhi 16 collect karein!'
+                    : `${theme.specialWidget.subtitle} Tap to open your logbook, stamp earned medals, and collect all ${ALL_CADET_STAMPS.length}!`}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-3 self-stretch sm:self-auto justify-between sm:justify-start">
+              <div className="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200 text-center min-w-[140px] flex-shrink-0">
+                <span className="text-[10px] text-slate-500 block font-medium uppercase tracking-wider">{theme.specialWidget.statLabel}</span>
+                <span className="text-lg font-black text-indigo-900 mt-1 block">
+                  {unlockedCadetStampsCount} / {ALL_CADET_STAMPS.length} 🎖️
+                </span>
+              </div>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsCadetLogbookOpen(true);
+                }}
+                className="px-4 py-2.5 bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600 hover:from-indigo-500 hover:to-blue-500 text-white font-black text-xs rounded-xl shadow-md flex items-center space-x-1.5 flex-shrink-0 active:scale-95 transition-transform cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>{isHinglish ? 'Logbook Kholein 📘' : 'Open Logbook'}</span>
               </button>
             </div>
           </div>
@@ -1347,6 +1407,16 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
         <LeoStickerBookModal
           isOpen={isStickerBookOpen}
           onClose={() => setIsStickerBookOpen(false)}
+          learner={learner}
+          onStartQuiz={() => onNavigate('COURSES', { grade: activeGrade })}
+        />
+      )}
+
+      {/* Final Primary Cadet Logbook Modal (Class 5 Exclusive) */}
+      {activeGrade === 5 && (
+        <CadetLogbookModal
+          isOpen={isCadetLogbookOpen}
+          onClose={() => setIsCadetLogbookOpen(false)}
           learner={learner}
           onStartQuiz={() => onNavigate('COURSES', { grade: activeGrade })}
         />
