@@ -734,6 +734,46 @@ export class ApiClient {
     });
   }
 
+  public static async getSchoolAnalytics(teacherId: string): Promise<{
+    success: boolean;
+    redeemedStudents: Array<{
+      id: string;
+      fullName: string;
+      email: string;
+      grade: number;
+      schoolName?: string;
+      quizzesCompletedCount: number;
+      code: string;
+    }>;
+    liveAttempts: Array<{
+      id: string;
+      learnerId: string;
+      name: string;
+      schoolName?: string;
+      grade: number;
+      subject: string;
+      topic: string;
+      score: number;
+      maxScore: number;
+      accuracy: number;
+      date: string;
+      status: 'PASSED' | 'NEEDS_REVIEW' | 'CRITICAL';
+    }>;
+    weakPoints: Array<{
+      id: string;
+      subject: string;
+      topic: string;
+      grade: number;
+      strugglingCount: number;
+      totalStudents: number;
+      avgAccuracy: number;
+      severity: 'CRITICAL' | 'MODERATE' | 'GOOD';
+      remedialNote: string;
+    }>;
+  }> {
+    return this.request(`/school/analytics/${encodeURIComponent(teacherId)}`);
+  }
+
   // ==========================================
   // In-School Same-WiFi Digital Tests
   // ==========================================

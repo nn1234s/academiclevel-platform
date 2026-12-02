@@ -3276,6 +3276,127 @@ apiRouter.get('/school/pack-status/:teacherId', (req, res) => {
   }
 });
 
+apiRouter.get('/school/analytics/:teacherId', (req, res) => {
+  try {
+    const { teacherId } = req.params;
+    if (!teacherId) return res.status(400).json({ success: false, error: 'teacherId is required' });
+    if (!requireSessionOrAdmin(req, res, teacherId)) return;
+
+    // 1. Find all students who redeemed this teacher's A-Codes
+    const redeemedStudents = db.prepare(`
+      SELECT DISTINCT l.id, l.fullName, l.email, l.grade, l.schoolName, l.quizzesCompletedCount, a.code
+      FROM acodes a
+      JOIN learners l ON a.redeemedBy = l.id
+      WHERE a.createdBy = ? AND a.isRedeemed = 1
+      ORDER BY l.fullName ASC
+    `).all(teacherId);
+
+    if (redeemedStudents.length === 0) {
+      return res.json({
+        success: true,
+        redeemedStudents: [],
+        liveAttempts: [],
+        weakPoints: []
+      });
+    }
+
+    const studentIds = redeemedStudents.map(s => s.id);
+    const placeholders = studentIds.map(() => '?').join(',');
+
+    // 2. Fetch real quiz attempts for those students
+    const rawAttempts = db.prepare(`
+      SELECT qa.*, l.fullName as studentName, l.schoolName as studentSchool
+      FROM quiz_attempts qa
+      JOIN learners l ON qa.learnerId = l.id
+      WHERE qa.learnerId IN (${placeholders})
+      ORDER BY qa.createdAt DESC
+      LIMIT 150
+    `).all(...studentIds);
+
+    const liveAttempts = rawAttempts.map(qa => {
+      const max = Math.max(1, Number(qa.maxScore || 5));
+      const score = Number(qa.score || 0);
+      const accuracy = Math.round((score / max) * 100);
+      const status = accuracy >= 80 ? 'PASSED' : accuracy >= 50 ? 'NEEDS_REVIEW' : 'CRITICAL';
+      return {
+        id: qa.id,
+        learnerId: qa.learnerId,
+        name: qa.studentName,
+        schoolName: qa.studentSchool || '',
+        grade: qa.grade,
+        subject: String(qa.subjectId || '').toUpperCase(),
+        topic: qa.levelNode,
+        score,
+        maxScore: max,
+        accuracy,
+        date: qa.createdAt,
+        status
+      };
+    });
+
+    // 3. Compute real Conceptual Weak Points grouped by (grade, subject, topic)
+    const topicMap = new Map();
+    for (const att of liveAttempts) {
+      const key = `${att.grade}::${att.subject}::${att.topic}`;
+      if (!topicMap.has(key)) {
+        topicMap.set(key, {
+          id: key,
+          grade: att.grade,
+          subject: att.subject,
+          topic: att.topic,
+          attempts: [],
+          studentBest: new Map()
+        });
+      }
+      const grp = topicMap.get(key);
+      grp.attempts.push(att.accuracy);
+      const prev = grp.studentBest.get(att.learnerId);
+      if (prev === undefined || att.accuracy > prev) {
+        grp.studentBest.set(att.learnerId, att.accuracy);
+      }
+    }
+
+    const weakPoints = Array.from(topicMap.values()).map(grp => {
+      const totalStudents = grp.studentBest.size;
+      let strugglingCount = 0;
+      grp.studentBest.forEach(acc => {
+        if (acc < 70) strugglingCount++;
+      });
+      const avgAccuracy = Math.round(
+        grp.attempts.reduce((sum, a) => sum + a, 0) / Math.max(1, grp.attempts.length)
+      );
+      const severity = avgAccuracy < 55 ? 'CRITICAL' : avgAccuracy < 75 ? 'MODERATE' : 'GOOD';
+      const remedialNote =
+        severity === 'CRITICAL'
+          ? `Students averaged ${avgAccuracy}% on ${grp.topic}. Recommend classroom revision and a quick 5-question remedial practice.`
+          : severity === 'MODERATE'
+          ? `${strugglingCount} of ${totalStudents} students scored below 70%. Review key concepts and solved examples in class.`
+          : `Strong mastery (${avgAccuracy}% average) across ${totalStudents} student(s). Ready for the next topic!`;
+
+      return {
+        id: grp.id,
+        subject: grp.subject,
+        topic: grp.topic,
+        grade: grp.grade,
+        strugglingCount,
+        totalStudents,
+        avgAccuracy,
+        severity,
+        remedialNote
+      };
+    }).sort((a, b) => a.avgAccuracy - b.avgAccuracy);
+
+    res.json({
+      success: true,
+      redeemedStudents,
+      liveAttempts,
+      weakPoints
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // ==========================================
 // In-School Same-WiFi Digital Tests (Teacher ₹2,499 Pack)
 // ==========================================

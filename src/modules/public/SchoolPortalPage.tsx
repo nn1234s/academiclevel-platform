@@ -81,6 +81,10 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   const [isTeacherDashboard, setIsTeacherDashboard] = useState<boolean>(false);
   const [isTeacherActive, setIsTeacherActive] = useState<boolean>(false);
   const [serverAcodes, setServerAcodes] = useState<any[]>([]);
+  const [realRedeemedStudents, setRealRedeemedStudents] = useState<any[]>([]);
+  const [realLiveAttempts, setRealLiveAttempts] = useState<any[]>([]);
+  const [realWeakPoints, setRealWeakPoints] = useState<any[]>([]);
+  const [isLoadingAnalytics, setIsLoadingAnalytics] = useState<boolean>(false);
   const [codeFilter, setCodeFilter] = useState<'ALL' | 'AVAILABLE' | 'REDEEMED'>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -99,6 +103,23 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   const [schoolName, setSchoolName] = useState('');
   const [authError, setAuthError] = useState('');
   const [isSubmittingAuth, setIsSubmittingAuth] = useState(false);
+
+  const loadRealAnalytics = async (teacherId: string) => {
+    if (!teacherId) return;
+    setIsLoadingAnalytics(true);
+    try {
+      const res = await ApiClient.getSchoolAnalytics(teacherId);
+      if (res && res.success) {
+        setRealRedeemedStudents(res.redeemedStudents || []);
+        setRealLiveAttempts(res.liveAttempts || []);
+        setRealWeakPoints(res.weakPoints || []);
+      }
+    } catch (err) {
+      console.error('Failed to load school analytics:', err);
+    } finally {
+      setIsLoadingAnalytics(false);
+    }
+  };
 
   // Check if current user is an authenticated Teacher with active school pack
   useEffect(() => {
@@ -120,10 +141,12 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
             if (res.packType === 'PLUS_20') setSelectedPack('PLUS_20');
             else setSelectedPack('LITE_40');
             setActiveTab('ACODES');
+            loadRealAnalytics(currentLearner.id);
           } else if (localStorage.getItem(`al_school_pack_active_${currentLearner.id}`) === 'true') {
             setIsTeacherDashboard(true);
             setIsTeacherActive(true);
             setActiveTab('ACODES');
+            loadRealAnalytics(currentLearner.id);
           }
         })
         .catch(() => {
@@ -1019,143 +1042,225 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
 
         {/* TAB 2: LIVE STUDENT QUIZ TRACKER */}
         {activeTab === 'TRACKER' && (
-          <div className="bg-white border border-[#E0E0E0] rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div>
-                <h3 className="text-lg font-black text-[#212121] flex items-center space-x-2">
-                  <BarChart3 className="w-5 h-5 text-amber-400" />
+                <h3 className="text-lg font-black text-slate-900 flex items-center space-x-2">
+                  <BarChart3 className="w-5 h-5 text-indigo-600" />
                   <span>Classroom Live Quiz Activity Feed</span>
                 </h3>
-                <p className="text-xs text-[#616161] mt-0.5">
-                  Real-time monitoring of Class 10 student assessments and quiz scores.
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {isTeacherDashboard
+                    ? `Tracking real quiz attempts from students who redeemed your Classroom A-Codes (${realRedeemedStudents.length} active student${realRedeemedStudents.length === 1 ? '' : 's'}).`
+                    : 'Sample preview of real-time student quiz tracking included with your ₹2,499 School Pack.'}
                 </p>
               </div>
               <div className="flex items-center space-x-2 text-xs">
-                <span className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-[#00796B] rounded-lg font-mono font-bold">
-                  ● Live Feed Active
-                </span>
+                {isTeacherDashboard ? (
+                  <>
+                    <span className="px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg font-mono font-bold">
+                      {realRedeemedStudents.length} A-Code Student{realRedeemedStudents.length === 1 ? '' : 's'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => currentLearner && loadRealAnalytics(currentLearner.id)}
+                      className="px-3 py-1 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 rounded-lg font-bold cursor-pointer"
+                    >
+                      {isLoadingAnalytics ? 'Refreshing...' : 'Refresh'}
+                    </button>
+                  </>
+                ) : (
+                  <span className="px-3 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg font-mono font-bold">
+                    Sample Preview
+                  </span>
+                )}
               </div>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100 text-slate-600 font-mono uppercase text-[10px] border-b border-slate-200">
-                  <tr>
-                    <th className="p-3">Student Name</th>
-                    <th className="p-3">Subject &amp; Class</th>
-                    <th className="p-3">Curriculum Topic</th>
-                    <th className="p-3 text-center">Score</th>
-                    <th className="p-3 text-center">Accuracy</th>
-                    <th className="p-3">Timestamp</th>
-                    <th className="p-3 text-right">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {sampleScores.map(s => (
-                    <tr key={s.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="p-3 font-bold text-slate-900 flex items-center space-x-2">
-                        <span className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] font-bold">
-                          {s.name.charAt(0)}
-                        </span>
-                        <span>{s.name}</span>
-                      </td>
-                      <td className="p-3 text-slate-600">
-                        {s.subject} (Cl. {s.grade})
-                      </td>
-                      <td className="p-3 text-slate-700 font-medium">
-                        {s.topic}
-                      </td>
-                      <td className="p-3 text-center font-mono font-bold text-slate-900">
-                        {s.score} / {s.maxScore}
-                      </td>
-                      <td className="p-3 text-center font-mono font-bold">
-                        <span className={`px-2 py-0.5 rounded ${
-                          s.accuracy >= 80 ? 'bg-emerald-100 text-emerald-800' :
-                          s.accuracy >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
-                        }`}>
-                          {s.accuracy}%
-                        </span>
-                      </td>
-                      <td className="p-3 text-slate-500 text-[11px] font-mono">
-                        {s.date}
-                      </td>
-                      <td className="p-3 text-right">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          s.status === 'PASSED' ? 'bg-emerald-100 text-emerald-800' :
-                          s.status === 'NEEDS_REVIEW' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
-                        }`}>
-                          {s.status === 'PASSED' ? 'Passed' : s.status === 'NEEDS_REVIEW' ? 'Review' : 'Critical Gap'}
-                        </span>
-                      </td>
-                    </tr>
+            {/* Active A-Code Students Strip (Real Teacher Mode) */}
+            {isTeacherDashboard && realRedeemedStudents.length > 0 && (
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="text-[11px] font-black text-slate-700 uppercase tracking-wider">
+                  Enrolled Students via Your A-Codes ({realRedeemedStudents.length})
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {realRedeemedStudents.map(st => (
+                    <span
+                      key={st.id}
+                      className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-800 shadow-2xs"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span>{st.fullName}</span>
+                      <span className="text-[10px] text-slate-400">Cl. {st.grade}</span>
+                      <span className="text-[10px] font-mono text-indigo-600">({st.code})</span>
+                    </span>
                   ))}
-                </tbody>
-              </table>
-            </div>
+                </div>
+              </div>
+            )}
+
+            {isTeacherDashboard && realLiveAttempts.length === 0 ? (
+              <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
+                <p className="text-sm font-bold text-slate-800">
+                  {realRedeemedStudents.length === 0
+                    ? 'No students have redeemed your A-Codes yet.'
+                    : `${realRedeemedStudents.length} student(s) enrolled — waiting for their first quiz attempt!`}
+                </p>
+                <p className="text-xs text-slate-500 max-w-md mx-auto">
+                  Share an A-Code from your <strong>Classroom A-Codes</strong> tab (using <strong>Send 1 Random Code</strong>). As soon as your students complete any quiz, their real scores and accuracy will appear right here.
+                </p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-100 text-slate-600 font-mono uppercase text-[10px] border-b border-slate-200">
+                    <tr>
+                      <th className="p-3">Student Name</th>
+                      <th className="p-3">Subject &amp; Class</th>
+                      <th className="p-3">Curriculum Topic</th>
+                      <th className="p-3 text-center">Score</th>
+                      <th className="p-3 text-center">Accuracy</th>
+                      <th className="p-3">Timestamp</th>
+                      <th className="p-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {(isTeacherDashboard ? realLiveAttempts : sampleScores).map(s => (
+                      <tr key={s.id} className="hover:bg-slate-50 transition-colors">
+                        <td className="p-3 font-bold text-slate-900 flex items-center space-x-2">
+                          <span className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] font-bold">
+                            {s.name.charAt(0)}
+                          </span>
+                          <span>{s.name}</span>
+                        </td>
+                        <td className="p-3 text-slate-600">
+                          {s.subject} (Cl. {s.grade})
+                        </td>
+                        <td className="p-3 text-slate-700 font-medium">
+                          {s.topic}
+                        </td>
+                        <td className="p-3 text-center font-mono font-bold text-slate-900">
+                          {s.score} / {s.maxScore}
+                        </td>
+                        <td className="p-3 text-center font-mono font-bold">
+                          <span className={`px-2 py-0.5 rounded ${
+                            s.accuracy >= 80 ? 'bg-emerald-100 text-emerald-800' :
+                            s.accuracy >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+                          }`}>
+                            {s.accuracy}%
+                          </span>
+                        </td>
+                        <td className="p-3 text-slate-500 text-[11px] font-mono">
+                          {isTeacherDashboard ? new Date(s.date).toLocaleString() : s.date}
+                        </td>
+                        <td className="p-3 text-right">
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            s.status === 'PASSED' ? 'bg-emerald-100 text-emerald-800' :
+                            s.status === 'NEEDS_REVIEW' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+                          }`}>
+                            {s.status === 'PASSED' ? 'Passed' : s.status === 'NEEDS_REVIEW' ? 'Review' : 'Critical Gap'}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
 
         {/* TAB 3: STUDENT WEAK POINTS DIAGNOSTICS */}
         {activeTab === 'WEAK_POINTS' && (
           <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
-            <div>
-              <h3 className="text-lg font-black text-slate-900 flex items-center space-x-2">
-                <TrendingDown className="w-5 h-5 text-rose-500" />
-                <span>Automated Conceptual Weak Point Diagnostics</span>
-              </h3>
-              <p className="text-xs text-slate-600 mt-0.5">
-                AI diagnostic scanner identifies chapters and concepts where multiple students failed mastery thresholds.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {weakPointTopics.map(w => (
-                <div
-                  key={w.id}
-                  className={`p-5 rounded-2xl border space-y-3 ${
-                    w.severity === 'CRITICAL'
-                      ? 'bg-rose-50/70 border-rose-200 ring-1 ring-rose-100'
-                      : w.severity === 'MODERATE'
-                      ? 'bg-amber-50/70 border-amber-200'
-                      : 'bg-emerald-50/70 border-emerald-200'
-                  }`}
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <div>
+                <h3 className="text-lg font-black text-slate-900 flex items-center space-x-2">
+                  <TrendingDown className="w-5 h-5 text-rose-500" />
+                  <span>Automated Conceptual Weak Point Diagnostics</span>
+                </h3>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {isTeacherDashboard
+                    ? 'Computed directly from quiz accuracy across students who redeemed your Classroom A-Codes.'
+                    : 'Sample diagnostic report showing how AcademicLevel spots weak chapters across your class.'}
+                </p>
+              </div>
+              {!isTeacherDashboard ? (
+                <span className="px-3 py-1 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg font-mono font-bold text-xs">
+                  Sample Preview
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => currentLearner && loadRealAnalytics(currentLearner.id)}
+                  className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 rounded-lg font-bold text-xs cursor-pointer"
                 >
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <span className="text-[10px] font-mono font-bold uppercase text-slate-500">
-                        {w.subject} • Class {w.grade}
-                      </span>
-                      <h4 className="font-extrabold text-sm text-slate-900 mt-0.5">
-                        {w.topic}
-                      </h4>
-                    </div>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-mono ${
-                      w.severity === 'CRITICAL' ? 'bg-rose-100 text-rose-800' :
-                      w.severity === 'MODERATE' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
-                    }`}>
-                      {w.avgAccuracy}% Avg Score
-                    </span>
-                  </div>
-
-                  <div className="text-xs text-slate-700 space-y-1">
-                    <p className="text-slate-600">
-                      Struggling Students: <strong className="text-slate-900">{w.strugglingCount} of {w.totalStudents}</strong>
-                    </p>
-                    <p className="text-[11px] text-slate-700 leading-relaxed italic bg-white p-2.5 rounded-xl border border-slate-200">
-                      💡 <strong>Teacher Diagnostic:</strong> {w.remedialNote}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => alert(`Launching 5-question remedial practice quiz for "${w.topic}". This will be assigned to all ${w.strugglingCount} struggling students!`)}
-                    className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
-                  >
-                    <span>Launch 5-Question Remedial Quiz</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
-                  </button>
-                </div>
-              ))}
+                  {isLoadingAnalytics ? 'Refreshing...' : 'Refresh Diagnostics'}
+                </button>
+              )}
             </div>
+
+            {isTeacherDashboard && realWeakPoints.length === 0 ? (
+              <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-2">
+                <p className="text-sm font-bold text-slate-800">
+                  No conceptual weak points detected yet.
+                </p>
+                <p className="text-xs text-slate-500 max-w-md mx-auto">
+                  Weak-point analytics will automatically populate as soon as your A-Code students complete quizzes!
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {(isTeacherDashboard ? realWeakPoints : weakPointTopics).map(w => (
+                  <div
+                    key={w.id}
+                    className={`p-5 rounded-2xl border space-y-3 ${
+                      w.severity === 'CRITICAL'
+                        ? 'bg-rose-50/70 border-rose-200 ring-1 ring-rose-100'
+                        : w.severity === 'MODERATE'
+                        ? 'bg-amber-50/70 border-amber-200'
+                        : 'bg-emerald-50/70 border-emerald-200'
+                    }`}
+                  >
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <span className="text-[10px] font-mono font-bold uppercase text-slate-500">
+                          {w.subject} • Class {w.grade}
+                        </span>
+                        <h4 className="font-extrabold text-sm text-slate-900 mt-0.5">
+                          {w.topic}
+                        </h4>
+                      </div>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-mono ${
+                        w.severity === 'CRITICAL' ? 'bg-rose-100 text-rose-800' :
+                        w.severity === 'MODERATE' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                      }`}>
+                        {w.avgAccuracy}% Avg Score
+                      </span>
+                    </div>
+
+                    <div className="text-xs text-slate-700 space-y-1">
+                      <p className="text-slate-600">
+                        Struggling Students: <strong className="text-slate-900">{w.strugglingCount} of {w.totalStudents}</strong>
+                      </p>
+                      <p className="text-[11px] text-slate-700 leading-relaxed italic bg-white p-2.5 rounded-xl border border-slate-200">
+                        💡 <strong>Teacher Diagnostic:</strong> {w.remedialNote}
+                      </p>
+                    </div>
+
+                    {isTeacherDashboard && (
+                      <button
+                        onClick={() => setActiveTab('WIFI_TESTS')}
+                        className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
+                      >
+                        <span>Create Remedial Wi-Fi Test for &ldquo;{w.topic}&rdquo;</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
