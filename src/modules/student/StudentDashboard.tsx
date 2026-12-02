@@ -45,6 +45,7 @@ import {
   Printer,
   Swords,
   Wifi,
+  KeyRound,
   Share2
 } from 'lucide-react';
 import { StudentMailboxModal } from './StudentMailboxModal';
@@ -61,6 +62,7 @@ interface StudentDashboardProps {
   onSelectGradeOverride?: (grade: Grade) => void;
   onNavigate: (module: string, extra?: any) => void;
   onOpenUpgradeModal: () => void;
+  onOpenACodeModal?: () => void;
   onOpenMailbox?: (reportId?: string | null) => void;
   initialOpenMailbox?: boolean;
   initialMailboxReportId?: string | null;
@@ -72,6 +74,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   onSelectGradeOverride,
   onNavigate,
   onOpenUpgradeModal,
+  onOpenACodeModal,
   onOpenMailbox,
   initialOpenMailbox = false,
   initialMailboxReportId = null,
@@ -1153,6 +1156,25 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           <div>
             <p className="text-xs font-bold text-slate-900 leading-snug">{isHinglish ? 'School Wi-Fi Test 🏫' : 'School Wi-Fi Test 🏫'}</p>
             <span className="text-[10px] text-slate-500 block mt-0.5">{isHinglish ? 'Teacher PIN se class exam dein' : 'Join Live Exam via PIN'}</span>
+          </div>
+        </button>
+
+        {/* Redeem School / Gift A-Code */}
+        <button
+          onClick={() => (onOpenACodeModal ? onOpenACodeModal() : onNavigate('PREMIUM'))}
+          className="bg-white hover:bg-amber-50/40 border border-amber-200 hover:border-amber-400 rounded-2xl p-3.5 sm:p-4 text-left transition-all group shadow-xs cursor-pointer active:scale-[0.98] flex flex-col justify-between"
+        >
+          <div className="flex items-start justify-between gap-1.5 mb-2">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+              <KeyRound className="w-4 h-4 sm:w-5 sm:h-5" />
+            </div>
+            <span className="px-1.5 py-0.5 bg-amber-100 text-amber-800 text-[9px] font-black rounded-full uppercase tracking-wider shrink-0">
+              {isHinglish ? 'Voucher' : 'Voucher'}
+            </span>
+          </div>
+          <div>
+            <p className="text-xs font-bold text-slate-900 leading-snug">{isHinglish ? 'Redeem A-Code 🔑' : 'Redeem A-Code 🔑'}</p>
+            <span className="text-[10px] text-slate-500 block mt-0.5">{isHinglish ? 'School ya Teacher code lagayein' : 'Unlock School / Gift Pass'}</span>
           </div>
         </button>
 

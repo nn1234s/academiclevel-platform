@@ -28,6 +28,7 @@ import { InnovativeEdtechPage } from './modules/public/InnovativeEdtechPage';
 import { BlogPage } from './modules/public/BlogPage';
 import { DownloadsPage } from './modules/public/DownloadsPage';
 import { SchoolTestRunner } from './modules/public/SchoolTestRunner';
+import { SchoolStudentRedeemPanel } from './modules/public/SchoolStudentRedeemPanel';
 import { NotFoundPika } from './modules/public/NotFoundPika';
 import { AccountDeletionPage } from './modules/public/AccountDeletionPage';
 import { SchoolPortalPage } from './modules/public/SchoolPortalPage';
@@ -218,6 +219,7 @@ function resolveRouteFromPath(path: string, isAuth: boolean): RouteResolution {
   if (p === '/blog' || p.startsWith('/blog/') || p === '/changelog' || p === '/updates') return { route: 'BLOG' };
   if (p === '/downloads' || p === '/download') return { route: 'DOWNLOADS' };
   if (p === '/school-test' || p === '/join-test' || p === '/class-test') return { route: 'SCHOOL_TEST' };
+  if (p === '/redeemsc/student/panel' || p === '/redeemsc') return { route: 'SCHOOL_STUDENT_REDEEM_PANEL' };
   
   // Dedicated Curriculum Board Routes with Sample Questions & Free Signup
   if (p === '/curriculum/cbse' || p === '/cbse') return { route: 'CURRICULUM_CBSE' };
@@ -277,6 +279,7 @@ function getPathForRoute(route: string): string {
     case 'BLOG': return '/blog';
     case 'DOWNLOADS': return '/downloads';
     case 'SCHOOL_TEST': return '/school-test';
+    case 'SCHOOL_STUDENT_REDEEM_PANEL': return '/redeemsc/student/panel';
     case 'SITEMAP': return '/sitemap';
     case 'VERIFY_CERTIFICATE': return '/verify';
     case 'DASHBOARD': return '/';
@@ -1771,6 +1774,12 @@ export const App: React.FC = () => {
               onBack={() => navigateTo(isAuthenticated ? 'DASHBOARD' : 'HOME')}
             />
           )}
+          {currentRoute === 'SCHOOL_STUDENT_REDEEM_PANEL' && (
+            <SchoolStudentRedeemPanel
+              onBack={() => navigateTo(isAuthenticated ? 'DASHBOARD' : 'HOME')}
+              onSuccessGoDashboard={() => navigateTo('DASHBOARD')}
+            />
+          )}
           {currentRoute === 'SITEMAP' && (
             <SitemapPage onNavigate={navigateTo} />
           )}
@@ -1861,6 +1870,7 @@ export const App: React.FC = () => {
                   onOpenUpgradeModal={() => {
                     if (!quota?.hasActiveSubscription) setPaywallModalOpen(true);
                   }}
+                  onOpenACodeModal={() => setAcodeModalOpen(true)}
                   onOpenMailbox={(reportId) => {
                     refreshCurrentLearner();
                     if (reportId) setDashboardActiveReportId(reportId);

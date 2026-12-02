@@ -710,6 +710,30 @@ export class ApiClient {
     return this.request(`/school/pack-status/${teacherId}`);
   }
 
+  public static async redeemSchoolStudentPanel(params: {
+    code: string;
+    schoolName: string;
+    fullName: string;
+    grade: number;
+    section: string;
+    email?: string;
+    password?: string;
+    learnerId?: string;
+  }): Promise<{
+    success: boolean;
+    message?: string;
+    learner?: Learner;
+    token?: string;
+    generatedEmail?: string | null;
+    generatedPassword?: string | null;
+    error?: string;
+  }> {
+    return this.request('/school/student-redeem', {
+      method: 'POST',
+      body: JSON.stringify(params)
+    });
+  }
+
   // ==========================================
   // In-School Same-WiFi Digital Tests
   // ==========================================

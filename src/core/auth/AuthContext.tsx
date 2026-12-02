@@ -19,9 +19,10 @@ interface AuthContextType {
     parentName?: string;
     parentPin?: string;
     referredByCode?: string;
+    acode?: string;
     planTier?: string;
     utrReference?: string;
-  }) => Promise<{ success: boolean; error?: string }>;
+  }) => Promise<{ success: boolean; error?: string; acodeMessage?: string }>;
   loginStudent: (email: string, password?: string) => Promise<{ success: boolean; error?: string }>;
   loginSuperAdmin: (adminEmailInput?: string) => { success: boolean; error?: string };
   logout: () => void;
@@ -175,6 +176,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     parentName?: string;
     parentPin?: string;
     referredByCode?: string;
+    acode?: string;
     planTier?: string;
     utrReference?: string;
   }) => {
@@ -192,7 +194,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role: res.learner.role
         });
         setCurrentLearner(res.learner);
-        return { success: true };
+
+        // 2. Auto-redeem School / Gift A-Code if provided during Sign Up
+        const rawAcode = (params.acode || '').trim().toUpperCase();
+        const rawRef = (params.referredByCode || '').trim().toUpperCase();
+        const codeToRedeem = rawAcode || (rawRef.startsWith('AL-SCH-') || rawRef.startsWith('AL-FRND-') ? rawRef : '');
+        let acodeMessage: string | undefined;
+
+        if (codeToRedeem) {
+          try {
+            const redeemRes = await ApiClient.redeemACode(res.learner.id, codeToRedeem);
+            if (redeemRes?.success) {
+              acodeMessage = redeemRes.message || 'School A-Code activated!';
+              refreshCurrentLearner();
+            } else {
+              acodeMessage = redeemRes?.message || 'Account created, but A-Code could not be redeemed.';
+            }
+          } catch (acodeErr: any) {
+            acodeMessage = `Account created, but A-Code failed: ${acodeErr?.message || 'Invalid code'}`;
+          }
+        }
+
+        return { success: true, acodeMessage };
       }
     } catch (apiErr: any) {
       return { success: false, error: apiErr.message || 'Registration failed.' };

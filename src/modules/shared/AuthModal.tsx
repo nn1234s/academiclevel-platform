@@ -41,6 +41,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [parentName, setParentName] = useState('');
   const [parentPin, setParentPin] = useState('1234');
   const [referralCode, setReferralCode] = useState('');
+  const [acode, setAcode] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [captchaVerified, setCaptchaVerified] = useState(false);
@@ -104,10 +105,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         parentName,
         parentPin,
         referredByCode: referralCode,
-        planTier: 'FREE' // Free student tier (3 curriculum levels included)
+        acode,
+        planTier: 'FREE' // Free student tier (6 curriculum levels included)
       });
       setIsSubmitting(false);
       if (res.success) {
+        if (res.acodeMessage) {
+          setTimeout(() => alert(res.acodeMessage), 150);
+        }
         onSuccess?.('REGISTER');
         onClose();
       } else {
@@ -431,6 +436,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   className="w-full bg-[#f0f2f5] text-slate-800 placeholder-slate-400 px-3 py-2 rounded-[3px] font-mono uppercase focus:outline-none font-medium border border-transparent"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="block text-slate-700 font-semibold mb-0.5">
+                School / Teacher A-Code <span className="text-[10px] text-amber-600 font-bold">(Optional — Unlocks Paid Pass)</span>
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. AL-SCH-LTE-XXXX-1234"
+                value={acode}
+                onChange={e => setAcode(e.target.value.toUpperCase())}
+                className="w-full bg-amber-50/70 border border-amber-300 text-slate-900 placeholder-slate-400 px-3 py-2 rounded-[3px] font-mono uppercase focus:outline-none focus:border-amber-500 font-semibold"
+              />
             </div>
 
             {/* reCAPTCHA Widget */}

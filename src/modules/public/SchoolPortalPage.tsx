@@ -73,6 +73,8 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [pickedRandomCode, setPickedRandomCode] = useState<string | null>(null);
+  const [copiedRandomInvite, setCopiedRandomInvite] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'OFFER' | 'TRACKER' | 'WEAK_POINTS' | 'ACODES' | 'WIFI_TESTS'>('OFFER');
 
   // Teacher Dashboard Activation State
@@ -338,6 +340,25 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
     : (selectedPack === 'PLUS_20' ? 5 : 8);
 
   const availableCount = totalCodesCount - redeemedCount;
+
+  const handlePickRandomCodeForStudent = () => {
+    const pool = serverAcodes.length > 0
+      ? serverAcodes
+      : (selectedPack === 'PLUS_20' ? plusCodesFallback : liteCodesFallback);
+    const availablePool = pool.filter(c => !c.isRedeemed);
+    if (availablePool.length === 0) {
+      alert('All classroom A-Codes have already been redeemed!');
+      return;
+    }
+    const randomItem = availablePool[Math.floor(Math.random() * availablePool.length)];
+    setPickedRandomCode(randomItem.code);
+    setCopiedRandomInvite(false);
+  };
+
+  const getStudentInviteText = (codeStr: string) => {
+    const schoolTxt = schoolName.trim() || (currentLearner as any)?.schoolName || 'Our School';
+    return `🎓 Join ${schoolTxt} on AcademicLevel!\nUse your personal School A-Code: ${codeStr}\nRedeem here (no Parent PIN needed): https://academiclevel.in/redeemsc/student/panel?code=${encodeURIComponent(codeStr)}`;
+  };
 
   // Real-Time Student Quiz Tracker Data
   const sampleScores: DemoStudentScore[] = [
@@ -841,7 +862,15 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                 </p>
               </div>
 
-              <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePickRandomCodeForStudent}
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Send 1 Random Code</span>
+                </button>
                 <button
                   onClick={handleCopyAllCodes}
                   className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-xs rounded-xl shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
@@ -858,6 +887,49 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                 </button>
               </div>
             </div>
+
+            {/* Single Random Student Code Picker Card */}
+            {pickedRandomCode && (
+              <div className="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="text-[11px] font-black uppercase tracking-wider text-indigo-900">
+                    🎯 Random Available Code Picked for Student
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-3 py-1 rounded-xl bg-white border border-indigo-200 font-mono font-black text-sm text-indigo-950">
+                      {pickedRandomCode}
+                    </span>
+                    <span className="text-[11px] text-indigo-700 font-medium">
+                      Student link: <span className="font-mono underline">academiclevel.in/redeemsc/student/panel?code={pickedRandomCode}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(getStudentInviteText(pickedRandomCode));
+                      setCopiedRandomInvite(true);
+                      setTimeout(() => setCopiedRandomInvite(false), 2000);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+                  >
+                    {copiedRandomInvite ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedRandomInvite ? 'Invite Copied!' : 'Copy Student Invite'}</span>
+                  </button>
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(getStudentInviteText(pickedRandomCode))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center space-x-1.5"
+                  >
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span>WhatsApp Student</span>
+                  </a>
+                </div>
+              </div>
+            )}
 
             {/* Voucher Counter & Filter Bar */}
             <div className="p-4 bg-[#EEEEEE] rounded-2xl border border-[#E0E0E0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">

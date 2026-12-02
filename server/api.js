@@ -528,7 +528,7 @@ apiRouter.post('/auth/register', authLimiter, (req, res) => {
       token,
       learnerId,
       cleanEmail,
-      'STUDENT',
+      roleToSet,
       now,
       new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
     );
@@ -2864,6 +2864,172 @@ apiRouter.post('/acodes/redeem', (req, res) => {
       success: true,
       message: `Success! Redeemed ${acode.code}. You now have ${acode.durationDays} days of ${acode.planTier} Premium access!`,
       subscription
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ==========================================
+// School Student Panel Redemption (/redeemsc/student/panel)
+// ==========================================
+apiRouter.post('/school/student-redeem', authLimiter, (req, res) => {
+  try {
+    const {
+      code,
+      schoolName,
+      fullName,
+      grade,
+      section,
+      email,
+      password,
+      learnerId
+    } = req.body || {};
+
+    const cleanCode = String(code || '').trim().toUpperCase();
+    const cleanSchool = String(schoolName || '').trim();
+    const cleanName = String(fullName || '').trim();
+    const cleanGrade = Number(grade);
+    const cleanSection = String(section || '').trim().toUpperCase();
+
+    if (!cleanCode) return res.status(400).json({ success: false, error: 'Please enter your School A-Code.' });
+    if (!cleanSchool) return res.status(400).json({ success: false, error: 'Please enter your School Name.' });
+    if (!cleanName) return res.status(400).json({ success: false, error: 'Please enter your Full Name.' });
+    if (!cleanGrade || cleanGrade < 1 || cleanGrade > 12) return res.status(400).json({ success: false, error: 'Please select a valid Class (1–12).' });
+    if (!cleanSection) return res.status(400).json({ success: false, error: 'Please enter your Section (e.g. A, B, C).' });
+
+    const acode = db.prepare('SELECT * FROM acodes WHERE UPPER(code) = ?').get(cleanCode);
+    if (!acode) {
+      return res.status(404).json({ success: false, error: 'Invalid School A-Code. Please check with your teacher.' });
+    }
+    if (acode.isRedeemed) {
+      return res.status(400).json({ success: false, error: 'This School A-Code has already been redeemed by another student.' });
+    }
+    if (new Date(acode.expiresAt).getTime() < Date.now()) {
+      return res.status(400).json({ success: false, error: 'This School A-Code has expired.' });
+    }
+
+    const schoolWithSection = `${cleanSchool} (Sec ${cleanSection})`;
+    const now = new Date();
+    const nowIso = now.toISOString();
+    let targetLearnerId = learnerId ? String(learnerId).trim() : null;
+    let sessionToken = null;
+    let generatedEmail = null;
+    let generatedPassword = null;
+
+    if (targetLearnerId) {
+      if (!requireSessionOrAdmin(req, res, targetLearnerId)) return;
+      const existing = db.prepare('SELECT * FROM learners WHERE id = ?').get(targetLearnerId);
+      if (!existing) {
+        return res.status(404).json({ success: false, error: 'Student account not found.' });
+      }
+      if (acode.createdBy && acode.createdBy.trim().toLowerCase() === targetLearnerId.trim().toLowerCase()) {
+        return res.status(400).json({ success: false, error: 'Teachers cannot redeem their own A-Code as a student.' });
+      }
+      db.prepare(`
+        UPDATE learners
+        SET fullName = ?, grade = ?, schoolName = ?, updatedAt = ?
+        WHERE id = ?
+      `).run(cleanName, cleanGrade, schoolWithSection, nowIso, targetLearnerId);
+    } else {
+      const slug = cleanName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'student';
+      const cleanEmailInput = email ? String(email).trim().toLowerCase() : '';
+      const finalEmail = cleanEmailInput || `${slug}_${Math.floor(1000 + Math.random() * 9000)}@school.academiclevel.in`;
+      if (!cleanEmailInput) generatedEmail = finalEmail;
+
+      const existingEmail = db.prepare('SELECT id FROM learners WHERE email = ?').get(finalEmail);
+      if (existingEmail) {
+        return res.status(400).json({ success: false, error: 'An account with this email already exists. Please sign in first or leave email blank for a quick School ID.' });
+      }
+
+      const rawPwd = password && String(password).trim().length >= 6
+        ? String(password).trim()
+        : `AL${Math.floor(100000 + Math.random() * 900000)}`;
+      if (!password || String(password).trim().length < 6) generatedPassword = rawPwd;
+
+      const { hash: passwordHash, salt: passwordSalt } = hashStudentPassword(rawPwd);
+      targetLearnerId = 'lrn_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+      const referralCode = 'AL-' + cleanName.substring(0, 3).toUpperCase().replace(/[^A-Z]/g, 'X') + Math.floor(1000 + Math.random() * 9000);
+
+      db.prepare(`
+        INSERT INTO learners (
+          id, email, fullName, phone, board, grade, parentName, parentPin,
+          role, schoolName, isActive, quizzesCompletedCount, levelsCompletedCount,
+          classChangesUsedPremium, classChangesUsedPostExpiry, referralCode,
+          referredBy, referralQualified, currentStreakDays, longestStreakDays,
+          lastStudyDate, streakFreezesAvailable, coinBalance, passwordHash, passwordSalt,
+          createdAt, updatedAt
+        ) VALUES (?, ?, ?, NULL, 'CBSE', ?, ?, '1234', 'STUDENT', ?, 1, 0, 0, 0, 0, ?, NULL, 0, 1, 1, ?, 1, 10, ?, ?, ?, ?)
+      `).run(
+        targetLearnerId,
+        finalEmail,
+        cleanName,
+        cleanGrade,
+        schoolWithSection,
+        schoolWithSection,
+        referralCode,
+        nowIso.split('T')[0],
+        passwordHash,
+        passwordSalt,
+        nowIso,
+        nowIso
+      );
+
+      sessionToken = 'tok_' + crypto.randomBytes(24).toString('hex');
+      db.prepare(`
+        INSERT INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
+        VALUES (?, ?, ?, 'STUDENT', ?, ?)
+      `).run(
+        sessionToken,
+        targetLearnerId,
+        finalEmail,
+        nowIso,
+        new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
+      );
+    }
+
+    // Redeem A-Code & Create Active Subscription
+    const expiry = new Date(now.getTime() + acode.durationDays * 24 * 60 * 60 * 1000);
+    const subId = 'acode_sub_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+    db.prepare(`
+      INSERT INTO subscriptions (
+        id, learnerId, planTier, status, paymentMethod,
+        utrReference, payerUpiId, amountInr, durationDays,
+        startsAt, expiresAt, verifiedByAdmin, verifiedAt,
+        invoiceNumber, createdAt
+      ) VALUES (?, ?, ?, 'ACTIVE', 'ACODE_VOUCHER', ?, 'school_panel@acode', 0, ?, ?, ?, 'SCHOOL_STUDENT_PANEL', ?, ?, ?)
+    `).run(
+      subId,
+      targetLearnerId,
+      acode.planTier,
+      acode.code,
+      acode.durationDays,
+      nowIso,
+      expiry.toISOString(),
+      nowIso,
+      'INV-SCH-' + Math.floor(100000 + Math.random() * 900000),
+      nowIso
+    );
+
+    db.prepare('UPDATE acodes SET isRedeemed = 1, redeemedBy = ? WHERE code = ?').run(targetLearnerId, acode.code);
+
+    // Bonus +25 Coins
+    const updatedLearner = db.prepare('SELECT * FROM learners WHERE id = ?').get(targetLearnerId);
+    const newBal = (updatedLearner.coinBalance || 0) + 25;
+    db.prepare('UPDATE learners SET coinBalance = ? WHERE id = ?').run(newBal, targetLearnerId);
+
+    const finalLearner = sanitizeLearnerDto(db.prepare('SELECT * FROM learners WHERE id = ?').get(targetLearnerId));
+    finalLearner.hasActiveSubscription = true;
+    finalLearner.activePlan = acode.planTier;
+    exportDbToJsonStore();
+
+    res.json({
+      success: true,
+      message: `Success! School A-Code ${acode.code} activated for ${cleanName} (Class ${cleanGrade}-${cleanSection}). ${acode.durationDays} days of ${acode.planTier} access unlocked!`,
+      learner: finalLearner,
+      token: sessionToken,
+      generatedEmail,
+      generatedPassword
     });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
