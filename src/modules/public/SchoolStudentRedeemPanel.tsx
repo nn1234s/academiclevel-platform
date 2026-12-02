@@ -24,11 +24,12 @@ export const SchoolStudentRedeemPanel: React.FC<SchoolStudentRedeemPanelProps> =
   onSuccessGoDashboard
 }) => {
   const { currentLearner, isAuthenticated, refreshCurrentLearner } = useAuth();
+  const isLoggedInStudent = Boolean(isAuthenticated && currentLearner && currentLearner.role === 'STUDENT');
 
   const [code, setCode] = useState('');
   const [schoolName, setSchoolName] = useState('');
-  const [fullName, setFullName] = useState(currentLearner?.fullName || '');
-  const [grade, setGrade] = useState<number>(currentLearner?.grade || 10);
+  const [fullName, setFullName] = useState(isLoggedInStudent ? (currentLearner?.fullName || '') : '');
+  const [grade, setGrade] = useState<number>(isLoggedInStudent ? (currentLearner?.grade || 10) : 10);
   const [section, setSection] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -53,13 +54,13 @@ export const SchoolStudentRedeemPanel: React.FC<SchoolStudentRedeemPanelProps> =
   }, []);
 
   useEffect(() => {
-    if (currentLearner?.fullName && !fullName) {
+    if (isLoggedInStudent && currentLearner?.fullName && !fullName) {
       setFullName(currentLearner.fullName);
     }
-    if (currentLearner?.grade) {
+    if (isLoggedInStudent && currentLearner?.grade) {
       setGrade(currentLearner.grade);
     }
-  }, [currentLearner]);
+  }, [currentLearner, isLoggedInStudent]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,9 +91,9 @@ export const SchoolStudentRedeemPanel: React.FC<SchoolStudentRedeemPanelProps> =
         fullName: fullName.trim(),
         grade,
         section: section.trim().toUpperCase(),
-        email: !isAuthenticated && email.trim() ? email.trim() : undefined,
-        password: !isAuthenticated && password.trim() ? password.trim() : undefined,
-        learnerId: isAuthenticated && currentLearner ? currentLearner.id : undefined
+        email: !isLoggedInStudent && email.trim() ? email.trim() : undefined,
+        password: !isLoggedInStudent && password.trim() ? password.trim() : undefined,
+        learnerId: isLoggedInStudent && currentLearner ? currentLearner.id : undefined
       });
 
       if (!res.success || !res.learner) {
@@ -289,8 +290,8 @@ export const SchoolStudentRedeemPanel: React.FC<SchoolStudentRedeemPanelProps> =
             </div>
           </div>
 
-          {/* Optional Email/Password if not logged in */}
-          {!isAuthenticated && (
+          {/* Optional Email/Password if not logged in as a student */}
+          {!isLoggedInStudent && (
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
               <div className="text-[11px] font-bold text-slate-700">
                 Optional Account Credentials <span className="text-slate-400 font-normal">(Leave blank to auto-generate a quick School Login ID)</span>

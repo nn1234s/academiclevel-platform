@@ -2917,15 +2917,23 @@ apiRouter.post('/school/student-redeem', authLimiter, (req, res) => {
     let generatedEmail = null;
     let generatedPassword = null;
 
+    // Verify if caller actually has a valid student session matching targetLearnerId
     if (targetLearnerId) {
-      if (!requireSessionOrAdmin(req, res, targetLearnerId)) return;
-      const existing = db.prepare('SELECT * FROM learners WHERE id = ?').get(targetLearnerId);
-      if (!existing) {
-        return res.status(404).json({ success: false, error: 'Student account not found.' });
-      }
-      if (acode.createdBy && acode.createdBy.trim().toLowerCase() === targetLearnerId.trim().toLowerCase()) {
+      const authCtx = extractAuthContext(req);
+      const hasValidSession =
+        authCtx.isAdmin ||
+        (authCtx.sessionToken && isValidLearnerSession(authCtx.sessionToken, targetLearnerId));
+      const existing = hasValidSession
+        ? db.prepare('SELECT * FROM learners WHERE id = ?').get(targetLearnerId)
+        : null;
+      if (!existing || existing.role === 'TEACHER' || existing.role === 'SUPER_ADMIN') {
+        targetLearnerId = null;
+      } else if (acode.createdBy && acode.createdBy.trim().toLowerCase() === targetLearnerId.trim().toLowerCase()) {
         return res.status(400).json({ success: false, error: 'Teachers cannot redeem their own A-Code as a student.' });
       }
+    }
+
+    if (targetLearnerId) {
       db.prepare(`
         UPDATE learners
         SET fullName = ?, grade = ?, schoolName = ?, updatedAt = ?
