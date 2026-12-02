@@ -1712,13 +1712,13 @@ ${recipientName.trim()}`;
             {/* Email Dispatch Action Buttons */}
             <div className="space-y-2.5">
               <a
-                href="https://sites.google.com/view/suppportal/home"
+                href={submittedPhysicalClaim.mailtoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>Open Help Center (Live Chat, Email &amp; WhatsApp)</span>
+                <span>Open Mail &amp; Notify academiclevels@gmail.com</span>
                 <ExternalLink className="w-3.5 h-3.5 ml-1 opacity-70" />
               </a>
 
