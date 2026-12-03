@@ -9,6 +9,7 @@ import { WhatsDifferentFromChatGPT } from '../shared/WhatsDifferentFromChatGPT';
 import { WindowsAppBanner } from '../shared/WindowsAppBanner';
 import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
+import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
 import {
   Sparkles,
   Zap,
@@ -1210,6 +1211,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
+      {/* 11. 24x7 SUPPORT BANNER */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+        <div className="bg-gradient-to-r from-[#6257ed] via-[#5a4ee2] to-[#5144dc] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#80f0bd] animate-pulse" />
+              <span>24×7 Support • Live Chat, Email, Phone &amp; WhatsApp</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight">
+              Need Help? Our 24×7 AcademicLevel Support Team Is Always Here
+            </h2>
+            <p className="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+              Questions about CBSE quizzes, School A-Codes, payments, or account help? Visit our official Help Center anytime for instant live chat, email, phone, and WhatsApp support.
+            </p>
+          </div>
+          <a
+            href="https://sites.google.com/view/suppportal/home?authuser=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-white text-[#5144dc] hover:bg-indigo-50 font-black text-xs sm:text-sm shadow-lg transition-transform hover:-translate-y-0.5"
+          >
+            <span>Open 24×7 Help Center</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
+
       {/* UPI PG INSTANT ACTIVATION MODAL */}
       {activatePlanTier && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
@@ -1400,6 +1428,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       )}
+
+      {/* ZingQuark / AcademicLevel Support Widget */}
+      <ZingQuarkSupportWidget />
     </div>
   );
 };

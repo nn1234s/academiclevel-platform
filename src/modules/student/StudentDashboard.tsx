@@ -11,6 +11,7 @@ import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 import { WorldwideScholarships } from './WorldwideScholarships';
 import { LeoStickerBookModal, ALL_STICKERS } from './LeoStickerBookModal';
 import { CadetLogbookModal, ALL_CADET_STAMPS } from './CadetLogbookModal';
+import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
 import {
   Flame,
   Award,
@@ -1478,6 +1479,9 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
         isOpen={isParentReportOpen}
         onClose={() => setIsParentReportOpen(false)}
       />
+
+      {/* ZingQuark / AcademicLevel Support Widget */}
+      <ZingQuarkSupportWidget />
     </div>
   );
 };

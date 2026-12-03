@@ -1038,6 +1038,18 @@ export const App: React.FC = () => {
                       </div>
                     )}
                   </div>
+
+                  {/* Direct Tab: Support */}
+                  <a
+                    href="https://sites.google.com/view/suppportal/home?authuser=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 rounded-[3px] transition-colors flex items-center space-x-1.5 text-[#334155] hover:text-[#6257ed] hover:bg-white/60 cursor-pointer"
+                    title="24x7 Support & Help Center"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5 text-[#6257ed]" />
+                    <span>Support</span>
+                  </a>
                 </>
               ) : (
                 /* Authenticated Student Navigation */
@@ -1091,6 +1103,16 @@ export const App: React.FC = () => {
                   >
                     {t('nav_certificates')}
                   </button>
+                  <a
+                    href="https://sites.google.com/view/suppportal/home?authuser=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 rounded-[3px] transition-colors flex items-center space-x-1.5 text-[#334155] hover:text-[#6257ed] hover:bg-white/60 cursor-pointer"
+                    title="24x7 Support & Help Center"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5 text-[#6257ed]" />
+                    <span>Support</span>
+                  </a>
                 </>
               )}
             </nav>
@@ -1386,6 +1408,21 @@ export const App: React.FC = () => {
                     <Compass className="w-4 h-4 text-indigo-600" />
                     <span>Sitemap &amp; Directory</span>
                   </button>
+                  <a
+                    href="https://sites.google.com/view/suppportal/home?authuser=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full text-left p-3 rounded-xl text-[#5144dc] font-bold bg-indigo-50/70 hover:bg-indigo-100 flex items-center justify-between min-h-[44px]"
+                  >
+                    <span className="flex items-center space-x-2.5">
+                      <HelpCircle className="w-4 h-4 text-[#6257ed]" />
+                      <span>Support (Help Center)</span>
+                    </span>
+                    <span className="text-[10px] bg-white text-[#6257ed] px-2 py-0.5 rounded-full border border-indigo-200 font-bold">
+                      24×7 ↗
+                    </span>
+                  </a>
                 </div>
               </div>
             ) : (
@@ -1527,6 +1564,22 @@ export const App: React.FC = () => {
                     +10 Coins
                   </span>
                 </button>
+
+                <a
+                  href="https://sites.google.com/view/suppportal/home?authuser=0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full text-left p-3 rounded-xl text-[#5144dc] font-bold bg-indigo-50/70 hover:bg-indigo-100 flex items-center justify-between min-h-[44px] transition-colors"
+                >
+                  <div className="flex items-center space-x-2.5">
+                    <HelpCircle className="w-4 h-4 text-[#6257ed]" />
+                    <span>Support (Help Center)</span>
+                  </div>
+                  <span className="text-[10px] bg-white text-[#6257ed] px-2 py-0.5 rounded-full border border-indigo-200 font-bold">
+                    24×7 ↗
+                  </span>
+                </a>
 
                 <button
                   onClick={() => {
