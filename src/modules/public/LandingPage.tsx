@@ -11,6 +11,12 @@ import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
 import {
+  InteractiveQuizDemoSection,
+  CurriculumExplorerSection,
+  MeetNovaSection,
+  CertificateShowcaseSection
+} from './HomepageInteractiveShowcase';
+import {
   Sparkles,
   Zap,
   Award,
@@ -375,6 +381,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
+      {/* TRY ACADEMICLEVEL: INTERACTIVE QUIZ DEMO (NO REGISTRATION REQUIRED) */}
+      <InteractiveQuizDemoSection onStartFree={() => onOpenAuth('REGISTER')} />
+
       {/* 2. MOST POPULAR CONCEPT BOOSTER COURSE (MATERIAL 1 PAPER CARD) */}
       <section className="max-w-5xl mx-auto px-2 sm:px-4">
         <div className="md-card border border-[#E0E0E0] border-t-4 border-t-[#FF6D00] p-6 sm:p-10">
@@ -604,74 +613,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 5. INTERACTIVE BOARD & CLASS SELECTOR (CURRICULUM ENGINE) */}
-      <section className="max-w-4xl mx-auto px-1 sm:px-4">
-        <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-lg relative overflow-hidden">
-          <div className="text-center mb-8">
-            <span className="text-[10px] font-mono font-bold tracking-widest text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
-              Full Syllabus Coverage
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-              Explore Your Board &amp; Grade
-            </h2>
-            <p className="text-xs text-slate-600 mt-1">
-              Select your Board and Class to preview age-adaptive learning nodes.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">Select Your Board</label>
-              <div className="grid grid-cols-3 gap-2">
-                {(['CBSE'] as Board[]).map(b => (
-                  <button
-                    key={b}
-                    onClick={() => setSelectedBoard(b)}
-                    className={`py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      selectedBoard === b
-                        ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    {b}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">Select Class (1 to 12)</label>
-              <select
-                value={selectedGrade}
-                onChange={e => setSelectedGrade(Number(e.target.value) as Grade)}
-                className="w-full bg-slate-50 border border-slate-300 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-base sm:text-xs text-slate-900 focus:outline-none cursor-pointer"
-              >
-                {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(g => (
-                  <option key={g} value={g}>Class {g}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold text-slate-900">
-                {selectedBoard} Class {selectedGrade} Syllabus Configured
-              </span>
-              <p className="text-[11px] text-slate-500">
-                Structured chapter-wise practice: Foundation concepts, Applications, {selectedBoard} Exam PYQs &amp; Olympiad HOTS.
-              </p>
-            </div>
-            <button
-              onClick={() => onExploreCourse(selectedBoard, selectedGrade)}
-              className="w-full sm:w-auto px-5 py-3 sm:py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 whitespace-nowrap cursor-pointer active:scale-98"
-            >
-              <span>Preview Course</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* 5. CURRICULUM EXPLORER (CLASSES 1-12, SUBJECTS, CHAPTERS & SAMPLE QUIZZES) */}
+      <CurriculumExplorerSection
+        selectedBoard={selectedBoard}
+        selectedGrade={selectedGrade}
+        onSelectGrade={setSelectedGrade}
+        onExploreCourse={onExploreCourse}
+        onTryDemo={() => document.getElementById('interactive-demo')?.scrollIntoView({ behavior: 'smooth' })}
+      />
 
       {/* 6. 3 AGE-ADAPTIVE LEARNING TIERS */}
       <section className="max-w-5xl mx-auto px-4">
@@ -716,6 +665,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* MEET NOVA AI TUTOR */}
+      <MeetNovaSection onTryNova={() => (onNavigate ? onNavigate('NOVA_AI') : onOpenAuth('REGISTER'))} />
+
+      {/* CERTIFICATE SHOWCASE */}
+      <CertificateShowcaseSection onStartEarning={() => onOpenAuth('REGISTER')} />
 
       {/* INTERACTIVE 6-SLICE FEATURE WHEEL */}
       <FeatureWheelSection />
