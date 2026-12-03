@@ -1174,8 +1174,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             </span>
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-900 leading-snug">{isHinglish ? 'Redeem A-Code 🔑' : 'Redeem A-Code 🔑'}</p>
-            <span className="text-[10px] text-slate-500 block mt-0.5">{isHinglish ? 'School ya Teacher code lagayein' : 'Unlock School / Gift Pass'}</span>
+            <p className="text-xs font-bold text-slate-900 leading-snug">Redeem A-Code 🔑</p>
+            <span className="text-[10px] text-slate-500 block mt-0.5">{isHinglish ? 'Online, Gift ya School code lagayein' : 'Activate Subscription / Gift / School Pass'}</span>
           </div>
         </button>
 

@@ -445,11 +445,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <div>
               <label className="block text-slate-700 font-semibold mb-0.5">
-                School / Teacher A-Code <span className="text-[10px] text-amber-600 font-bold">(Optional — Unlocks Paid Pass)</span>
+                Activation A-Code <span className="text-[10px] text-amber-600 font-bold">(Optional — Online Purchase / Partner / School)</span>
               </label>
               <input
                 type="text"
-                placeholder="e.g. AL-SCH-LTE-XXXX-1234"
+                placeholder="e.g. AL-XXXX-XXXX-1234"
                 value={acode}
                 onChange={e => setAcode(e.target.value.toUpperCase())}
                 className="w-full bg-amber-50/70 border border-amber-300 text-slate-900 placeholder-slate-400 px-3 py-2 rounded-[3px] font-mono uppercase focus:outline-none focus:border-amber-500 font-semibold"

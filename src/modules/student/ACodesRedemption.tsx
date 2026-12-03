@@ -46,11 +46,11 @@ export const ACodesRedemption: React.FC<ACodesRedemptionProps> = ({
 
       <div className="text-center mb-6">
         <span className="text-[10px] font-mono font-bold tracking-widest text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
-          Institutional Scholarships
+          Subscription &amp; Voucher Activation
         </span>
-        <h2 className="text-2xl font-extrabold text-slate-900 mt-2">Redeem ACode Voucher</h2>
+        <h2 className="text-2xl font-extrabold text-slate-900 mt-2">Redeem ACode</h2>
         <p className="text-xs text-slate-600 mt-1">
-          Enter your 16-character scholarship key (e.g. <span className="font-mono text-indigo-600 font-bold">AL-SCHOLAR-2026</span>) to activate instant premium access.
+          Enter your A-Code (from an online partner purchase, gift voucher, or school) — e.g. <span className="font-mono text-indigo-600 font-bold">AL-XXXX-XXXX</span> — to activate your subscription immediately.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export const ACodesRedemption: React.FC<ACodesRedemptionProps> = ({
           disabled={isSubmitting || !acodeInput.trim()}
           className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center space-x-2 cursor-pointer"
         >
-          <span>{isSubmitting ? 'Verifying ACode...' : 'Activate Scholarship Voucher'}</span>
+          <span>{isSubmitting ? 'Activating A-Code...' : 'Activate A-Code Subscription'}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
 
