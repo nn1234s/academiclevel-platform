@@ -1,0 +1,17 @@
+ACADEMICLEVEL SOURCE-AVAILABLE LICENSE
+Copyright (c) 2026 AcademicLevel (academiclevel.in). All Rights Reserved.
+
+1. Grant of Permission
+Permission is hereby granted to view, copy, modify, and distribute the source code of this software ("Software"), strictly subject to all restrictions and conditions below.
+
+2. Mandatory Attribution (Credits)
+All copies, forks, or derivative works of the Software must retain the original copyright notice above and clearly credit AcademicLevel (academiclevel.in) as the original creator in both the source code and user-facing documentation, footers, or "About" sections.
+
+3. Prohibition on Name, Domain, and Branding Use
+You may NOT use the name "AcademicLevel", the domain "academiclevel.in", any confusingly similar name or domain (including lookalike domains, typosquats, or different top-level domains such as .com, .org, .net, or .co), or any associated logos, trademarks, or branding to name, host, market, or endorse any copy, fork, or derivative work. Any distributed or hosted copy or derivative must be completely rebranded under a distinct name and domain.
+
+4. Exclusion of Proprietary Services ("Nova AI")
+This license applies ONLY to the source code provided in this repository. It grants NO license, right, or permission to access, connect to, scrape, reverse-engineer, replicate, or use "Nova AI", its APIs, models, prompts, backend infrastructure, or any other proprietary services or educational content owned or operated by AcademicLevel (academiclevel.in).
+
+5. No Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE.
