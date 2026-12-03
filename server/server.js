@@ -70,7 +70,7 @@ app.get(['/halloffame', '/halloffame/', '/halloffame.html', '/halloffame/index.h
     return res.sendFile(distFile);
   }
   if (fs.existsSync(path.join(DIST_PATH, 'index.html'))) {
-    return res.sendFile(path.join(DIST_PATH, 'index.html'));
+    return res.sendFile('index.html', { root: DIST_PATH });
   }
   res.status(404).send('Security Hall of Fame file not found.');
 });
@@ -86,7 +86,7 @@ app.get(['/policies', '/policies/', '/policies.html'], (req, res) => {
     return res.sendFile(distFile);
   }
   if (fs.existsSync(path.join(DIST_PATH, 'index.html'))) {
-    return res.sendFile(path.join(DIST_PATH, 'index.html'));
+    return res.sendFile('index.html', { root: DIST_PATH });
   }
   res.status(404).send('Policies page not found.');
 });
@@ -103,7 +103,7 @@ if (fs.existsSync(DIST_PATH)) {
   app.use((req, res, next) => {
     if ((req.method === 'GET' || req.method === 'HEAD') && !req.url.startsWith('/api')) {
       res.setHeader('Cache-Control', 'no-cache');
-      return res.sendFile(path.join(DIST_PATH, 'index.html'));
+      return res.sendFile('index.html', { root: DIST_PATH });
     }
     next();
   });
