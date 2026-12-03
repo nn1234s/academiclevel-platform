@@ -10,6 +10,7 @@ import { WindowsAppBanner } from '../shared/WindowsAppBanner';
 import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
+import { SchoolWifiDemoPreview } from './SchoolWifiDemoPreview';
 import {
   InteractiveQuizDemoSection,
   CurriculumExplorerSection,
@@ -43,7 +44,9 @@ import {
   AlertTriangle,
   School,
   BarChart3,
-  KeyRound
+  KeyRound,
+  Wifi,
+  Lock
 } from 'lucide-react';
 
 interface LandingPageProps {
@@ -280,8 +283,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
             <div className="md-chip inline-flex items-center space-x-2 px-3 py-1 text-xs font-bold bg-[#E8EAF6] border border-[#C5CAE9] text-[#283593]">
               <Bot className="w-3.5 h-3.5 text-[#3F51B5]" />
-              <span>India&apos;s K-12 AI Learning Platform</span>
+              <span>Most ADVANCED AI QUIZ Platform</span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => document.getElementById('landing-school-wifi-spotlight')?.scrollIntoView({ behavior: 'smooth' })}
+              className="md-chip inline-flex items-center space-x-1.5 px-3 py-1 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 transition-colors cursor-pointer"
+            >
+              <Wifi className="w-3.5 h-3.5 text-emerald-600" />
+              <span>In-School Same-Wi-Fi Digital Exams</span>
+            </button>
 
             <a
               href="/most-innovative-edtech"
@@ -481,10 +493,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <span>Autonomous Intelligence</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-[#212121]">
-            Most Elite AI Quiz Platform
+            Most ADVANCED AI QUIZ Platform
           </h2>
           <p className="text-xs sm:text-sm text-[#616161] max-w-2xl mx-auto">
-            AcademicLevel replaces rigid classroom schedules with an autonomous, 24/7 adaptive AI quiz engine tailored precisely to your syllabus, strengths, and pace.
+            Built with AI leaders from AI&apos;s most prestigious models — combining autonomous 24/7 adaptive quizzes for students with cheat-proof In-School Same-Wi-Fi Digital Exams for classrooms.
           </p>
 
           {/* 4 Stats Grid */}
@@ -996,42 +1008,96 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         />
       </section>
 
-      {/* 9. FOR SCHOOLS, EDUCATORS & INSTITUTIONS: CLASSROOM PACK & INTELLIGENCE */}
-      <section className="max-w-6xl mx-auto px-4 mt-16">
-        <div className="bg-white border-2 border-indigo-200 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
-          {/* Subtle glow background */}
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
+      {/* 9. FOR SCHOOLS, EDUCATORS & INSTITUTIONS: CLASSROOM PACK & IN-SCHOOL WIFI EXAMS */}
+      <section id="landing-school-wifi-spotlight" className="max-w-6xl mx-auto px-4 mt-16">
+        <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 border-2 border-indigo-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden text-white">
           {/* Header */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold shadow-xs">
-                <School className="w-4 h-4 text-amber-600" />
-                <span>FOR SCHOOLS, COACHINGS &amp; TUTORS</span>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold shadow-xs">
+                <Wifi className="w-4 h-4 text-emerald-300" />
+                <span>IN-SCHOOL SAME WI-FI EXAMS + AI-POWERED ASSESSMENT</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                Institutional Classroom Pack • <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-indigo-600">₹2,499 Flat</span>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                Run Cheat-Proof Digital Class Tests on Your School Wi-Fi—Powered by{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-200 to-cyan-300">
+                  AI&apos;s Most Prestigious Models.
+                </span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Empower your batch with <strong className="text-slate-900">20 Plus (180 Days)</strong> or <strong className="text-slate-900">40 Lite (60 Days)</strong> A-Codes, live quiz tracking, and automated conceptual weak point diagnostics.
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Combine next-gen AI quiz generation with strict classroom security. Create custom MCQ papers or auto-pick CBSE/ICSE questions in seconds, project a 6-digit Classroom PIN, and lock exam access exclusively to your school&apos;s Wi-Fi IP—blocking home logins and mobile data automatically.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
               <button
                 type="button"
-                onClick={() => onNavigate ? onNavigate('SCHOOL_PORTAL') : (window.location.href = '/school')}
-                className="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-amber-900/20 transition-all flex items-center justify-center space-x-2 cursor-pointer transform hover:scale-[1.02]"
+                onClick={() => document.getElementById('landing-school-wifi-demo-card')?.scrollIntoView({ behavior: 'smooth' })}
+                className="px-5 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer"
               >
-                <School className="w-4 h-4 text-white" />
-                <span>Open School Portal (₹2,499) ↗</span>
+                <Wifi className="w-4 h-4" />
+                <span>Create School Wi-Fi Test</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate ? onNavigate('SCHOOL_PORTAL') : (window.location.href = '/school')}
+                className="px-5 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center space-x-2 cursor-pointer"
+              >
+                <School className="w-4 h-4 text-amber-300" />
+                <span>Explore Teacher Admin Dashboard</span>
               </button>
             </div>
           </div>
 
+          {/* 4-Card Feature Spotlight */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 text-slate-900">
+            <div className="bg-white rounded-2xl p-5 space-y-2 shadow-md">
+              <div className="flex items-center space-x-2 text-emerald-700 font-black text-xs">
+                <Lock className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Strict Same-Wi-Fi IP Lock</span>
+              </div>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                Automatically locks the exam to your school router&apos;s IP address, blocking any student device trying to enter or submit from home Wi-Fi or 4G/5G mobile data.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl p-5 space-y-2 shadow-md">
+              <div className="flex items-center space-x-2 text-indigo-700 font-black text-xs">
+                <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
+                <span>1-Click AI &amp; CBSE Auto-Pick</span>
+              </div>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                Instantly pull verified CBSE/ICSE questions (+5, +10, or +15 questions) powered by top AI models, or add custom teacher-written MCQs with explanations.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl p-5 space-y-2 shadow-md">
+              <div className="flex items-center space-x-2 text-blue-700 font-black text-xs">
+                <KeyRound className="w-4 h-4 text-blue-600 shrink-0" />
+                <span>Instant 6-Digit Classroom PIN</span>
+              </div>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                Project a single live PIN in class to start timed digital exams across computer labs or student devices with zero setup friction.
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl p-5 space-y-2 shadow-md">
+              <div className="flex items-center space-x-2 text-amber-700 font-black text-xs">
+                <BarChart3 className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>All-in-One Teacher Portal</span>
+              </div>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                Manage 40+ Classroom A-Codes, monitor the Live Quiz Tracker, and identify Conceptual Weak Points across your entire batch in real time.
+              </p>
+            </div>
+          </div>
+
+          {/* Non-Functional Demo Preview Builder */}
+          <div id="landing-school-wifi-demo-card" className="mt-8">
+            <SchoolWifiDemoPreview
+              onGetSchoolPack={() => (onNavigate ? onNavigate('SCHOOL_PORTAL') : (window.location.href = '/school'))}
+            />
+          </div>
+
           {/* 3 Core Highlights Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 text-slate-900">
             {/* 1. Bulk A-Codes Voucher Pack */}
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
               <div className="flex items-center space-x-2.5 text-amber-700 font-bold text-sm">
@@ -1150,17 +1216,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           {/* Bottom Action Strip */}
-          <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-slate-600">
-              🛡️ <strong>Strict Role Isolation:</strong> Dedicated educator portal. Student accounts cannot view teacher diagnostics or quiz solutions.
+          <div className="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-slate-200">
+              🛡️ <strong className="text-white">Strict Role Isolation:</strong> Dedicated educator portal. Student accounts cannot view teacher diagnostics or quiz solutions.
             </div>
             <button
               type="button"
               onClick={() => onNavigate ? onNavigate('SCHOOL_PORTAL') : (window.location.href = '/school')}
-              className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center space-x-1.5 cursor-pointer shrink-0"
+              className="px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs rounded-xl shadow-xs transition-all flex items-center space-x-1.5 cursor-pointer shrink-0"
             >
               <span>Explore /school Offer &amp; Teacher Portal</span>
-              <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+              <ArrowRight className="w-3.5 h-3.5 text-indigo-600" />
             </button>
           </div>
         </div>

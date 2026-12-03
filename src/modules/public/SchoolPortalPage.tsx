@@ -5,6 +5,7 @@ import { StorageRLSLayer } from '../../core/storage/StorageRLSLayer';
 import { PaymentService } from '../../services/paymentService';
 import { WhatsDifferentFromChatGPT } from '../shared/WhatsDifferentFromChatGPT';
 import { TeacherWifiTestManager } from './TeacherWifiTestManager';
+import { SchoolWifiDemoPreview } from './SchoolWifiDemoPreview';
 import {
   Wifi,
   GraduationCap,
@@ -529,9 +530,9 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
       {/* Top Banner / Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 border-b border-indigo-900/40 pt-10 pb-12 px-4 sm:px-8 text-white">
         <div className="max-w-5xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold shadow-md">
-            <School className="w-4 h-4 text-amber-300" />
-            <span>{isTeacherDashboard ? 'TEACHER ADMIN DASHBOARD' : 'ACADEMICLEVEL FOR SCHOOLS & EDUCATORS'}</span>
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold shadow-md">
+            <Wifi className="w-4 h-4 text-emerald-300" />
+            <span>{isTeacherDashboard ? 'TEACHER ADMIN DASHBOARD' : 'IN-SCHOOL SAME WI-FI EXAMS + AI-POWERED ASSESSMENT'}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto">
@@ -541,16 +542,45 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
               </>
             ) : (
               <>
-                Institutional Classroom Pack • <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">₹2,499 Flat</span>
+                Run Cheat-Proof Digital Class Tests on Your School Wi-Fi—Powered by{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-amber-200 to-cyan-300">
+                  AI&apos;s Most Prestigious Models.
+                </span>
               </>
             )}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
             {isTeacherDashboard
               ? `Manage your classroom voucher keys, host same-Wi-Fi digital exams, and track live student quiz performance.`
-              : `Equip your entire classroom with 40 Lite (60 Days) or 20 Plus (180 Days) A-Codes, same-Wi-Fi digital class tests, live quiz tracking, and automated weak point diagnostics.`}
+              : `Combine next-gen AI quiz generation with strict classroom security. Create custom MCQ papers or auto-pick CBSE/ICSE questions in seconds, project a 6-digit Classroom PIN, and lock exam access exclusively to your school's Wi-Fi IP—blocking home logins and mobile data automatically.`}
           </p>
+
+          {!isTeacherDashboard && (
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('OFFER');
+                  setTimeout(() => {
+                    document.getElementById('school-wifi-demo-spotlight')?.scrollIntoView({ behavior: 'smooth' });
+                  }, 50);
+                }}
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-xs sm:text-sm shadow-lg shadow-emerald-900/30 transition-all flex items-center space-x-2 cursor-pointer"
+              >
+                <Wifi className="w-4 h-4" />
+                <span>Create School Wi-Fi Test</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('TRACKER')}
+                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm transition-all flex items-center space-x-2 cursor-pointer"
+              >
+                <BarChart3 className="w-4 h-4 text-amber-300" />
+                <span>Explore Teacher Admin Dashboard</span>
+              </button>
+            </div>
+          )}
 
           {/* Quick Tab Switcher */}
           <div className="pt-4 flex flex-wrap justify-center gap-2 text-xs font-bold">
@@ -651,6 +681,52 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-8 mt-8 space-y-8">
+        {/* PUBLIC FEATURE SPOTLIGHT + NON-FUNCTIONAL DEMO BUILDER */}
+        {!isTeacherDashboard && (
+          <div id="school-wifi-demo-spotlight" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+                <div className="flex items-center space-x-2 text-emerald-700 font-black text-sm">
+                  <Lock className="w-4 h-4 text-emerald-600" />
+                  <span>1. Strict Same-Wi-Fi IP Lock</span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Automatically locks the exam to your school router&apos;s IP address, blocking any student device trying to enter or submit from home Wi-Fi or 4G/5G mobile data.
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+                <div className="flex items-center space-x-2 text-indigo-700 font-black text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-600" />
+                  <span>2. 1-Click AI &amp; CBSE Question Bank Auto-Pick</span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Instantly pull verified CBSE/ICSE questions (+5, +10, or +15 questions) powered by top AI models, or add custom teacher-written MCQs with explanations.
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+                <div className="flex items-center space-x-2 text-blue-700 font-black text-sm">
+                  <KeyRound className="w-4 h-4 text-blue-600" />
+                  <span>3. Instant 6-Digit Classroom PIN</span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Project a single live PIN in class to start timed digital exams across computer labs or student devices with zero setup friction.
+                </p>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+                <div className="flex items-center space-x-2 text-amber-700 font-black text-sm">
+                  <BarChart3 className="w-4 h-4 text-amber-600" />
+                  <span>4. All-in-One Teacher Admin Portal</span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Manage 40+ Classroom A-Codes, monitor the Live Quiz Tracker, and identify Conceptual Weak Points across your entire batch in real time.
+                </p>
+              </div>
+            </div>
+
+            <SchoolWifiDemoPreview onGetSchoolPack={handleOpenGateway} />
+          </div>
+        )}
+
         {/* TEACHER DASHBOARD HEADER (ONLY WHEN ACTIVE & UNLOCKED) */}
         {isTeacherDashboard && (
           <div className="p-5 bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 border border-emerald-500/40 rounded-3xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg text-white">
