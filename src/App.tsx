@@ -1041,7 +1041,7 @@ export const App: React.FC = () => {
 
                   {/* Direct Tab: Support */}
                   <a
-                    href="https://sites.google.com/view/suppportal/home?authuser=0"
+                    href="/help/helprotocol/zingquark/help.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-2 rounded-[3px] transition-colors flex items-center space-x-1.5 text-[#334155] hover:text-[#6257ed] hover:bg-white/60 cursor-pointer"
@@ -1104,7 +1104,7 @@ export const App: React.FC = () => {
                     {t('nav_certificates')}
                   </button>
                   <a
-                    href="https://sites.google.com/view/suppportal/home?authuser=0"
+                    href="/help/helprotocol/zingquark/help.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-2 rounded-[3px] transition-colors flex items-center space-x-1.5 text-[#334155] hover:text-[#6257ed] hover:bg-white/60 cursor-pointer"
@@ -1409,7 +1409,7 @@ export const App: React.FC = () => {
                     <span>Sitemap &amp; Directory</span>
                   </button>
                   <a
-                    href="https://sites.google.com/view/suppportal/home?authuser=0"
+                    href="/help/helprotocol/zingquark/help.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileMenuOpen(false)}
@@ -1566,7 +1566,7 @@ export const App: React.FC = () => {
                 </button>
 
                 <a
-                  href="https://sites.google.com/view/suppportal/home?authuser=0"
+                  href="/help/helprotocol/zingquark/help.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
@@ -2174,7 +2174,7 @@ export const App: React.FC = () => {
                 <p>
                   UDYAM Reg: UDYAM-OD-19-0189385 • Support:{' '}
                   <a
-                    href="https://sites.google.com/view/suppportal/home"
+                    href="/help/helprotocol/zingquark/help.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-indigo-600 hover:underline font-semibold"
@@ -2432,7 +2432,7 @@ export const App: React.FC = () => {
                     </svg>
                   </a>
                   <a
-                    href="https://sites.google.com/view/suppportal/home"
+                    href="/help/helprotocol/zingquark/help.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-8 h-8 rounded-full border border-slate-200 hover:border-slate-800 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-all"

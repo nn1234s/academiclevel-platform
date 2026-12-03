@@ -315,7 +315,7 @@ export const ZingQuarkSupportWidget: React.FC = () => {
 
             <a
               className="zq-support-visit"
-              href="https://sites.google.com/view/suppportal/home?authuser=0"
+              href="/help/helprotocol/zingquark/help.html"
               target="_blank"
               rel="noopener noreferrer"
             >

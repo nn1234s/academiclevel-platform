@@ -256,7 +256,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="p-2.5 bg-slate-100 rounded-lg text-[11px] text-slate-600 border border-slate-200 my-2 text-left">
                   To reset your password, contact our{' '}
                   <a
-                    href="https://sites.google.com/view/suppportal/home"
+                    href="/help/helprotocol/zingquark/help.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#ff4b2b] underline font-semibold"

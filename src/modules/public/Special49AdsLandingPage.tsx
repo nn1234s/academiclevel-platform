@@ -1932,7 +1932,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
               <p>
                 UDYAM Reg: UDYAM-OD-19-0189385 • Support:{' '}
                 <a
-                  href="https://sites.google.com/view/suppportal/home"
+                  href="/help/helprotocol/zingquark/help.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-amber-300 hover:underline font-semibold"

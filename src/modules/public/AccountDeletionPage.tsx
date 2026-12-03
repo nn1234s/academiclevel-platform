@@ -357,7 +357,7 @@ export const AccountDeletionPage: React.FC<AccountDeletionPageProps> = ({
           <p>
             Need assistance or have privacy inquiries? Reach our Data Protection Officer via our{' '}
             <a
-              href="https://sites.google.com/view/suppportal/home"
+              href="/help/helprotocol/zingquark/help.html"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#3F51B5] hover:underline font-medium"

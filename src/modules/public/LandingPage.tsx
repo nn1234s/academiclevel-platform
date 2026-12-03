@@ -1182,7 +1182,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </p>
           </div>
           <a
-            href="https://sites.google.com/view/suppportal/home?authuser=0"
+            href="/help/helprotocol/zingquark/help.html"
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl bg-white text-[#5144dc] hover:bg-indigo-50 font-black text-xs sm:text-sm shadow-lg transition-transform hover:-translate-y-0.5"

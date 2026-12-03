@@ -108,7 +108,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               </a>{' '}
               - UDYAM Reg: UDYAM-OD-19-0189385, provides online curriculum mastery learning, quizzes, courses, an AI study assistant called Nova, learner profiles, learning points, and paid membership subscription plans (Lite, Plus, 1-Year Gold VIP, and Institutional School Packs) required for active curriculum progression, unlimited practice, and verifiable certificates. Support:{' '}
               <a
-                href="https://sites.google.com/view/suppportal/home"
+                href="/help/helprotocol/zingquark/help.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-indigo-600 hover:underline font-medium"
@@ -162,7 +162,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
             <p>
               You or your parent/guardian may ask to access, correct or delete learner information, withdraw consent where applicable, or raise a privacy concern via our{' '}
               <a
-                href="https://sites.google.com/view/suppportal/home"
+                href="/help/helprotocol/zingquark/help.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-indigo-600 hover:underline font-medium"
@@ -212,7 +212,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               <li>
                 If you believe a child&apos;s information has been submitted without appropriate permission, contact our{' '}
                 <a
-                  href="https://sites.google.com/view/suppportal/home"
+                  href="/help/helprotocol/zingquark/help.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-indigo-600 hover:underline font-medium"
@@ -282,7 +282,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               <li>
                 Keep your payment receipt. For an incorrect activation, duplicate payment or payment dispute, contact our{' '}
                 <a
-                  href="https://sites.google.com/view/suppportal/home"
+                  href="/help/helprotocol/zingquark/help.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-indigo-600 hover:underline font-medium"
@@ -318,7 +318,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
               <li>
                 Full refunds are available within a strict <strong>20-minute window</strong> from the time of transaction for accidental purchases, incorrect plan selections, or duplicate payments. To claim a full refund, reach out via our{' '}
                 <a
-                  href="https://sites.google.com/view/suppportal/home"
+                  href="/help/helprotocol/zingquark/help.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-indigo-600 hover:underline font-medium"
@@ -354,7 +354,7 @@ export const LegalPages: React.FC<LegalPageProps> = ({ pageType }) => {
             </p>
             <div className="pt-1">
               <a
-                href="https://sites.google.com/view/suppportal/home"
+                href="/help/helprotocol/zingquark/help.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold text-indigo-600 hover:underline"

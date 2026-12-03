@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center | AcademicLevel — Learn in Your Era</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 3.75rem 1.5rem 5rem;
+      text-align: center;
+    }
+
+    .tagline {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.85rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: #dbeafe;
+      margin-bottom: 1.75rem;
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-box {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      outline: none;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: -2.5rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h2.section-title {
+      font-size: 1.45rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.25rem;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .contact-box h2 { margin-bottom: 0.4rem; }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+
+    .btn-outline:hover { background: #f1f5f9; }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="brand" href="https://academiclevel.in">
+      <span class="brand-badge">AL</span>
+      <span>AcademicLevel</span>
+    </a>
+    <div class="nav-links">
+      <a href="https://academiclevel.in/curriculum">Curriculum</a>
+      <a href="https://academiclevel.in/school">School Pack</a>
+      <a href="https://academiclevel.in/verify">Verify Certificate</a>
+      <a href="https://academiclevel.in/about">About</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="tagline">CBSE • ICSE / CISCE • CAMBRIDGE IGCSE (CLASSES 1–12)</div>
+    <h1>AcademicLevel Help Center</h1>
+    <p>Find answers on Nova AI Tutoring, adaptive quizzes, Student Passes, Institutional A-Codes, and Study Coin rewards.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search help topics (e.g., Nova AI, UPI payment, A-Codes, Study Coins)..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card">
+        <h3>Socratic Nova AI & Quizzes</h3>
+        <p>How guided step-by-step tutoring, timer quizzes, and Foundation-to-Olympiad nodes work.</p>
+      </div>
+      <div class="card">
+        <h3>Passes & UPI Payments</h3>
+        <p>Help with Lite (₹49), Plus (₹129), 1-Year Gold VIP (₹205), and CIT UPI PG payment activation.</p>
+      </div>
+      <div class="card">
+        <h3>School Pack & A-Codes</h3>
+        <p>Teacher Admin setup, live quiz tracking, weak-point heatmaps, and bulk student vouchers.</p>
+      </div>
+      <div class="card">
+        <h3>Study Coins & Child Safety</h3>
+        <p>Redeeming physical gift store rewards, verifying certificates, and DPDP Act 2023 privacy.</p>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <section class="faq-list" id="faqList">
+      <details>
+        <summary>
+          <div>
+            <span class="badge-tag">AI & Curriculum</span><br />
+            How does Socratic Nova AI differ from regular chatbots?
+          </div>
+        </summary>
+        <p>Nova AI never dumps direct homework answers for copying. Instead, it uses Socratic hints, analogies, and age-adaptive reasoning strictly mapped to CBSE, ICSE/CISCE, and Cambridge IGCSE syllabi across Classes 1–12.</p>
+      </details>
+
+      <details>
+        <summary>
+          <div>
+            <span class="badge-tag">Payments</span><br />
+            I completed my UPI payment—why isn't my pass or School Pack active yet?
+          </div>
+        </summary>
+        <p>After paying via the Official CIT UPI PG Gateway, make sure to click <strong>Back / Return</strong> to the AcademicLevel checkout page instead of closing the tab so your session records the payment. If you closed the window early, email your UPI Reference / UTR number to <strong>academiclevels@gmail.com</strong> for instant manual activation.</p>
+      </details>
+
+      <details>
+        <summary>
+          <div>
+            <span class="badge-tag">Memberships</span><br />
+            What student passes and institutional plans are available?
+          </div>
+        </summary>
+        <p>Students can choose the <strong>Lite Pass (₹49 / 60 Days)</strong>, <strong>Plus Pass (₹129 / 180 Days)</strong>, or <strong>1-Year Gold VIP (₹205)</strong>. Schools and tutors can get the <strong>Institutional Pack (₹2,499 flat)</strong> with either 40 Lite A-Codes or 20 Plus A-Codes plus a Teacher Admin Dashboard.</p>
+      </details>
+
+      <details>
+        <summary>
+          <div>
+            <span class="badge-tag">Schools & Tutors</span><br />
+            How do Teacher Admin accounts and A-Codes work?
+          </div>
+        </summary>
+        <p>Teacher Admin accounts are strictly isolated from student accounts so learners cannot access answer keys or voucher vaults. From the Teacher Dashboard, educators can mint and share A-Codes via WhatsApp, monitor live quiz scores, and view Conceptual Weak Point heatmaps.</p>
+      </details>
+
+      <details>
+        <summary>
+          <div>
+            <span class="badge-tag">Rewards & Certificates</span><br />
+            How do I earn Study Coins and redeem physical rewards?
+          </div>
+        </summary>
+        <p>Students earn Study Coins through consistent daily adaptive quizzes and progression nodes (Foundation, Concept, Exam Ready, and Olympiad). Coins can be redeemed in the Physical Gift Store for items like Pokémon cards, smartwatches, and verifiable digital certificates (checkable at <strong>academiclevel.in/verify</strong>).</p>
+      </details>
+
+      <details>
+        <summary>
+          <div>
+            <span class="badge-tag">Privacy & Account</span><br />
+            Is AcademicLevel safe for children, and how can I delete an account?
+          </div>
+        </summary>
+        <p>Yes—AcademicLevel complies with India's Digital Personal Data Protection (DPDP) Act 2023 and uses zero behavioral ad trackers. You can delete your account anytime at <strong>academiclevel.in/delacc</strong> or email us for assistance.</p>
+      </details>
+    </section>
+
+    <section class="contact-box">
+      <h2>Need Direct Support?</h2>
+      <p>Have a payment UTR to verify, a School Pack question, or feedback for our team? Reach out directly.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:academiclevels@gmail.com?subject=AcademicLevel%20Support%20Request">Email: academiclevels@gmail.com</a>
+        <a class="btn btn-outline" href="tel:+917729033688">Call / Support: +91 77290 33688</a>
+        <a class="btn btn-outline" href="https://academiclevel.in">Back to AcademicLevel.in</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2020–2026 <a href="https://academiclevel.in">AcademicLevel</a> • Operated by ZingQuark (ZQ Technology • UDYAM Reg: UDYAM-OD-19-0189385)
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const faqs = document.querySelectorAll("#faqList details");
+
+    searchInput.addEventListener("input", (e) => {
+      const term = e.target.value.toLowerCase();
+      faqs.forEach((faq) => {
+        const text = faq.textContent.toLowerCase();
+        faq.style.display = text.includes(term) ? "block" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>
