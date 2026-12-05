@@ -4,10 +4,31 @@ import { Smartphone, LogIn, Sparkles, Wifi, Download } from 'lucide-react';
 export const ANDROID_APP_DOWNLOAD_URL = ''; // Link to be added when Android APK / Play Store URL is ready
 
 export function isAndroidClient(): boolean {
-  if (typeof navigator === 'undefined') return false;
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const w = window as unknown as {
+    Android?: unknown;
+    ReactNativeWebView?: unknown;
+    webkit?: { messageHandlers?: Record<string, unknown> };
+  };
   const uaDataPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform || '';
+  const platform = navigator.platform || '';
   const ua = navigator.userAgent || '';
-  return /android/i.test(uaDataPlatform) || /android/i.test(ua);
+
+  if (w.Android !== undefined || w.ReactNativeWebView !== undefined) return true;
+  if (/android|academiclevel-android/i.test(uaDataPlatform) || /android|academiclevel-android/i.test(ua) || /android/i.test(platform)) {
+    return true;
+  }
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app') === 'android' || params.get('android') === '1') {
+      sessionStorage.setItem('al_android_client', '1');
+      return true;
+    }
+    if (sessionStorage.getItem('al_android_client') === '1') return true;
+  } catch {}
+
+  return false;
 }
 
 interface AndroidClientBannerProps {

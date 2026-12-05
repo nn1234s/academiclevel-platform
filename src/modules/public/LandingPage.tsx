@@ -282,6 +282,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           )}
 
           {/* Top Material 1 Chips */}
+          <div className="mb-4">
+            <AndroidClientBanner
+              compact
+              onSignIn={() => onOpenAuth('LOGIN')}
+              onTryFree={() => onOpenAuth('REGISTER')}
+            />
+          </div>
+
           <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
             <div className="md-chip inline-flex items-center space-x-2 px-3 py-1 text-xs font-bold bg-[#E8EAF6] border border-[#C5CAE9] text-[#283593]">
               <Bot className="w-3.5 h-3.5 text-[#3F51B5]" />
@@ -391,12 +399,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 text-left space-y-4">
+          <div className="mt-6 text-left">
             <WindowsAppBanner onOpenDownloads={onNavigate ? () => onNavigate('DOWNLOADS') : undefined} />
-            <AndroidClientBanner
-              onSignIn={() => onOpenAuth('LOGIN')}
-              onTryFree={() => onOpenAuth('REGISTER')}
-            />
           </div>
         </div>
       </section>

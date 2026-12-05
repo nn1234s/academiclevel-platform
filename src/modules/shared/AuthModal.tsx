@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Board, Grade } from '../../core/types';
 import { useAuth } from '../../core/auth/AuthContext';
+import { isAndroidClient } from './AndroidClientBanner';
 import { StorageRLSLayer, SUPER_ADMIN_EMAIL } from '../../core/storage/StorageRLSLayer';
 import { X, Sparkles, ArrowRight, AlertCircle, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 import { ReCaptchaWidget } from './ReCaptchaWidget';
@@ -47,6 +48,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [captchaVerified, setCaptchaVerified] = useState(false);
   const [captchaError, setCaptchaError] = useState(false);
   const [showForgotNotice, setShowForgotNotice] = useState(false);
+  const [wifiHintAccount, setWifiHintAccount] = useState<{ email: string; maskedEmail: string; planTier: string } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen || mode !== 'LOGIN' || !isAndroidClient()) return;
+    let cancelled = false;
+    fetch('/api/auth/wifi-account')
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!cancelled && data?.found && data?.account?.email) {
+          setWifiHintAccount(data.account);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, mode]);
 
   if (!isOpen) return null;
 
@@ -207,6 +225,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <form onSubmit={handleSubmit} className="w-full max-w-xs space-y-3">
+            {wifiHintAccount && !isRegister && (
+              <button
+                type="button"
+                onClick={() => setEmail(wifiHintAccount.email)}
+                className="w-full p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-left text-[11px] text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer"
+              >
+                <span className="font-black block">📶 Found {wifiHintAccount.planTier} account on this Wi-Fi:</span>
+                <span className="font-mono text-emerald-700">{wifiHintAccount.maskedEmail} — Tap to fill email</span>
+              </button>
+            )}
             <div>
               <input
                 type="email"
