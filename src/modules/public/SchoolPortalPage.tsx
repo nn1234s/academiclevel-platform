@@ -39,6 +39,7 @@ import {
 interface SchoolPortalPageProps {
   onNavigate: (route: string, extra?: any) => void;
   onSuccessAuth?: () => void;
+  embeddedInMainApp?: boolean;
 }
 
 interface DemoStudentScore {
@@ -66,7 +67,7 @@ interface WeakPointTopic {
   remedialNote: string;
 }
 
-export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, onSuccessAuth }) => {
+export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, onSuccessAuth, embeddedInMainApp = false }) => {
   const { currentLearner, isAuthenticated, refreshCurrentLearner, logout } = useAuth();
 
   // Selected Pack Preference: 40 Lite (60d) [Option B - Recommended] OR 20 Plus (180d) [Option A]
@@ -129,6 +130,11 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
                         (currentLearner as any).role === 'SUPER_ADMIN' ||
                         localStorage.getItem(`al_teacher_mode_${currentLearner.id}`) === 'true';
       setIsTeacherActive(Boolean(isTeacher));
+      if (isTeacher && embeddedInMainApp) {
+        setIsTeacherDashboard(true);
+        setActiveTab(prev => (prev === 'OFFER' ? 'WIFI_TESTS' : prev));
+        loadRealAnalytics(currentLearner.id);
+      }
       if (!teacherName) setTeacherName(currentLearner.fullName || '');
       if (!teacherEmail) setTeacherEmail(currentLearner.email || '');
 
@@ -481,8 +487,9 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
   };
 
   return (
-    <div className="min-h-screen bg-[#EEEEEE] text-slate-100 pb-20 selection:bg-amber-500 selection:text-slate-950">
-      {/* Top Header Navigation */}
+    <div className={`${embeddedInMainApp ? 'bg-[#EEEEEE] text-slate-100 pb-14' : 'min-h-screen bg-[#EEEEEE] text-slate-100 pb-20'} selection:bg-amber-500 selection:text-slate-950`}>
+      {/* Top Header Navigation (hidden when embedded in main academiclevel.in layout) */}
+      {!embeddedInMainApp && (
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 py-3.5 shadow-2xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div
@@ -526,6 +533,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
           </div>
         </div>
       </header>
+      )}
 
       {/* Top Banner / Hero */}
       <div className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 border-b border-indigo-900/40 pt-10 pb-12 px-4 sm:px-8 text-white">
