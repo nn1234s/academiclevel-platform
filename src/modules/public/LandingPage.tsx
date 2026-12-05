@@ -10,7 +10,6 @@ import { WindowsAppBanner } from '../shared/WindowsAppBanner';
 import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
-import { AndroidClientBanner, isAndroidClient } from '../shared/AndroidClientBanner';
 import { SchoolWifiDemoPreview } from './SchoolWifiDemoPreview';
 import {
   InteractiveQuizDemoSection,
@@ -63,7 +62,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const { registerStudent, loginStudent, currentLearner, refreshCurrentLearner } = useAuth();
   const [selectedBoard, setSelectedBoard] = useState<Board>('CBSE');
-  const onAndroid = isAndroidClient();
   const [selectedGrade, setSelectedGrade] = useState<Grade>(10);
   const [activeTab, setActiveTab] = useState<'ALL' | 'PARENTS' | 'STUDENTS'>('ALL');
   const [homeConfig, setHomeConfig] = useState(() => SiteConfigService.getHome());
@@ -282,14 +280,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           )}
 
           {/* Top Material 1 Chips */}
-          <div className="mb-4">
-            <AndroidClientBanner
-              compact
-              onSignIn={() => onOpenAuth('LOGIN')}
-              onTryFree={() => onOpenAuth('REGISTER')}
-            />
-          </div>
-
           <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
             <div className="md-chip inline-flex items-center space-x-2 px-3 py-1 text-xs font-bold bg-[#E8EAF6] border border-[#C5CAE9] text-[#283593]">
               <Bot className="w-3.5 h-3.5 text-[#3F51B5]" />
@@ -358,24 +348,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="md-btn-raised w-full sm:w-auto px-6 py-3 bg-[#009688] hover:bg-[#00796B] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-white" />
-              <span>{onAndroid ? 'Try for Free (6 Levels Free)' : 'Start Free Practice (6 Levels Free)'}</span>
+              <span>Start Free Practice (6 Levels Free)</span>
             </button>
 
-            {!onAndroid && (
-              <a
-                href="/special49"
-                className="md-btn-raised w-full sm:w-auto px-6 py-3 bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer tabular-nums"
-              >
-                <span>Claim 60-Day Breakthrough (₹49)</span>
-                <ArrowRight className="w-4 h-4 text-white" />
-              </a>
-            )}
+            <a
+              href="/special49"
+              className="md-btn-raised w-full sm:w-auto px-6 py-3 bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer tabular-nums"
+            >
+              <span>Claim 60-Day Breakthrough (₹49)</span>
+              <ArrowRight className="w-4 h-4 text-white" />
+            </a>
 
             <button
               onClick={() => onOpenAuth('LOGIN')}
               className="md-btn-flat w-full sm:w-auto px-6 py-3 text-[#3F51B5] border border-[#E0E0E0] font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center cursor-pointer"
             >
-              {onAndroid ? 'In-App Sign In' : 'Sign In'}
+              Sign In
             </button>
           </div>
 
@@ -754,9 +742,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <AnimatedReviewsMarquee activeRole={activeTab} />
       </section>
 
-      {/* 8. TRANSPARENT PRICING PREVIEW (Hidden for Android clients — Buy in /special49 first) */}
-      {!onAndroid ? (
-        <section className="max-w-6xl mx-auto px-4">
+      {/* 8. TRANSPARENT PRICING PREVIEW */}
+      <section className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-10">
           <span className="text-[10px] font-mono font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
             Free Starter &amp; Transparent Memberships
@@ -1012,14 +999,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </section>
-      ) : (
-        <section className="max-w-4xl mx-auto px-4">
-          <AndroidClientBanner
-            onSignIn={() => onOpenAuth('LOGIN')}
-            onTryFree={() => onOpenAuth('REGISTER')}
-          />
-        </section>
-      )}
 
       {/* 8.5 WHY ACADEMICLEVEL VS FREE CHATGPT */}
       <section className="max-w-6xl mx-auto px-4 mt-16">

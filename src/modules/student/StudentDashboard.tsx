@@ -12,7 +12,6 @@ import { WorldwideScholarships } from './WorldwideScholarships';
 import { LeoStickerBookModal, ALL_STICKERS } from './LeoStickerBookModal';
 import { CadetLogbookModal, ALL_CADET_STAMPS } from './CadetLogbookModal';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
-import { isAndroidClient } from '../shared/AndroidClientBanner';
 import {
   Flame,
   Award,
@@ -907,18 +906,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           </div>
 
           {!quota.hasActiveSubscription ? (
-            isAndroidClient() ? (
-              <span className="px-3 py-1.5 bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold rounded-xl">
-                Buy in /special49 first or Redeem A-Code
-              </span>
-            ) : (
-              <button
-                onClick={onOpenUpgradeModal}
-                className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
-              >
-                {isHinglish ? 'Premium Mein Upgrade Karein (₹49)' : 'Upgrade to Premium (₹49)'}
-              </button>
-            )
+            <button
+              onClick={onOpenUpgradeModal}
+              className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            >
+              {isHinglish ? 'Premium Mein Upgrade Karein (₹49)' : 'Upgrade to Premium (₹49)'}
+            </button>
           ) : (
             <span className="px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-full flex items-center space-x-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
