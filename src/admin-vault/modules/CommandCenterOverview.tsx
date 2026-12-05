@@ -775,14 +775,14 @@ export const CommandCenterOverview: React.FC<CommandCenterOverviewProps> = ({ on
               <div className="flex items-center space-x-1.5">
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('https://upipg.cit.org.in/pay/erNAH4FIOAgE4qMpUDmI?public=true', 'LITE')}
+                  onClick={() => copyToClipboard('https://upi.pe/theattirebbsr@okicici/49.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium', 'LITE')}
                   className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg cursor-pointer"
                   title="Copy Gateway URL"
                 >
                   {copiedLink === 'LITE' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
                 <a
-                  href="https://upipg.cit.org.in/pay/erNAH4FIOAgE4qMpUDmI?public=true"
+                  href="https://upi.pe/theattirebbsr@okicici/49.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium"
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1 bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/30 text-emerald-300 rounded-lg text-[10px] font-bold"
@@ -801,14 +801,14 @@ export const CommandCenterOverview: React.FC<CommandCenterOverviewProps> = ({ on
               <div className="flex items-center space-x-1.5">
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('https://upipg.cit.org.in/pay/floCfjhckOsPisvVeVE0?public=true', 'PLUS')}
+                  onClick={() => copyToClipboard('https://upi.pe/theattirebbsr@okicici/129.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium', 'PLUS')}
                   className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg cursor-pointer"
                   title="Copy Gateway URL"
                 >
                   {copiedLink === 'PLUS' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
                 <a
-                  href="https://upipg.cit.org.in/pay/floCfjhckOsPisvVeVE0?public=true"
+                  href="https://upi.pe/theattirebbsr@okicici/129.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium"
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/30 text-indigo-300 rounded-lg text-[10px] font-bold"
@@ -827,14 +827,14 @@ export const CommandCenterOverview: React.FC<CommandCenterOverviewProps> = ({ on
               <div className="flex items-center space-x-1.5">
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('https://upipg.cit.org.in/pay/YGTGmsXuO4SIz1onOC6o?public=true', 'GOLD')}
+                  onClick={() => copyToClipboard('https://upi.pe/theattirebbsr@okicici/205.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium', 'GOLD')}
                   className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg cursor-pointer"
                   title="Copy Gateway URL"
                 >
                   {copiedLink === 'GOLD' ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
                 <a
-                  href="https://upipg.cit.org.in/pay/YGTGmsXuO4SIz1onOC6o?public=true"
+                  href="https://upi.pe/theattirebbsr@okicici/205.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium"
                   target="_blank"
                   rel="noreferrer"
                   className="px-2.5 py-1 bg-amber-600/20 hover:bg-amber-600/40 border border-amber-500/30 text-amber-300 rounded-lg text-[10px] font-black"

@@ -393,34 +393,34 @@ export const PricingManager: React.FC = () => {
               <div className="p-3 bg-slate-950/80 rounded-xl border border-emerald-500/20">
                 <span className="text-[10px] font-mono text-emerald-400 font-bold block mb-1">Lite Plan (₹49 - 60 Days):</span>
                 <a
-                  href="https://upipg.cit.org.in/pay/erNAH4FIOAgE4qMpUDmI?public=true"
+                  href="https://upi.pe/theattirebbsr@okicici/49.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium"
                   target="_blank"
                   rel="noreferrer"
                   className="font-mono text-[11px] text-emerald-300 hover:underline break-all"
                 >
-                  https://upipg.cit.org.in/pay/erNAH4FIOAgE4qMpUDmI?public=true ↗
+                  https://upi.pe/theattirebbsr@okicici/49.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium ↗
                 </a>
               </div>
               <div className="p-3 bg-slate-950/80 rounded-xl border border-indigo-500/20">
                 <span className="text-[10px] font-mono text-indigo-400 font-bold block mb-1">Plus Plan (₹129 - 180 Days):</span>
                 <a
-                  href="https://upipg.cit.org.in/pay/floCfjhckOsPisvVeVE0?public=true"
+                  href="https://upi.pe/theattirebbsr@okicici/129.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium"
                   target="_blank"
                   rel="noreferrer"
                   className="font-mono text-[11px] text-indigo-300 hover:underline break-all"
                 >
-                  https://upipg.cit.org.in/pay/floCfjhckOsPisvVeVE0?public=true ↗
+                  https://upi.pe/theattirebbsr@okicici/129.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium ↗
                 </a>
               </div>
               <div className="p-3 bg-slate-950/80 rounded-xl border border-amber-500/30">
                 <span className="text-[10px] font-mono text-amber-400 font-bold block mb-1">👑 Gold Plan (₹205 - 365 Days):</span>
                 <a
-                  href="https://upipg.cit.org.in/pay/YGTGmsXuO4SIz1onOC6o?public=true"
+                  href="https://upi.pe/theattirebbsr@okicici/205.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium"
                   target="_blank"
                   rel="noreferrer"
                   className="font-mono text-[11px] text-amber-300 hover:underline break-all"
                 >
-                  https://upipg.cit.org.in/pay/YGTGmsXuO4SIz1onOC6o?public=true ↗
+                  https://upi.pe/theattirebbsr@okicici/205.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium ↗
                 </a>
               </div>
               <div className="p-3 bg-slate-950/80 rounded-xl border border-yellow-500/30">

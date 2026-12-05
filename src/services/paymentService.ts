@@ -100,9 +100,9 @@ export function getDynamicPlanPricing(tier: 'LITE' | 'PLUS' | 'GOLD'): PlanPrici
 }
 
 export const UPI_GATEWAY_URLS: Record<'LITE' | 'PLUS' | 'GOLD' | 'SCHOOL', string> = {
-  LITE: 'https://upipg.cit.org.in/pay/erNAH4FIOAgE4qMpUDmI?public=true',
-  PLUS: 'https://upipg.cit.org.in/pay/floCfjhckOsPisvVeVE0?public=true',
-  GOLD: 'https://upipg.cit.org.in/pay/YGTGmsXuO4SIz1onOC6o?public=true',
+  LITE: 'https://upi.pe/theattirebbsr@okicici/49.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium',
+  PLUS: 'https://upi.pe/theattirebbsr@okicici/129.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium',
+  GOLD: 'https://upi.pe/theattirebbsr@okicici/205.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium',
   SCHOOL: 'https://upipg.cit.org.in/pay/VucCVS8VRxJC9iQWEjVv?public=true'
 };
 
@@ -112,9 +112,9 @@ export class PaymentService {
 
   /**
    * Retrieves official real UPI PG payment gateway URL.
-   * ₹49 (Lite) = https://upipg.cit.org.in/pay/erNAH4FIOAgE4qMpUDmI?public=true
-   * ₹129 (Plus) = https://upipg.cit.org.in/pay/floCfjhckOsPisvVeVE0?public=true
-   * ₹205 (Gold) = https://upipg.cit.org.in/pay/YGTGmsXuO4SIz1onOC6o?public=true
+   * ₹49 (Lite) = https://upi.pe/theattirebbsr@okicici/49.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium
+   * ₹129 (Plus) = https://upi.pe/theattirebbsr@okicici/129.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium
+   * ₹205 (Gold) = https://upi.pe/theattirebbsr@okicici/205.00?pn=AcademicLevel+%7C+Pratyusha+Nanda&tn=Premium
    * ₹2,499 (School) = https://upipg.cit.org.in/pay/VucCVS8VRxJC9iQWEjVv?public=true
    */
   public static getGatewayUrl(tier: 'LITE' | 'PLUS' | 'GOLD' | 'SCHOOL'): string {
