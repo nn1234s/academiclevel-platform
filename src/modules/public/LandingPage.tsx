@@ -10,6 +10,7 @@ import { WindowsAppBanner } from '../shared/WindowsAppBanner';
 import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
+import { AndroidClientBanner, isAndroidClient } from '../shared/AndroidClientBanner';
 import { SchoolWifiDemoPreview } from './SchoolWifiDemoPreview';
 import {
   InteractiveQuizDemoSection,
@@ -62,6 +63,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const { registerStudent, loginStudent, currentLearner, refreshCurrentLearner } = useAuth();
   const [selectedBoard, setSelectedBoard] = useState<Board>('CBSE');
+  const onAndroid = isAndroidClient();
   const [selectedGrade, setSelectedGrade] = useState<Grade>(10);
   const [activeTab, setActiveTab] = useState<'ALL' | 'PARENTS' | 'STUDENTS'>('ALL');
   const [homeConfig, setHomeConfig] = useState(() => SiteConfigService.getHome());
@@ -219,10 +221,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       icon: '🎓',
     },
     {
-      title: '3,600+ Questions Bank Engine',
+      title: '3,000+ Questions Bank Engine',
       category: 'Curriculum-Mapped Bank',
-      badge: 'Classes 1–12',
-      highlight: 'CBSE Classes 1–12',
+      badge: 'Classes 1–10',
+      highlight: 'CBSE Classes 1–10',
       desc: 'Comprehensive chapter-wise practice across Foundation concepts, Applications, Board Exam PYQs, and Olympiad HOTS challenges.',
       gradient: 'from-purple-600 to-pink-700',
       icon: '📚',
@@ -348,22 +350,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="md-btn-raised w-full sm:w-auto px-6 py-3 bg-[#009688] hover:bg-[#00796B] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-white" />
-              <span>Start Free Practice (6 Levels Free)</span>
+              <span>{onAndroid ? 'Try for Free (6 Levels Free)' : 'Start Free Practice (6 Levels Free)'}</span>
             </button>
 
-            <a
-              href="/special49"
-              className="md-btn-raised w-full sm:w-auto px-6 py-3 bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer tabular-nums"
-            >
-              <span>Claim 60-Day Breakthrough (₹49)</span>
-              <ArrowRight className="w-4 h-4 text-white" />
-            </a>
+            {!onAndroid && (
+              <a
+                href="/special49"
+                className="md-btn-raised w-full sm:w-auto px-6 py-3 bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center space-x-2 cursor-pointer tabular-nums"
+              >
+                <span>Claim 60-Day Breakthrough (₹49)</span>
+                <ArrowRight className="w-4 h-4 text-white" />
+              </a>
+            )}
 
             <button
               onClick={() => onOpenAuth('LOGIN')}
               className="md-btn-flat w-full sm:w-auto px-6 py-3 text-[#3F51B5] border border-[#E0E0E0] font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center cursor-pointer"
             >
-              Sign In
+              {onAndroid ? 'In-App Sign In' : 'Sign In'}
             </button>
           </div>
 
@@ -387,8 +391,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          <div className="mt-6 text-left">
+          <div className="mt-6 text-left space-y-4">
             <WindowsAppBanner onOpenDownloads={onNavigate ? () => onNavigate('DOWNLOADS') : undefined} />
+            <AndroidClientBanner
+              onSignIn={() => onOpenAuth('LOGIN')}
+              onTryFree={() => onOpenAuth('REGISTER')}
+            />
           </div>
         </div>
       </section>
@@ -449,7 +457,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="md-divider space-y-2 text-left text-xs text-[#616161] pt-3">
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-[#009688] shrink-0" />
-                  <span>Classes 1 to 12 (CBSE)</span>
+                  <span>Classes 1 to 10 (CBSE)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-[#009688] shrink-0" />
@@ -457,7 +465,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-[#009688] shrink-0" />
-                  <span>3,600+ Syllabus-Verified Questions</span>
+                  <span>3,000+ Syllabus-Verified Questions</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-[#009688] shrink-0" />
@@ -502,7 +510,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* 4 Stats Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-6">
             <div className="md-card p-4 border border-[#E0E0E0] text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-[#FF6D00] tabular-nums">3,600+</div>
+              <div className="text-2xl sm:text-3xl font-bold text-[#FF6D00] tabular-nums">3,000+</div>
               <div className="text-xs text-[#616161] font-medium mt-1">Verified Questions</div>
             </div>
             <div className="md-card p-4 border border-[#E0E0E0] text-center">
@@ -625,7 +633,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 5. CURRICULUM EXPLORER (CLASSES 1-12, SUBJECTS, CHAPTERS & SAMPLE QUIZZES) */}
+      {/* 5. CURRICULUM EXPLORER (Classes 1-10, SUBJECTS, CHAPTERS & SAMPLE QUIZZES) */}
       <CurriculumExplorerSection
         selectedBoard={selectedBoard}
         selectedGrade={selectedGrade}
@@ -669,7 +677,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="bg-white border border-emerald-200 rounded-3xl p-6 shadow-sm hover:shadow-md space-y-3">
             <span className="text-3xl">📊</span>
-            <span className="text-[10px] font-mono font-bold uppercase text-emerald-700 block">Classes 9 to 12</span>
+            <span className="text-[10px] font-mono font-bold uppercase text-emerald-700 block">Classes 9 to 10</span>
             <h3 className="font-extrabold text-slate-900 text-base">Board Exam Analytics</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               High-density syllabus mastery meters, past-year question (PYQ) weightage trends, marking scheme tips, and Olympiad rigor.
@@ -715,7 +723,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="text-[11px] text-slate-500 font-medium">Verified Learner Rating</div>
             </div>
             <div className="px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
-              <div className="text-2xl font-black text-indigo-600">3,600+</div>
+              <div className="text-2xl font-black text-indigo-600">3,000+</div>
               <div className="text-[11px] text-slate-500 font-medium">Curriculum AI Quizzes</div>
             </div>
           </div>
@@ -742,8 +750,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <AnimatedReviewsMarquee activeRole={activeTab} />
       </section>
 
-      {/* 8. TRANSPARENT PRICING PREVIEW */}
-      <section className="max-w-6xl mx-auto px-4">
+      {/* 8. TRANSPARENT PRICING PREVIEW (Hidden for Android clients — Buy in /special49 first) */}
+      {!onAndroid ? (
+        <section className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-10">
           <span className="text-[10px] font-mono font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
             Free Starter &amp; Transparent Memberships
@@ -999,6 +1008,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </section>
+      ) : (
+        <section className="max-w-4xl mx-auto px-4">
+          <AndroidClientBanner
+            onSignIn={() => onOpenAuth('LOGIN')}
+            onTryFree={() => onOpenAuth('REGISTER')}
+          />
+        </section>
+      )}
 
       {/* 8.5 WHY ACADEMICLEVEL VS FREE CHATGPT */}
       <section className="max-w-6xl mx-auto px-4 mt-16">
@@ -1119,7 +1136,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <span>Live Quiz Tracker</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Monitor student test submissions in real time. Filter by Class (1–12), Board (CBSE), and see instant accuracy percentages without manual grading.
+                Monitor student test submissions in real time. Filter by Class (1–10), Board (CBSE), and see instant accuracy percentages without manual grading.
               </p>
               <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-[11px] font-mono text-indigo-700">
                 ✓ Live submission feed &amp; auto-grading

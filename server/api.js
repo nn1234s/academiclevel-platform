@@ -82,6 +82,68 @@ function getClientIp(req) {
   return req.ip || req.socket?.remoteAddress || '127.0.0.1';
 }
 
+function logWifiAccountWithSubscription(req, learner, planTier = 'FREE', source = 'SPECIAL49_WEB') {
+  try {
+    if (!learner || !learner.id) return;
+    const wifiIp = getClientIp(req);
+    const now = new Date().toISOString();
+    const id = `wifi_${learner.id}`;
+    const existing = db.prepare('SELECT id FROM wifi_account_logs WHERE id = ?').get(id);
+    if (existing) {
+      db.prepare(`
+        UPDATE wifi_account_logs
+        SET email = ?, planTier = ?, wifiIp = ?, source = ?, updatedAt = ?
+        WHERE id = ?
+      `).run(learner.email || '', String(planTier || 'FREE').toUpperCase(), wifiIp, source, now, id);
+    } else {
+      db.prepare(`
+        INSERT INTO wifi_account_logs (id, learnerId, email, planTier, wifiIp, source, createdAt, updatedAt)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(id, learner.id, learner.email || '', String(planTier || 'FREE').toUpperCase(), wifiIp, source, now, now);
+    }
+    const row = db.prepare('SELECT * FROM wifi_account_logs WHERE id = ?').get(id);
+    if (row) safeReplicateAsync('wifi_account_logs', row);
+  } catch (err) {
+    console.warn('[WifiAccountLog] Failed to log:', err?.message || err);
+  }
+}
+
+apiRouter.get('/auth/wifi-account', (req, res) => {
+  try {
+    const wifiIp = getClientIp(req);
+    const row = db.prepare(`
+      SELECT w.learnerId, w.email, w.planTier, w.wifiIp, w.source, w.updatedAt, l.fullName, l.grade, l.board
+      FROM wifi_account_logs w
+      LEFT JOIN learners l ON l.id = w.learnerId
+      WHERE w.wifiIp = ? AND w.planTier != 'FREE'
+      ORDER BY w.updatedAt DESC
+      LIMIT 1
+    `).get(wifiIp);
+    if (!row) {
+      return res.json({ success: true, found: false });
+    }
+    const maskedEmail = row.email && row.email.includes('@')
+      ? row.email.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => `${a}${'*'.repeat(Math.min(4, b.length))}${c}`)
+      : row.email;
+    return res.json({
+      success: true,
+      found: true,
+      account: {
+        learnerId: row.learnerId,
+        email: row.email,
+        maskedEmail,
+        fullName: row.fullName,
+        planTier: row.planTier,
+        grade: row.grade,
+        board: row.board,
+        updatedAt: row.updatedAt
+      }
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 function checkRateLimit(store, key, limit, windowMs) {
   const now = Date.now();
   const record = store.get(key) || { count: 0, resetAt: now + windowMs };
@@ -536,6 +598,7 @@ apiRouter.post('/auth/register', authLimiter, (req, res) => {
     const newLearner = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
     if (newLearner) {
       safeReplicateAsync('learners', newLearner);
+      logWifiAccountWithSubscription(req, newLearner, req.body?.planTier || 'FREE', req.body?.utrReference ? 'SPECIAL49_WEB' : 'REGISTER_WEB');
     }
     let responseLearner = sanitizeLearnerDto(newLearner);
 
@@ -1384,6 +1447,11 @@ apiRouter.post('/payments/activate-gateway', paymentLimiter, (req, res) => {
 
     const subscription = db.prepare('SELECT * FROM subscriptions WHERE id = ?').get(subId);
     safeReplicateAsync('subscriptions', subscription);
+    const learnerForWifi = canonicalLearner || db.prepare('SELECT * FROM learners WHERE id = ?').get(targetLearnerId);
+    if (learnerForWifi) {
+      safeReplicateAsync('learners', learnerForWifi);
+      logWifiAccountWithSubscription(req, learnerForWifi, planTier, 'SPECIAL49_PAYMENT');
+    }
     exportDbToJsonStore();
 
     res.json({

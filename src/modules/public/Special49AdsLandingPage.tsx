@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 import { SiteConfigService } from '../../services/siteConfigService';
 import { WindowsAppBanner } from '../shared/WindowsAppBanner';
+import { isAndroidClient, ANDROID_APP_DOWNLOAD_URL } from '../shared/AndroidClientBanner';
 import { FeatureWheelSection } from '../shared/FeatureWheelSection';
 import { AnimatedReviewsMarquee } from './AnimatedReviewsMarquee';
 import {
@@ -118,7 +119,7 @@ const REVIEWS_POOL: ReviewItem[] = [
   {
     id: 'vikram-1',
     name: 'Dr. Vikram Sen',
-    role: 'Parent of Class 11 Student (Kolkata)',
+    role: 'Parent of Class 9 Student (Kolkata)',
     date: '04 Nov 2026',
     stars: 5,
     avatarBg: 'bg-purple-600',
@@ -130,13 +131,13 @@ const LIVE_ENROLLMENTS = [
   'Aarav from Delhi enrolled in Class 10 (Special 49 Offer)',
   'Sneha from Mumbai enrolled in Foundation Course (Special 49 Offer)',
   'Bhavya from Patna enrolled in Class 8 (Special 49 Offer)',
-  'Rohan from Bengaluru enrolled in Class 12 (Special 49 Offer)',
+  'Rohan from Bengaluru enrolled in Class 10 (Special 49 Offer)',
   'Ananya from Hyderabad enrolled in Class 6 (Special 49 Offer)',
   'Aditya from Lucknow enrolled in Class 9 (Special 49 Offer)',
   'Priya from Pune enrolled in Class 3 (Special 49 Offer)'
 ];
 
-// Rich curriculum syllabus info for all classes 1-12
+// Rich curriculum syllabus info for all Classes 1-10
 const CLASS_SYLLABUS_INFO: Record<Grade, {
   tagline: string;
   subjects: string[];
@@ -252,28 +253,6 @@ const CLASS_SYLLABUS_INFO: Record<Grade, {
       q: 'What is the value of sin²θ + cos²θ for any angle θ?',
       a: '1',
       explanation: 'This is the fundamental Pythagorean trigonometric identity: sin²θ + cos²θ = 1.'
-    }
-  },
-  11: {
-    tagline: 'Calculus Foundations, Kinematics, Chemical Bonding, Cell Biology & Commerce/Arts',
-    subjects: ['Physics (Vectors, Kinematics, Thermodynamics)', 'Chemistry (Atomic Structure, Bonding, Organic)', 'Mathematics (Limits, Trigonometry, Conics)', 'Biology / Accountancy / Economics'],
-    keyHighlights: ['Competitive Speed-Run Arena', 'JEE Main & NEET numerical depth', 'Multi-concept problem decomposition'],
-    targetExams: 'Class 11 Annual Exams & JEE Main / NEET / CUET Entrance Phase 1',
-    sampleQuestion: {
-      q: 'What is the derivative of f(x) = x³ with respect to x?',
-      a: '3x²',
-      explanation: 'Using the power rule: d/dx (x^n) = n · x^(n-1). For x³, derivative is 3x².'
-    }
-  },
-  12: {
-    tagline: 'Integral Calculus, Electromagnetism, Electrochemistry, Organic Mechanisms & Board 95%+',
-    subjects: ['Physics (Electrostatics, Optics, Modern Physics)', 'Chemistry (Solutions, Electrochemistry, Coordination, Aldehydes)', 'Mathematics (Integrals, Vectors, 3D Geometry)', 'Biology / Business / Economics'],
-    keyHighlights: ['NTA-style timed test interface', '12th Board Examination distinction masterbank', 'All-India Scholar Rank leaderboards'],
-    targetExams: 'Class 12 Boards (CBSE / State) & JEE Advanced, NEET, CUET',
-    sampleQuestion: {
-      q: 'What is the integral of 1/x with respect to x?',
-      a: 'ln|x| + C',
-      explanation: 'The standard integral of 1/x is natural logarithm ln|x| plus arbitrary constant C.'
     }
   }
 };
@@ -690,7 +669,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
       </div>
 
       {/* ======================================================== */}
-      {/* 2. HERO: ODA-CLASS DUAL CARD + CLASS 1-12 SELECTOR       */}
+      {/* 2. HERO: ODA-CLASS DUAL CARD + Class 1-10 SELECTOR       */}
       {/* ======================================================== */}
       <section className="py-6 sm:py-10 px-3 sm:px-6 bg-gradient-to-b from-orange-50/60 via-white to-slate-50">
         <div className="max-w-6xl mx-auto">
@@ -734,15 +713,15 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                     <div className="space-y-2 text-xs font-black">
                       <div className="flex items-center space-x-2">
                         <span className="text-[#ffe066] text-sm leading-none">▶</span>
-                        <span>Maths, Science &amp; Olympiads (Class 1-12)</span>
+                        <span>Maths, Science &amp; Olympiads (Class 1-10)</span>
                       </div>
                       <div className="flex items-center space-x-2">
                         <span className="text-[#ffe066] text-sm leading-none">▶</span>
-                        <span>3,600+ Curated Question Bank</span>
+                        <span>3,000+ Curated Question Bank</span>
                       </div>
                       <div className="flex items-center space-x-2 text-[#ffea79]">
                         <span className="text-sm leading-none">▶</span>
-                        <span>📚 Full Study Material &amp; Printable Worksheets (Classes 1–12)</span>
+                        <span>📚 Full Study Material &amp; Printable Worksheets (Classes 1–10)</span>
                       </div>
                       <div className="flex items-center space-x-2 text-[#ffea79]">
                         <span className="text-sm leading-none">▶</span>
@@ -929,7 +908,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                   <div className="flex items-center justify-between px-3 py-1.5 bg-indigo-50 border border-indigo-200 rounded-xl text-[10px] text-indigo-900 font-bold">
                     <span className="flex items-center space-x-1.5">
                       <FileText className="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" />
-                      <span>Includes Full Class 1–12 Study Material &amp; Printable Worksheets</span>
+                      <span>Includes Full Class 1–10 Study Material &amp; Printable Worksheets</span>
                     </span>
                     <button
                       type="button"
@@ -945,7 +924,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                 <div className="space-y-2 mb-6">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-black text-slate-800 uppercase tracking-wide">
-                      1. Select Student Class (1 to 12)
+                      1. Select Student Class (1 to 10)
                     </label>
                     <span className="text-[11px] font-bold text-indigo-600">
                       Selected: Class {selectedClass}
@@ -953,7 +932,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                   </div>
 
                   <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-2.5">
-                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(gradeNum => (
+                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(gradeNum => (
                       <button
                         key={gradeNum}
                         type="button"
@@ -981,7 +960,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                       onClick={() => setSelectedBoard('CBSE')}
                       className="min-h-[44px] py-2.5 px-4 text-xs font-black rounded-xl transition-all border text-center flex items-center justify-center bg-indigo-600 text-white border-indigo-600 shadow-sm"
                     >
-                      CBSE Board (Classes 1–12)
+                      CBSE Board (Classes 1–10)
                     </button>
                   </div>
                 </div>
@@ -1115,7 +1094,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
               </div>
               <p className="text-xs font-bold text-slate-800 mt-2">60 Days Full Syllabus Access (~₹24.50/mo)</p>
               <ul className="text-[11px] text-slate-600 mt-2 space-y-1 font-medium">
-                <li>✓ Full syllabus adaptive AI quiz for Classes 1–12</li>
+                <li>✓ Full syllabus adaptive AI quiz for Classes 1–10</li>
                 <li>✓ Nova AI interactive homework &amp; doubt solver</li>
                 <li>✓ Milton Costa 1000 &amp; Steel Bottle reward redemptions</li>
               </ul>
@@ -1298,6 +1277,30 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                   <p>⏱️ <strong>Access Status:</strong> {selectedPlanTier === 'PLUS' ? 'Term Mastery Unlocked (180 Days / 6 Months)' : 'Concept Booster Unlocked (60 Days)'}</p>
                   <p>⚡ <strong>Gateway Status:</strong> ACTIVE (Instant Automated Activation)</p>
                 </div>
+                {isAndroidClient() && (
+                  <div className="bg-indigo-950 text-white rounded-2xl p-4 text-left space-y-2 border border-indigo-400/40 shadow-md">
+                    <p className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+                      📱 Download AcademicLevel on Your Phone
+                    </p>
+                    <p className="text-[11px] text-indigo-100 leading-relaxed">
+                      Your account &amp; subscription are now logged to your current Wi-Fi and cloud (Turso). Download the AcademicLevel Android app on your phone and sign in — your active pass will sync automatically!
+                    </p>
+                    {ANDROID_APP_DOWNLOAD_URL ? (
+                      <a
+                        href={ANDROID_APP_DOWNLOAD_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black text-xs"
+                      >
+                        <span>Download AcademicLevel Android App ↗</span>
+                      </a>
+                    ) : (
+                      <div className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-amber-300 font-bold text-[11px]">
+                        <span>Android App Download Link Coming Soon — Save Your Login!</span>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={() => onSuccessRegistered()}
@@ -1359,7 +1362,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
       </section>
 
       {/* ======================================================== */}
-      {/* 3.5 GET STUDY MATERIAL & PRINTABLE WORKSHEETS (CLASSES 1-12) */}
+      {/* 3.5 GET STUDY MATERIAL & PRINTABLE WORKSHEETS (Classes 1-10) */}
       {/* ======================================================== */}
       <section id="study-material-section" className="py-16 px-4 bg-gradient-to-b from-amber-50/40 via-white to-indigo-50/30 border-y border-amber-200/70 scroll-mt-14">
         <div className="max-w-5xl mx-auto">
@@ -1375,7 +1378,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed">
-              Every Special Offer scholar gets 100% full access to our curated study material vault across Classes 1 to 12 (CBSE &amp; Cambridge). 1-click printable vector PDFs for screen-free desk practice, dedicated student rough work scratchpads, and detachable step-by-step NCERT solutions.
+              Every Special Offer scholar gets 100% full access to our curated study material vault across Classes 1 to 10 (CBSE &amp; Cambridge). 1-click printable vector PDFs for screen-free desk practice, dedicated student rough work scratchpads, and detachable step-by-step NCERT solutions.
             </p>
           </div>
 
@@ -1590,7 +1593,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
             Immersive &amp; Interactive Learning Experience
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl mx-auto font-medium">
-            Supercharged with AI to provide a personalized journey for every student in Classes 1–12.
+            Supercharged with AI to provide a personalized journey for every student in Classes 1–10.
           </p>
 
           {/* 6 Cards Grid matching Screenshot 2 */}
@@ -1703,10 +1706,10 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
 
             <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-md">
               <span className="text-3xl sm:text-4xl font-black text-slate-900 block font-mono">
-                3,600+
+                3,000+
               </span>
               <span className="text-xs text-slate-600 mt-2 block font-semibold">
-                Preloaded questions across Cls 1–12 in case AI doesn&apos;t work.
+                Preloaded questions across Cls 1–10 in case AI doesn&apos;t work.
               </span>
             </div>
 
@@ -1791,7 +1794,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Practice Question Bank</td>
                   <td className="p-4 text-slate-600">Limited worksheets (100–200 Qs)</td>
-                  <td className="p-4 font-black text-emerald-700 bg-orange-50/30">3,600+ Class-wise Verified Questions</td>
+                  <td className="p-4 font-black text-emerald-700 bg-orange-50/30">3,000+ Class-wise Verified Questions</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-bold text-slate-900">Study Material &amp; Worksheets</td>
@@ -1799,7 +1802,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                   <td className="p-4 font-black text-emerald-700 bg-orange-50/30">
                     <span className="flex items-center gap-1.5">
                       <FileText className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                      <span>Full Access to Class 1–12 Printable Worksheets, Scratchpads &amp; NCERT Solutions Included Free</span>
+                      <span>Full Access to Class 1–10 Printable Worksheets, Scratchpads &amp; NCERT Solutions Included Free</span>
                     </span>
                   </td>
                 </tr>
@@ -1859,11 +1862,11 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
               },
               {
                 q: 'Which classes are supported in this offer?',
-                a: 'All classes from Class 1 all the way to Class 12 are supported across CBSE, and State Board curriculums.'
+                a: 'All classes from Class 1 all the way to Class 10 are supported across CBSE, and State Board curriculums.'
               },
               {
                 q: 'Do I get chapter study material and printable worksheets with this offer?',
-                a: 'Yes, 100%! Every enrollment includes access to our Comprehensive Study Material & Practice Worksheet Center across Classes 1 to 12. You can download and print high-resolution vector PDF worksheets with dedicated student rough work scratchpads and detachable step-by-step NCERT solutions anytime for school exams, revisions, and homework.'
+                a: 'Yes, 100%! Every enrollment includes access to our Comprehensive Study Material & Practice Worksheet Center across Classes 1 to 10. You can download and print high-resolution vector PDF worksheets with dedicated student rough work scratchpads and detachable step-by-step NCERT solutions anytime for school exams, revisions, and homework.'
               },
               {
                 q: 'Which devices can my child use?',
@@ -1947,7 +1950,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
             <div className="space-y-2">
               <h4 className="text-slate-900 font-bold uppercase text-[11px] tracking-wider">Curriculum</h4>
               <ul className="space-y-1.5 text-slate-600">
-                <li><a href="/curriculum/cbse" className="hover:text-indigo-600 transition-colors">CBSE Classes 1–12</a></li>
+                <li><a href="/curriculum/cbse" className="hover:text-indigo-600 transition-colors">CBSE Classes 1–10</a></li>
                 <li><a href="/curriculum/icse" className="hover:text-indigo-600 transition-colors">CBSE Board</a></li>
                 <li><a href="/curriculum/cambridge" className="hover:text-indigo-600 transition-colors">CBSE</a></li>
                 <li><a href="/curriculum/olympiad" className="hover:text-indigo-600 transition-colors">Olympiad &amp; Foundations</a></li>
@@ -2056,8 +2059,8 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
               </span>
               <span className="text-xs font-black text-slate-900">
                 {selectedPlanTier === 'GOLD'
-                  ? 'Classes 1–12 • Full Year (~₹17.08/mo)'
-                  : (selectedPlanTier === 'PLUS' ? 'Classes 1–12 • Full 6 Months (~₹21.50/mo)' : 'Classes 1–12 • Full 60 Days')}
+                  ? 'Classes 1–10 • Full Year (~₹17.08/mo)'
+                  : (selectedPlanTier === 'PLUS' ? 'Classes 1–10 • Full 6 Months (~₹21.50/mo)' : 'Classes 1–10 • Full 60 Days')}
               </span>
             </div>
           </div>
@@ -2102,7 +2105,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
 
             <div className="text-center mb-4">
               <span className="px-3 py-1 bg-orange-100 text-orange-600 text-[10px] font-black uppercase tracking-wider rounded-full inline-block mb-2">
-                Special Offer • Classes 1–12
+                Special Offer • Classes 1–10
               </span>
               <h3 className="text-xl font-black text-slate-900">
                 {modalMode === 'PAY_QR'
@@ -2605,7 +2608,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                 Community Reviews &amp; Praise
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Authentic feedback from students and parents across Classes 1–12.
+                Authentic feedback from students and parents across Classes 1–10.
               </p>
             </div>
 

@@ -29,6 +29,7 @@ import { BlogPage } from './modules/public/BlogPage';
 import { DownloadsPage } from './modules/public/DownloadsPage';
 import { SchoolTestRunner } from './modules/public/SchoolTestRunner';
 import { SchoolStudentRedeemPanel } from './modules/public/SchoolStudentRedeemPanel';
+import { isAndroidClient } from './modules/shared/AndroidClientBanner';
 import { NotFoundPika } from './modules/public/NotFoundPika';
 import { AccountDeletionPage } from './modules/public/AccountDeletionPage';
 import { SchoolPortalPage } from './modules/public/SchoolPortalPage';
@@ -374,6 +375,7 @@ export const App: React.FC = () => {
   const [exitPinInput, setExitPinInput] = useState('');
   const [exitPinError, setExitPinError] = useState('');
   const currentRouteRef = useRef(currentRoute);
+  const onAndroid = isAndroidClient();
 
   useEffect(() => {
     currentRouteRef.current = currentRoute;
@@ -554,7 +556,7 @@ export const App: React.FC = () => {
   }
 
   // ALL Ad Campaign Funnels (/special49, /special, /offer, /ads, /advert1, etc.)
-  // Unified under the highly informative Special 49 Offer UI (Classes 1-12, ₹49 Offer, Oda Class design)
+  // Unified under the highly informative Special 49 Offer UI (Classes 1-10, ₹49 Offer, Oda Class design)
   if (
     currentRoute === 'SPECIAL_49_FUNNEL' ||
     currentRoute === 'ADS_FUNNEL' ||
@@ -709,7 +711,7 @@ export const App: React.FC = () => {
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                                CBSE Classes 1–12
+                                CBSE Classes 1–10
                               </p>
                               <p className="text-[10px] text-slate-500 leading-tight">
                                 NCERT &amp; NEP 2020 aligned board syllabus
@@ -737,30 +739,32 @@ export const App: React.FC = () => {
                             </div>
                           </button>
 
-                          <button
-                            onClick={() => {
-                              setActiveDropdown(null);
-                              navigateTo('SPECIAL_49_FUNNEL');
-                            }}
-                            className="w-full flex items-start space-x-3 p-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors group cursor-pointer"
-                          >
-                            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-50 border border-amber-200 text-amber-600 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
-                              <Zap className="w-4 h-4" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between">
-                                <p className="text-xs font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
-                                  Special ₹49 Pass
-                                </p>
-                                <span className="text-[9px] font-black bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-300">
-                                  HOT
-                                </span>
+                          {!onAndroid && (
+                            <button
+                              onClick={() => {
+                                setActiveDropdown(null);
+                                navigateTo('SPECIAL_49_FUNNEL');
+                              }}
+                              className="w-full flex items-start space-x-3 p-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors group cursor-pointer"
+                            >
+                              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-50 border border-amber-200 text-amber-600 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
+                                <Zap className="w-4 h-4" />
                               </div>
-                              <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
-                                60-Day unlimited concept booster &amp; quizzes
-                              </p>
-                            </div>
-                          </button>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between">
+                                  <p className="text-xs font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
+                                    Special ₹49 Pass
+                                  </p>
+                                  <span className="text-[9px] font-black bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-300">
+                                    HOT
+                                  </span>
+                                </div>
+                                <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                                  60-Day unlimited concept booster &amp; quizzes
+                                </p>
+                              </div>
+                            </button>
+                          )}
 
                           <button
                             onClick={() => {
@@ -812,25 +816,27 @@ export const App: React.FC = () => {
                             </div>
                           </button>
 
-                          <button
-                            onClick={() => {
-                              setActiveDropdown(null);
-                              navigateTo('PRICING');
-                            }}
-                            className="w-full flex items-start space-x-3 p-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors group cursor-pointer border-t border-slate-100 pt-2.5 mt-1"
-                          >
-                            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-sky-50 border border-sky-200 text-sky-600 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
-                              <CreditCard className="w-4 h-4" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p className="text-xs font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
-                                All Plans &amp; Pricing
-                              </p>
-                              <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
-                                Compare Lite (₹49), Plus (₹129) &amp; 1-Year Gold VIP
-                              </p>
-                            </div>
-                          </button>
+                          {!onAndroid && (
+                            <button
+                              onClick={() => {
+                                setActiveDropdown(null);
+                                navigateTo('PRICING');
+                              }}
+                              className="w-full flex items-start space-x-3 p-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors group cursor-pointer border-t border-slate-100 pt-2.5 mt-1"
+                            >
+                              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-sky-50 border border-sky-200 text-sky-600 group-hover:scale-105 transition-transform flex-shrink-0 mt-0.5">
+                                <CreditCard className="w-4 h-4" />
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <p className="text-xs font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                                  All Plans &amp; Pricing
+                                </p>
+                                <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                                  Compare Lite (₹49), Plus (₹129) &amp; 1-Year Gold VIP
+                                </p>
+                              </div>
+                            </button>
+                          )}
                         </div>
                       </div>
                     )}
@@ -1145,13 +1151,26 @@ export const App: React.FC = () => {
                   >
                     Sign In
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('SPECIAL_49_FUNNEL')}
-                    className="md-btn-raised px-3 sm:px-4 py-1.5 sm:py-2 bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold text-xs rounded-[3px] uppercase tracking-wider cursor-pointer shrink-0 tabular-nums"
-                  >
-                    Special ₹49
-                  </button>
+                  {!onAndroid ? (
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('SPECIAL_49_FUNNEL')}
+                      className="md-btn-raised px-3 sm:px-4 py-1.5 sm:py-2 bg-[#FF6D00] hover:bg-[#E65100] text-white font-bold text-xs rounded-[3px] uppercase tracking-wider cursor-pointer shrink-0 tabular-nums"
+                    >
+                      Special ₹49
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuthModalMode('REGISTER');
+                        setAuthModalOpen(true);
+                      }}
+                      className="md-btn-raised px-3 sm:px-4 py-1.5 sm:py-2 bg-[#009688] hover:bg-[#00796B] text-white font-bold text-xs rounded-[3px] uppercase tracking-wider cursor-pointer shrink-0"
+                    >
+                      Try for Free
+                    </button>
+                  )}
                 </>
               ) : (
                 <div className="flex items-center space-x-1 sm:space-x-1.5 shrink-0 flex-shrink-0">
@@ -1294,7 +1313,7 @@ export const App: React.FC = () => {
                     className="w-full text-left p-3 rounded-xl text-slate-700 hover:bg-slate-100 flex items-center space-x-2.5 min-h-[44px]"
                   >
                     <BookOpen className="w-4 h-4 text-indigo-600" />
-                    <span>Curriculum &amp; Syllabi (Classes 1–12)</span>
+                    <span>Curriculum &amp; Syllabi (Classes 1–10)</span>
                   </button>
                   <button
                     onClick={() => {
@@ -1915,23 +1934,31 @@ export const App: React.FC = () => {
           {isAuthenticated && currentLearner && effectiveLearner && (
             <>
               {currentRoute === 'DASHBOARD' && (
-                <StudentDashboard
-                  learner={currentLearner}
-                  activeGradeOverride={activeGradeOverride}
-                  onSelectGradeOverride={setActiveGradeOverride}
-                  onNavigate={navigateTo}
-                  onOpenUpgradeModal={() => {
-                    if (!quota?.hasActiveSubscription) setPaywallModalOpen(true);
-                  }}
-                  onOpenACodeModal={() => setAcodeModalOpen(true)}
-                  onOpenMailbox={(reportId) => {
-                    refreshCurrentLearner();
-                    if (reportId) setDashboardActiveReportId(reportId);
-                    setGlobalMailboxOpen(true);
-                  }}
-                  initialOpenMailbox={dashboardOpenMailbox}
-                  initialMailboxReportId={dashboardActiveReportId}
-                />
+                (currentLearner as any).role === 'TEACHER' ? (
+                  <SchoolPortalPage
+                    embeddedInMainApp
+                    onNavigate={navigateTo}
+                    onSuccessAuth={() => refreshCurrentLearner()}
+                  />
+                ) : (
+                  <StudentDashboard
+                    learner={currentLearner}
+                    activeGradeOverride={activeGradeOverride}
+                    onSelectGradeOverride={setActiveGradeOverride}
+                    onNavigate={navigateTo}
+                    onOpenUpgradeModal={() => {
+                      if (!quota?.hasActiveSubscription) setPaywallModalOpen(true);
+                    }}
+                    onOpenACodeModal={() => setAcodeModalOpen(true)}
+                    onOpenMailbox={(reportId) => {
+                      refreshCurrentLearner();
+                      if (reportId) setDashboardActiveReportId(reportId);
+                      setGlobalMailboxOpen(true);
+                    }}
+                    initialOpenMailbox={dashboardOpenMailbox}
+                    initialMailboxReportId={dashboardActiveReportId}
+                  />
+                )
               )}
 
               {currentRoute === 'COURSES' && (
@@ -2197,7 +2224,7 @@ export const App: React.FC = () => {
                       onClick={() => navigateTo('CURRICULUM_CBSE')}
                       className="hover:text-indigo-600 transition-colors cursor-pointer text-left"
                     >
-                      CBSE Classes 1–12
+                      CBSE Classes 1–10
                     </button>
                   </li>
                   <li>
@@ -2464,7 +2491,7 @@ export const App: React.FC = () => {
                 >
                   ZingQuark
                 </a>
-                ). All rights reserved.
+                ). All rights reserved. &bull; <span className="font-semibold text-slate-600">v1.0.1</span>
               </div>
             </div>
           </div>
@@ -2779,19 +2806,34 @@ export const App: React.FC = () => {
                   <span className="text-[10px] mt-1 leading-none">Nova AI</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    navigateTo('SPECIAL_49_FUNNEL');
-                  }}
-                  className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 ${
-                    currentRoute === 'SPECIAL_49_FUNNEL' ? 'text-amber-600 font-extrabold' : 'text-amber-700 font-bold'
-                  }`}
-                >
-                  <Zap className="w-5 h-5 text-amber-500" />
-                  <span className="text-[10px] mt-1 leading-none">₹49 Pass</span>
-                </button>
+                {!onAndroid ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      navigateTo('SPECIAL_49_FUNNEL');
+                    }}
+                    className={`flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 ${
+                      currentRoute === 'SPECIAL_49_FUNNEL' ? 'text-amber-600 font-extrabold' : 'text-amber-700 font-bold'
+                    }`}
+                  >
+                    <Zap className="w-5 h-5 text-amber-500" />
+                    <span className="text-[10px] mt-1 leading-none">₹49 Pass</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setAuthModalMode('LOGIN');
+                      setAuthModalOpen(true);
+                    }}
+                    className="flex flex-col items-center justify-center py-1.5 rounded-2xl transition-all active:scale-95 text-indigo-600 font-bold"
+                  >
+                    <User className="w-5 h-5 text-indigo-600" />
+                    <span className="text-[10px] mt-1 leading-none">Sign In</span>
+                  </button>
+                )}
               </div>
             )}
           </nav>

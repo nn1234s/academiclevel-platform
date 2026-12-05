@@ -12,6 +12,7 @@ import { WorldwideScholarships } from './WorldwideScholarships';
 import { LeoStickerBookModal, ALL_STICKERS } from './LeoStickerBookModal';
 import { CadetLogbookModal, ALL_CADET_STAMPS } from './CadetLogbookModal';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
+import { isAndroidClient } from '../shared/AndroidClientBanner';
 import {
   Flame,
   Award,
@@ -836,42 +837,8 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             </div>
           </div>
         </div>
-      ) : activeGrade === 12 ? (
-        /* CLASS 12 HALL OF FAME: 12th Boards + JEE / NEET / CUET Speed-Run Arena */
-        <div className="bg-gradient-to-r from-red-50 via-white to-amber-50 border-2 border-red-300 rounded-3xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 text-white shadow-xs">
-                  💎 12th Board &amp; Competitive Arena
-                </span>
-                <span className="text-xs font-bold text-amber-800">JEE / NEET / CUET Speed-Run Active</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                Class 12 All-India Rank &amp; Distinction Command
-              </h2>
-              <p className="text-xs text-slate-600 max-w-xl leading-relaxed">
-                High-yield multi-concept problems across Calculus, Electromagnetism, Organic Name Reactions, and Genetics with NTA-style timed interface.
-              </p>
-            </div>
-
-            <div className="flex items-center space-x-3 w-full lg:w-auto">
-              <div className="bg-white border border-red-200 p-3.5 rounded-2xl text-center min-w-[110px] shadow-xs">
-                <span className="text-[10px] font-mono font-bold text-red-700 uppercase block">Percentile Aim</span>
-                <span className="text-2xl font-black text-slate-900 font-mono mt-0.5 block">99.5%</span>
-                <span className="text-[9px] text-slate-500 font-mono">Top Percentile</span>
-              </div>
-
-              <div className="bg-white border border-amber-200 p-3.5 rounded-2xl text-center min-w-[110px] shadow-xs">
-                <span className="text-[10px] font-mono font-bold text-amber-700 uppercase block">Senior Bank</span>
-                <span className="text-2xl font-black text-amber-700 font-mono mt-0.5 block">300</span>
-                <span className="text-[9px] text-slate-500 font-mono">Advanced Questions</span>
-              </div>
-            </div>
-          </div>
-        </div>
       ) : (
-        /* OTHER SECONDARY & SENIOR (Class 9 & 11) */
+        /* CLASS 9 */
         <div className="bg-white border border-cyan-200 rounded-3xl p-6 shadow-sm relative overflow-hidden">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start space-x-4">
@@ -940,12 +907,18 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           </div>
 
           {!quota.hasActiveSubscription ? (
-            <button
-              onClick={onOpenUpgradeModal}
-              className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
-            >
-              {isHinglish ? 'Premium Mein Upgrade Karein (₹49)' : 'Upgrade to Premium (₹49)'}
-            </button>
+            isAndroidClient() ? (
+              <span className="px-3 py-1.5 bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold rounded-xl">
+                Buy in /special49 first or Redeem A-Code
+              </span>
+            ) : (
+              <button
+                onClick={onOpenUpgradeModal}
+                className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+              >
+                {isHinglish ? 'Premium Mein Upgrade Karein (₹49)' : 'Upgrade to Premium (₹49)'}
+              </button>
+            )
           ) : (
             <span className="px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-full flex items-center space-x-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -1279,11 +1252,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
               {isHinglish
                 ? 'Classes 1 se 12 tak sabhi subjects ke chapter-wise worksheets. Rough work scratchpad, step-by-step solutions aur 1-click printable PDFs ke saath!'
-                : 'Curriculum-calibrated chapter worksheets covering all subjects for Classes 1 to 12. Includes dedicated student rough work scratchpads, detachable step-by-step NCERT solutions, and 1-click vector printable PDFs!'}
+                : 'Curriculum-calibrated chapter worksheets covering all subjects for Classes 1 to 10. Includes dedicated student rough work scratchpads, detachable step-by-step NCERT solutions, and 1-click vector printable PDFs!'}
             </p>
 
             <div className="flex flex-wrap gap-2 text-[10px] font-mono text-slate-500 pt-0.5">
-              <span>• Classes 1 to 12 (CBSE, Cambridge)</span>
+              <span>• Classes 1 to 10 (CBSE, Cambridge)</span>
               <span>• Printable Vector PDF</span>
               <span>• Detachable NCERT Solutions</span>
               <span>• Just 30 Coins (Earn +25 Coins / Quiz)</span>

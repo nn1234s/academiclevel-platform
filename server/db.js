@@ -308,6 +308,18 @@ export function initDatabaseSchema() {
       endedAt TEXT
     );
     CREATE INDEX IF NOT EXISTS idx_st_teacher ON school_tests(teacherId);
+
+    CREATE TABLE IF NOT EXISTS wifi_account_logs (
+      id TEXT PRIMARY KEY,
+      learnerId TEXT NOT NULL,
+      email TEXT NOT NULL,
+      planTier TEXT NOT NULL DEFAULT 'FREE',
+      wifiIp TEXT NOT NULL,
+      source TEXT DEFAULT 'SPECIAL49_WEB',
+      createdAt TEXT NOT NULL,
+      updatedAt TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_wifi_acc_ip ON wifi_account_logs(wifiIp);
     CREATE INDEX IF NOT EXISTS idx_st_pin ON school_tests(pinCode);
 
     CREATE TABLE IF NOT EXISTS school_test_submissions (
