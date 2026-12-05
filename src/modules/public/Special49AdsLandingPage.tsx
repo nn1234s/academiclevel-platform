@@ -2699,6 +2699,30 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                 <p className="text-xs text-slate-200">
                   Welcome aboard! Your pass is active.
                 </p>
+                {isAndroidClient() && (
+                  <div className="bg-indigo-950/90 border border-indigo-400/50 rounded-2xl p-4 text-left space-y-2.5 shadow-md">
+                    <p className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+                      📱 Download the App &amp; Sign In
+                    </p>
+                    <p className="text-[11px] text-indigo-100 leading-relaxed">
+                      Your account &amp; subscription are now logged to your current Wi-Fi and cloud (Turso). Download the <strong>AcademicLevel</strong> app on your phone and sign in with this account!
+                    </p>
+                    {ANDROID_APP_DOWNLOAD_URL ? (
+                      <a
+                        href={ANDROID_APP_DOWNLOAD_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black text-xs"
+                      >
+                        <span>Download AcademicLevel App ↗</span>
+                      </a>
+                    ) : (
+                      <div className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-amber-300 font-bold text-[11px]">
+                        <span>Android App Download Link Coming Soon — Save Your Login!</span>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={() => {
