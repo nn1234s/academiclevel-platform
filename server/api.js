@@ -2511,8 +2511,8 @@ apiRouter.post('/quizzes/attempt', (req, res) => {
 apiRouter.get('/quizzes/fetch-quiz', (req, res) => {
   try {
     const { board = 'CBSE', grade = 10, subjectId = 'math', levelNode = 'FOUNDATION', count, chapter, excludeIds, seenIds } = req.query;
-    // User requirement: chapter quizzes are exactly 3 questions
-    const numCount = chapter ? 3 : Math.min(50, Math.max(1, Number(count) || 10));
+    // Every quiz (chapter or general) defaults to 5 questions
+    const numCount = chapter ? 5 : Math.min(50, Math.max(1, Number(count) || 5));
 
     const normSubject = (s) => {
       const lower = String(s || '').toLowerCase();
@@ -2678,7 +2678,7 @@ apiRouter.post('/quizzes/session', (req, res) => {
     if (!learnerId) return res.status(400).json({ success: false, error: 'learnerId required' });
     if (!requireSessionOrAdmin(req, res, learnerId)) return;
 
-    const numCount = chapter ? 3 : Math.min(10, Math.max(1, Number(count) || 3));
+    const numCount = chapter ? 5 : Math.min(10, Math.max(1, Number(count) || 5));
     const normSubject = (s) => {
       const lower = String(s || '').toLowerCase();
       if (lower.includes('math')) return 'math';

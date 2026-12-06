@@ -153,7 +153,7 @@ export const CourseLevels: React.FC<CourseLevelsProps> = ({
                   <div className="flex items-center space-x-3 text-xs text-slate-500">
                     <span className="flex items-center space-x-1">
                       <Compass className="w-3.5 h-3.5" />
-                      <span>{ch.questionCount} Questions</span>
+                      <span>5 Questions</span>
                     </span>
                     <span className="flex items-center space-x-1">
                       <Clock className="w-3.5 h-3.5" />
@@ -162,7 +162,7 @@ export const CourseLevels: React.FC<CourseLevelsProps> = ({
                   </div>
 
                   <button
-                    onClick={() => handleStartChapter(ch.title, ch.questionCount)}
+                    onClick={() => handleStartChapter(ch.title, 5)}
                     className="px-4 py-2 font-bold text-xs rounded-xl shadow-xs bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center space-x-1.5 cursor-pointer"
                   >
                     <span>Practice Chapter</span>

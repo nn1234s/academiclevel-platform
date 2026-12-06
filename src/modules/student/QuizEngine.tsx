@@ -187,8 +187,8 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     }
 
     setIsLoadingQuiz(true);
-    // Chapter quizzes are 5 questions each (75/5 = 15 chapters for Classes 1-10; 50/5 = 10 chapters for Classes 11-12)
-    const targetQCount = chapter ? 5 : (targetCount || (levelNode === 'FOUNDATION' ? 10 : levelNode === 'CONCEPT' ? 12 : levelNode === 'EXAM_READY' ? 15 : 20));
+    // Every quiz has 5 questions
+    const targetQCount = 5;
     const seenKey = `al_seen_q_${learner.id}_${board}_${grade}_${subjectId}_${chapter || 'all'}`;
 
     const pickUniqueQuestions = (candidatePool: Question[]): Question[] => {
