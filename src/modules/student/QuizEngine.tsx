@@ -566,7 +566,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         QuotaService.recordLevelCompletion(learner.id);
         StorageRLSLayer.saveLearner(learner, learner.id);
 
-        let reward = CoinLedgerService.awardLevelCompletionReward(
+        let reward = await CoinLedgerService.awardLevelCompletionRewardAsync(
           learner.id,
           board,
           grade,
@@ -598,7 +598,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         earnedCoinsForReport = reward.coinsEarned;
         setRewardResult(reward);
         if (reward.awarded) {
-          refreshCurrentLearner();
+          await refreshCurrentLearner();
         }
 
         // 5. Issue verifiable certificate
@@ -786,7 +786,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
             <div className="text-xs text-left">
               <p className="font-bold flex items-center gap-1.5 text-amber-900">
                 <StudyCoinIcon className="w-4 h-4" />
-                <span>+25 Study Coins Credited to Ledger!</span>
+                <span>+{rewardResult.coinsEarned} Study Coins Credited to Ledger!</span>
               </p>
               <p className="text-amber-800">Level certificate generated and secured in your Certificate Vault.</p>
             </div>

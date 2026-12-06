@@ -226,6 +226,88 @@ export class CoinLedgerService {
   }
 
   /**
+   * Async variant of awardLevelCompletionReward that awaits server coin persistence
+   * before returning so refreshCurrentLearner() always reads the updated balance.
+   */
+  public static async awardLevelCompletionRewardAsync(
+    learnerId: string,
+    board: string,
+    grade: number,
+    subjectId: string,
+    levelNode: string,
+    accuracyPercent: number,
+    antiCheatPassed: boolean
+  ): Promise<{ awarded: boolean; reason: string; coinsEarned: number }> {
+    if (!antiCheatPassed) {
+      return {
+        awarded: false,
+        reason: 'Anti-cheat check failed. Minimum answer dwell time not met.',
+        coinsEarned: 0
+      };
+    }
+
+    if (accuracyPercent < 70) {
+      return {
+        awarded: false,
+        reason: `Accuracy is ${accuracyPercent.toFixed(1)}%. Minimum 70% required to earn Level Mastery Coins.`,
+        coinsEarned: 0
+      };
+    }
+
+    const progressList = StorageRLSLayer.getProgressForLearner(learnerId, learnerId);
+    const existing = progressList.find(
+      p =>
+        p.board === board &&
+        p.grade === grade &&
+        p.subjectId === subjectId &&
+        p.levelNode === levelNode
+    );
+
+    if (existing?.coinRewardClaimed) {
+      return {
+        awarded: false,
+        reason: 'Level completion reward already claimed for this distinct course node.',
+        coinsEarned: 0
+      };
+    }
+
+    const prevBalance = StorageRLSLayer.getLearnerById(learnerId, learnerId)?.coinBalance || 0;
+    const result = await this.appendTransactionAsync(learnerId, 25, 'LEVEL_COMPLETED_REWARD', {
+      board,
+      grade,
+      subjectId,
+      levelNode,
+      accuracyPercent
+    });
+
+    if (result.success) {
+      const progressRecord = {
+        learnerId,
+        board: board as any,
+        grade: grade as any,
+        subjectId,
+        levelNode: levelNode as any,
+        isCompleted: true,
+        bestScorePercent: accuracyPercent,
+        coinRewardClaimed: true,
+        completedAt: new Date().toISOString(),
+        calendarYear: new Date().getFullYear()
+      };
+      StorageRLSLayer.saveProgress(progressRecord);
+      ApiClient.recordLevelProgress(progressRecord).catch(() => {});
+
+      const actualEarned = Math.max(25, (result.newBalance || prevBalance + 25) - prevBalance);
+      return {
+        awarded: true,
+        reason: `Mastery achieved! +${actualEarned} Study Coins awarded.`,
+        coinsEarned: actualEarned
+      };
+    }
+
+    return { awarded: false, reason: result.error || 'Transaction failed.', coinsEarned: 0 };
+  }
+
+  /**
    * Qualifies a referral and awards +40 coins to the referrer.
    * Triggered ONLY after the referee finishes their first full quiz.
    */
