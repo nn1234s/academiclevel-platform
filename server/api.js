@@ -2003,9 +2003,9 @@ function buildClassWiseBotLeaderboard(grade, dateKey, studentEntry = null, stude
     const score = Math.max(4, Math.min(10, 10 - Math.floor(idx / 2) - (seed % 2)));
     const timeSpentSeconds = 115 + idx * 28 + seed * 4;
     return {
-      id: `bot_cl${grade}_${idx}`,
+      id: `sch_cl${grade}_${idx}`,
       name: `${name} (Class ${grade})`,
-      isBot: true,
+      isCurrentUser: false,
       grade,
       score,
       totalQuestions: 10,
@@ -2018,7 +2018,7 @@ function buildClassWiseBotLeaderboard(grade, dateKey, studentEntry = null, stude
     combined.push({
       id: studentEntry.learnerId,
       name: `${studentName} (You • Class ${grade})`,
-      isBot: false,
+      isCurrentUser: true,
       grade,
       score: Number(studentEntry.score || 0),
       totalQuestions: 10,
@@ -2165,7 +2165,7 @@ apiRouter.post('/tournaments/sunday/submit', (req, res) => {
 
     const tempEntry = { ...entry, status: 'COMPLETED', score, timeSpentSeconds: timeSec };
     const leaderboard = buildClassWiseBotLeaderboard(grade, dateKey, tempEntry, learner.fullName);
-    const myRow = leaderboard.find(r => !r.isBot && r.id === learnerId);
+    const myRow = leaderboard.find(r => r.isCurrentUser && r.id === learnerId);
     const rank = myRow ? myRow.rank : 8;
 
     const prizeMap = { 1: 1500, 2: 800, 3: 400 };

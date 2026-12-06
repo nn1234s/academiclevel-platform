@@ -19,7 +19,7 @@ interface TourneyQuestion {
 interface LeaderboardRow {
   id: string;
   name: string;
-  isBot: boolean;
+  isCurrentUser?: boolean;
   grade: number;
   score: number;
   totalQuestions: number;
@@ -265,7 +265,7 @@ export const SundayMegaTournament: React.FC<SundayMegaTournamentProps> = ({
               <div
                 key={row.id}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs ${
-                  !row.isBot
+                  row.isCurrentUser
                     ? 'bg-emerald-500/25 border border-emerald-400/50 text-white font-black'
                     : 'bg-white/5 border border-white/10 text-indigo-100'
                 }`}
