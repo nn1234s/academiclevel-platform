@@ -187,7 +187,7 @@ export const GiftStore: React.FC<GiftStoreProps> = ({ learner, onRefreshLearner 
                 <Zap className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Double-XP / 2x Coin Booster</span>
               </span>
-              <span className="font-mono font-black text-sm text-indigo-700">350 Coins</span>
+              <span className="font-mono font-black text-sm text-indigo-700">1,000 Coins</span>
             </div>
             <h2 className="text-xl font-black text-slate-900">30-Minute 2x Study Coin Booster</h2>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -202,11 +202,11 @@ export const GiftStore: React.FC<GiftStoreProps> = ({ learner, onRefreshLearner 
           </div>
           <button
             type="button"
-            disabled={busyId === 'COIN_BOOSTER_30M' || (learner.coinBalance || 0) < 350}
+            disabled={busyId === 'COIN_BOOSTER_30M' || (learner.coinBalance || 0) < 1000}
             onClick={() => callRedeemDigital({ itemType: 'COIN_BOOSTER_30M' }, 'COIN_BOOSTER_30M')}
             className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-black text-xs sm:text-sm shadow-md cursor-pointer transition-all"
           >
-            {busyId === 'COIN_BOOSTER_30M' ? 'Activating Booster...' : 'Activate 30-Min 2x Booster (350 Coins)'}
+            {busyId === 'COIN_BOOSTER_30M' ? 'Activating Booster...' : 'Activate 30-Min 2x Booster (1,000 Coins)'}
           </button>
         </div>
       </div>

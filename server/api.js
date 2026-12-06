@@ -1862,7 +1862,7 @@ apiRouter.post('/store/redeem-digital', (req, res) => {
     }
 
     if (itemType === 'COIN_BOOSTER_30M') {
-      const cost = 350;
+      const cost = 1000;
       const deb = debitCoins(cost, 'DIGITAL_2X_BOOSTER_30M', { minutes: 30 });
       if (!deb.ok) return res.status(400).json({ success: false, error: deb.error });
 

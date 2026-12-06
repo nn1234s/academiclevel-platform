@@ -357,7 +357,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         email: emailToUse,
         fullName: 'Administrator (Super-Admin)',
         board: 'CBSE',
-        grade: 12,
+        grade: 10,
         role: 'SUPER_ADMIN',
         isActive: true,
         createdAt: new Date().toISOString(),

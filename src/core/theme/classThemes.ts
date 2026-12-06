@@ -431,84 +431,76 @@ export const CLASS_THEMES: Record<Grade, ClassTheme> = {
       'Simulate the official 10th board paper today!'
     ]
   },
-
   11: {
     grade: 11,
-    name: 'Stream Specialists',
-    stage: 'SENIOR',
-    stageTitle: 'Higher Secondary & Competitive',
-    motto: 'Dive deep into specialized streams: Calculus, Thermodynamics, Organic, and Vectors!',
+    name: 'Senior Foundation Scholars',
+    stage: 'SECONDARY',
+    stageTitle: 'Senior Secondary Stream',
+    motto: 'Build rock-solid Class 11 mastery for Boards, JEE, NEET & CUET!',
     mascot: {
-      name: 'Quantum DNA & Vector',
-      emoji: '🧬',
-      avatarBg: 'bg-purple-950/40 border-purple-500/40 text-purple-300',
-      description: 'Higher secondary stream engine balancing PCM, PCB, Commerce, and Olympiad standards.'
+      name: 'Nova Prism',
+      emoji: '⚛️',
+      avatarBg: 'bg-indigo-500/20 border-indigo-400/50 text-indigo-300',
+      description: 'Precision analytical mentor for Class 11 Physics, Chemistry, Maths & CS.'
     },
-    gradientHero: 'from-purple-950 via-slate-950 to-blue-600',
-    gradientBadge: 'from-purple-600 to-blue-600 text-white',
-    accentHex: '#8b5cf6',
-    cardBorder: 'border-purple-500/30 hover:border-purple-400 shadow-purple-950/20',
-    cardHover: 'hover:shadow-purple-500/20 hover:scale-[1.02]',
-    pillColor: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-    quizStyle: 'COMPETITIVE_NTA',
+    gradientHero: 'from-indigo-950 via-slate-950 to-cyan-900',
+    gradientBadge: 'from-indigo-500 to-cyan-500 text-white font-black',
+    accentHex: '#4f46e5',
+    cardBorder: 'border-indigo-400/40 hover:border-indigo-400 shadow-indigo-950/30',
+    cardHover: 'hover:shadow-indigo-500/30 hover:scale-[1.02]',
+    pillColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+    quizStyle: 'BOARD_SPECIMEN',
     specialWidget: {
-      title: 'Higher Secondary Stream Hub (PCM / PCB / Commerce)',
-      subtitle: 'Calculus derivatives, chemical thermodynamics, and specialized competitive track selector.',
-      emoji: '📈',
-      badgeText: 'Stream Specialist',
-      statLabel: 'Stream Rank',
-      statValue: 'Top 3% Tier'
+      title: 'Class 11 Senior Mastery & JEE/NEET Foundation',
+      subtitle: 'Step-by-step conceptual drills across Calculus, Mechanics, Thermodynamics & Organic Chemistry.',
+      emoji: '⚛️',
+      badgeText: 'Class 11 Hub',
+      statLabel: 'Focus Mode',
+      statValue: 'Senior Track'
     },
     badges: [
-      { title: 'Calculus Apprentice', emoji: '∫', desc: 'Mastered limits, continuity, and first derivatives.' },
-      { title: 'Newtonian Dynamics', emoji: '🏹', desc: 'Solved projectile motion and rotational dynamics.' },
-      { title: 'Equilibrium Chemist', emoji: '⚖️', desc: 'Computed Le Chatelier shifts and pH buffers.' },
-      { title: 'Olympiad Contender', emoji: '🎖️', desc: 'Cleared national olympiad benchmark thresholds.' }
+      { title: 'Calculus Starter', emoji: '📈', desc: 'Mastered limits, derivatives & sets.' },
+      { title: 'Kinematics Pro', emoji: '🚀', desc: 'Solved vector & projectile motion problems.' }
     ],
     greetingPhrases: [
-      'Stream specialized systems engaged.',
-      'Higher secondary concepts require analytical clarity.',
-      'Master Class 11 core derivations!'
+      'Welcome, Class 11 Senior Scholar!',
+      'Sharp concepts today mean effortless 12th Boards tomorrow.'
     ]
   },
-
   12: {
     grade: 12,
-    name: 'Hall of Fame Masters',
-    stage: 'SENIOR',
-    stageTitle: '12th Boards & Competitive Entrance',
-    motto: '12th Board Distinction + JEE / NEET / CUET Dominance!',
+    name: '12th Board & Entrance Legends',
+    stage: 'SECONDARY',
+    stageTitle: '12th Board Exam Year',
+    motto: 'Ace Class 12 CBSE Boards, CUET, JEE & NEET with surgical precision!',
     mascot: {
-      name: 'Sovereign Diamond',
-      emoji: '💎',
-      avatarBg: 'bg-red-950/40 border-amber-400/50 text-amber-300',
-      description: 'The pinnacle of school education: 12th Board distinction, percentile simulator, and speed-run arena.'
+      name: 'Platinum Crest',
+      emoji: '🏆',
+      avatarBg: 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300',
+      description: 'Final-year championship emblem for Class 12 Board & Entrance toppers.'
     },
-    gradientHero: 'from-red-950 via-slate-950 to-amber-400',
-    gradientBadge: 'from-red-600 via-rose-600 to-amber-500 text-white font-black',
-    accentHex: '#ef4444',
-    cardBorder: 'border-red-500/40 hover:border-amber-400 shadow-red-950/30',
-    cardHover: 'hover:shadow-amber-500/30 hover:scale-[1.02]',
-    pillColor: 'bg-red-500/20 text-red-300 border-red-500/40',
-    quizStyle: 'COMPETITIVE_NTA',
+    gradientHero: 'from-slate-950 via-indigo-950 to-violet-900',
+    gradientBadge: 'from-cyan-400 via-indigo-500 to-violet-500 text-white font-black',
+    accentHex: '#06b6d4',
+    cardBorder: 'border-cyan-400/40 hover:border-cyan-400 shadow-cyan-950/30',
+    cardHover: 'hover:shadow-cyan-500/30 hover:scale-[1.02]',
+    pillColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+    quizStyle: 'BOARD_SPECIMEN',
     specialWidget: {
-      title: '12th Board + JEE / NEET Competitive Speed-Run Arena',
-      subtitle: 'Timed full-mock examinations with question palette, review tags, and percentile analytics.',
-      emoji: '⚡',
-      badgeText: 'AIR Contender',
-      statLabel: 'Estimated Percentile',
-      statValue: '99.4%ile 💎'
+      title: '12th Board Exam & Competitive Rank Accelerator',
+      subtitle: 'High-yield PYQ drills across Electrostatics, Integration, Optics & Electrochemistry.',
+      emoji: '🏆',
+      badgeText: '12th Board Hub',
+      statLabel: 'Target Score',
+      statValue: '100 / 100 🏆'
     },
     badges: [
-      { title: 'All-India Rank Candidate', emoji: '💎', desc: 'Scoring consistently in the top 99th percentile.' },
-      { title: 'Integrals Maestro', emoji: '∫dx', desc: 'Evaluated complex definite integrals and differential equations.' },
-      { title: 'Electromagnetism Master', emoji: '🧲', desc: 'Solved Faraday, Ampere, and Maxwell electrodynamics.' },
-      { title: 'Organic Synthesizer', emoji: '🧪', desc: 'Mastered name reactions, mechanisms, and conversions.' }
+      { title: '12th Board Topper', emoji: '🏆', desc: 'Targeting 98%+ in CBSE Class 12 Finals.' },
+      { title: 'Integration Master', emoji: '∫', desc: 'Conquered definite integrals & differential equations.' }
     ],
     greetingPhrases: [
-      'Welcome to the Hall of Fame Arena.',
-      '12th Boards & Competitive dominance starts now.',
-      'Test your speed and accuracy under official NTA exam conditions!'
+      'Welcome, Class 12 Legend!',
+      'Lock in 100/100 on your 12th Board papers.'
     ]
   }
 };
