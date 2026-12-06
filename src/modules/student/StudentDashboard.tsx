@@ -12,6 +12,7 @@ import { WorldwideScholarships } from './WorldwideScholarships';
 import { LeoStickerBookModal, ALL_STICKERS } from './LeoStickerBookModal';
 import { CadetLogbookModal, ALL_CADET_STAMPS } from './CadetLogbookModal';
 import { ZingQuarkSupportWidget } from '../shared/ZingQuarkSupportWidget';
+import { SundayMegaTournament } from './SundayMegaTournament';
 import {
   Flame,
   Award,
@@ -867,6 +868,9 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           </div>
         </div>
       )}
+
+      {/* Sunday-Only Class-Wise Weekend Mega-Tournament */}
+      <SundayMegaTournament learner={learner} onRefreshLearner={refreshCurrentLearner} />
 
       {/* 4. Live Worldwide Scholarships & Sprints */}
       <WorldwideScholarships

@@ -1612,7 +1612,23 @@ apiRouter.post('/coins/transact', (req, res) => {
       return res.status(400).json({ success: false, error: 'Insufficient coin balance.' });
     }
 
-    const newBalance = Math.max(0, learner.coinBalance + numAmount);
+    const DOUBLE_COIN_ELIGIBLE = [
+      'LEVEL_COMPLETED_REWARD',
+      'QOTD_COMPLETION',
+      'QUIZ_PERFECT_SCORE',
+      'MISTAKE_VAULT_MASTERY',
+      'DAILY_QUESTS_COMPLETE',
+      'QUIZ_DUEL_WIN'
+    ];
+    const isDoubleCoinActive = Boolean(
+      learner.doubleCoinUntil && new Date(learner.doubleCoinUntil).getTime() > Date.now()
+    );
+    const effectiveAmount =
+      numAmount > 0 && !isAdmin && isDoubleCoinActive && DOUBLE_COIN_ELIGIBLE.includes(reasonCode)
+        ? numAmount * 2
+        : numAmount;
+
+    const newBalance = Math.max(0, learner.coinBalance + effectiveAmount);
     const now = new Date().toISOString();
 
     db.prepare('UPDATE learners SET coinBalance = ?, updatedAt = ? WHERE id = ?').run(newBalance, now, learnerId);
@@ -1626,9 +1642,9 @@ apiRouter.post('/coins/transact', (req, res) => {
     `).run(
       entryId,
       learnerId,
-      numAmount,
-      transactionType || (numAmount >= 0 ? 'CREDIT' : 'DEBIT'),
-      reasonCode || (numAmount >= 0 ? 'ADMIN_CREDIT' : 'MALL_PURCHASE'),
+      effectiveAmount,
+      transactionType || (effectiveAmount >= 0 ? 'CREDIT' : 'DEBIT'),
+      reasonCode || (effectiveAmount >= 0 ? 'ADMIN_CREDIT' : 'MALL_PURCHASE'),
       newBalance,
       metadata ? JSON.stringify(metadata) : null,
       now,
@@ -1773,6 +1789,418 @@ apiRouter.get('/gifts/my-requests', (req, res) => {
     res.json({ success: true, requests });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ==========================================
+// Digital Rewards Store API (Zero-Shipping Sinks)
+// ==========================================
+const DIGITAL_COSMETICS_CATALOG = {
+  'frame:aurora': { type: 'FRAME', name: 'Aurora Pulse Frame', cost: 800 },
+  'frame:crown': { type: 'FRAME', name: 'Golden Crown Frame', cost: 1500 },
+  'frame:cyber': { type: 'FRAME', name: 'Cyber Neon Frame', cost: 2500 },
+  'title:Board Topper': { type: 'TITLE', name: 'Board Topper', cost: 1200 },
+  'title:Physics Wizard': { type: 'TITLE', name: 'Physics Wizard', cost: 1200 },
+  'title:Math Grandmaster': { type: 'TITLE', name: 'Math Grandmaster', cost: 1500 },
+  'title:NCERT Legend': { type: 'TITLE', name: 'NCERT Legend', cost: 2000 }
+};
+
+apiRouter.post('/store/redeem-digital', (req, res) => {
+  try {
+    const { learnerId, itemType, itemId, subjectId, tier } = req.body;
+    if (!learnerId || !itemType) {
+      return res.status(400).json({ success: false, error: 'learnerId and itemType are required.' });
+    }
+    if (!requireSessionOrAdmin(req, res, String(learnerId))) return;
+
+    const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+    if (!learner) return res.status(404).json({ success: false, error: 'Learner not found.' });
+
+    const now = new Date();
+    const nowIso = now.toISOString();
+
+    const debitCoins = (cost, reasonCode, meta) => {
+      if ((learner.coinBalance || 0) < cost) {
+        return { ok: false, error: `Insufficient Study Coins. Need ${cost} coins (you have ${learner.coinBalance || 0}).` };
+      }
+      const newBal = (learner.coinBalance || 0) - cost;
+      db.prepare('UPDATE learners SET coinBalance = ?, updatedAt = ? WHERE id = ?').run(newBal, nowIso, learnerId);
+      const entryId = 'c_tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+      db.prepare(`
+        INSERT INTO coin_ledger (entryId, learnerId, amount, transactionType, reasonCode, balanceAfter, metadataJson, timestampUtc, signatureHash)
+        VALUES (?, ?, ?, 'DEBIT', ?, ?, ?, ?, ?)
+      `).run(entryId, learnerId, -cost, reasonCode, newBal, JSON.stringify(meta || {}), nowIso, 'SIG_' + crypto.randomBytes(6).toString('hex'));
+      return { ok: true, newBalance: newBal };
+    };
+
+    if (itemType === 'PRO_PASS_24H') {
+      const cost = 2000;
+      const deb = debitCoins(cost, 'DIGITAL_PRO_PASS_24H', { hours: 24 });
+      if (!deb.ok) return res.status(400).json({ success: false, error: deb.error });
+
+      const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
+      const subId = 'sub_24h_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+      db.prepare(`
+        INSERT INTO subscriptions (
+          id, learnerId, planTier, status, paymentMethod, utrReference, payerUpiId,
+          amountInr, durationDays, startsAt, expiresAt, verifiedByAdmin, verifiedAt, invoiceNumber, createdAt
+        ) VALUES (?, ?, 'PLUS', 'ACTIVE', 'STUDY_COINS', ?, 'COINS_REWARD', 0, 1, ?, ?, 'DIGITAL_STORE', ?, ?, ?)
+      `).run(subId, learnerId, `COIN-24H-${Date.now().toString(36).toUpperCase()}`, nowIso, expiresAt, nowIso, `COIN-${Date.now()}`, nowIso);
+
+      const sub = db.prepare('SELECT * FROM subscriptions WHERE id = ?').get(subId);
+      const updated = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+      safeReplicateAsync('subscriptions', sub);
+      safeReplicateAsync('learners', updated);
+      exportDbToJsonStore();
+
+      return res.json({
+        success: true,
+        message: '24-Hour Pro Pass activated! Unlimited quizzes & Nova AI unlocked for 24 hours.',
+        newCoinBalance: deb.newBalance,
+        expiresAt
+      });
+    }
+
+    if (itemType === 'COIN_BOOSTER_30M') {
+      const cost = 350;
+      const deb = debitCoins(cost, 'DIGITAL_2X_BOOSTER_30M', { minutes: 30 });
+      if (!deb.ok) return res.status(400).json({ success: false, error: deb.error });
+
+      const doubleUntil = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
+      db.prepare('UPDATE learners SET doubleCoinUntil = ?, updatedAt = ? WHERE id = ?').run(doubleUntil, nowIso, learnerId);
+      const updated = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+      safeReplicateAsync('learners', updated);
+      exportDbToJsonStore();
+
+      return res.json({
+        success: true,
+        message: '30-Minute 2x Coin Booster activated! Every quiz reward is doubled for 30 minutes.',
+        newCoinBalance: deb.newBalance,
+        doubleCoinUntil: doubleUntil
+      });
+    }
+
+    if (itemType === 'COSMETIC') {
+      const item = DIGITAL_COSMETICS_CATALOG[itemId];
+      if (!item) return res.status(400).json({ success: false, error: 'Unknown cosmetic item.' });
+
+      let unlocked = [];
+      try {
+        unlocked = learner.unlockedCosmeticsJson ? JSON.parse(learner.unlockedCosmeticsJson) : [];
+      } catch {
+        unlocked = [];
+      }
+      if (!Array.isArray(unlocked)) unlocked = [];
+
+      let newBalance = learner.coinBalance || 0;
+      if (!unlocked.includes(itemId)) {
+        const deb = debitCoins(item.cost, 'DIGITAL_COSMETIC_PURCHASE', { itemId, name: item.name });
+        if (!deb.ok) return res.status(400).json({ success: false, error: deb.error });
+        newBalance = deb.newBalance;
+        unlocked.push(itemId);
+      }
+
+      if (item.type === 'FRAME') {
+        db.prepare('UPDATE learners SET avatarFrame = ?, unlockedCosmeticsJson = ?, updatedAt = ? WHERE id = ?')
+          .run(itemId, JSON.stringify(unlocked), nowIso, learnerId);
+      } else {
+        db.prepare('UPDATE learners SET activeTitle = ?, unlockedCosmeticsJson = ?, updatedAt = ? WHERE id = ?')
+          .run(item.name, JSON.stringify(unlocked), nowIso, learnerId);
+      }
+
+      const updated = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+      safeReplicateAsync('learners', updated);
+      exportDbToJsonStore();
+
+      return res.json({
+        success: true,
+        message: `${item.name} unlocked and equipped!`,
+        newCoinBalance: newBalance,
+        unlockedCosmetics: unlocked
+      });
+    }
+
+    if (itemType === 'TIERED_CERTIFICATE') {
+      const certTier = String(tier || 'GOLD').toUpperCase() === 'PLATINUM' ? 'PLATINUM' : 'GOLD';
+      const cost = certTier === 'PLATINUM' ? 1800 : 1000;
+      const requiredScore = certTier === 'PLATINUM' ? 90 : 80;
+      const subId = String(subjectId || 'math').trim();
+
+      const stats = db.prepare(`
+        SELECT MAX(accuracyPercent) as bestAcc, COUNT(*) as attempts
+        FROM quiz_attempts
+        WHERE learnerId = ? AND subjectId = ?
+      `).get(learnerId, subId);
+
+      const bestAcc = Number(stats?.bestAcc || 0);
+      if (bestAcc < requiredScore) {
+        return res.status(400).json({
+          success: false,
+          error: `${certTier} Certificate requires at least ${requiredScore}% quiz score in ${subId.toUpperCase()} (your best: ${bestAcc}%).`
+        });
+      }
+
+      const deb = debitCoins(cost, `TIERED_CERT_${certTier}`, { subjectId: subId, tier: certTier, bestAcc });
+      if (!deb.ok) return res.status(400).json({ success: false, error: deb.error });
+
+      const certId = 'cert_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+      const token = `AL-${certTier}-${now.getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+      db.prepare(`
+        INSERT INTO certificates (
+          id, learnerId, board, grade, subjectId, levelNode, percentageScore, verificationToken, issuedAt
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        certId,
+        learnerId,
+        learner.board || 'CBSE',
+        learner.grade || 10,
+        subId,
+        `${certTier}_MASTERY`,
+        bestAcc,
+        token,
+        nowIso
+      );
+
+      const cert = db.prepare('SELECT * FROM certificates WHERE id = ?').get(certId);
+      const updated = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+      safeReplicateAsync('certificates', cert);
+      safeReplicateAsync('learners', updated);
+      exportDbToJsonStore();
+
+      return res.json({
+        success: true,
+        message: `${certTier} Mastery Certificate issued! Verifiable at /verify (${token}).`,
+        newCoinBalance: deb.newBalance,
+        certificate: cert
+      });
+    }
+
+    return res.status(400).json({ success: false, error: 'Unsupported itemType.' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// ==========================================
+// Weekend Mega-Tournament (Sunday All-India Mock Test — Class-Wise, Sunday Only)
+// ==========================================
+function getIstDayAndDate() {
+  const istMs = Date.now() + 330 * 60 * 1000;
+  const ist = new Date(istMs);
+  return {
+    isSunday: ist.getUTCDay() === 0,
+    dateKey: ist.toISOString().split('T')[0]
+  };
+}
+
+function buildClassWiseBotLeaderboard(grade, dateKey, studentEntry = null, studentName = 'You') {
+  const botPools = [
+    'Aarav Sharma', 'Ananya Verma', 'Rohan Nair', 'Diya Patel', 'Kabir Mehta',
+    'Ishita Joshi', 'Vihaan Gupta', 'Saanvi Rao', 'Aditya Kulkarni', 'Meera Iyer'
+  ];
+  const bots = botPools.slice(0, 7).map((name, idx) => {
+    const seed = (grade * 31 + idx * 17 + dateKey.charCodeAt(dateKey.length - 1)) % 10;
+    const score = Math.max(4, Math.min(10, 10 - Math.floor(idx / 2) - (seed % 2)));
+    const timeSpentSeconds = 115 + idx * 28 + seed * 4;
+    return {
+      id: `bot_cl${grade}_${idx}`,
+      name: `${name} (Class ${grade})`,
+      isBot: true,
+      grade,
+      score,
+      totalQuestions: 10,
+      timeSpentSeconds
+    };
+  });
+
+  const combined = [...bots];
+  if (studentEntry && studentEntry.status === 'COMPLETED') {
+    combined.push({
+      id: studentEntry.learnerId,
+      name: `${studentName} (You • Class ${grade})`,
+      isBot: false,
+      grade,
+      score: Number(studentEntry.score || 0),
+      totalQuestions: 10,
+      timeSpentSeconds: Number(studentEntry.timeSpentSeconds || 180)
+    });
+  }
+
+  combined.sort((a, b) => b.score - a.score || a.timeSpentSeconds - b.timeSpentSeconds);
+  return combined.map((row, idx) => ({ ...row, rank: idx + 1 }));
+}
+
+apiRouter.get('/tournaments/sunday/status', (req, res) => {
+  try {
+    const { isSunday, dateKey } = getIstDayAndDate();
+    if (!isSunday) {
+      return res.json({ success: true, isSunday: false, visible: false, tournamentDate: dateKey });
+    }
+
+    const learnerId = req.query.learnerId ? String(req.query.learnerId).trim() : null;
+    let grade = Number(req.query.grade) || 10;
+    let studentName = 'Scholar';
+    let entry = null;
+
+    if (learnerId) {
+      const learner = db.prepare('SELECT id, fullName, grade FROM learners WHERE id = ?').get(learnerId);
+      if (learner) {
+        grade = Number(learner.grade) || grade;
+        studentName = learner.fullName || studentName;
+      }
+      entry = db.prepare('SELECT * FROM sunday_tournament_entries WHERE learnerId = ? AND tournamentDate = ?').get(learnerId, dateKey);
+    }
+
+    const rawQs = db.prepare(`
+      SELECT id, text, optionsJson, correctIndex, explanation, topicTag, subjectId
+      FROM question_bank
+      WHERE grade = ?
+      ORDER BY RANDOM()
+      LIMIT 10
+    `).all(grade);
+
+    const questions = rawQs.map(q => ({
+      id: q.id,
+      text: q.text,
+      options: JSON.parse(q.optionsJson || '[]'),
+      topicTag: q.topicTag,
+      subjectId: q.subjectId
+    }));
+
+    const leaderboard = buildClassWiseBotLeaderboard(grade, dateKey, entry, studentName);
+
+    return res.json({
+      success: true,
+      isSunday: true,
+      visible: true,
+      tournamentDate: dateKey,
+      grade,
+      entryFeeCoins: 100,
+      prizes: { rank1: 1500, rank2: 800, rank3: 400 },
+      entry: entry || null,
+      questions,
+      leaderboard
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/tournaments/sunday/enter', (req, res) => {
+  try {
+    const { isSunday, dateKey } = getIstDayAndDate();
+    if (!isSunday) {
+      return res.status(403).json({ success: false, error: 'Sunday Mega-Tournament is only open on Sundays.' });
+    }
+    const { learnerId } = req.body;
+    if (!learnerId) return res.status(400).json({ success: false, error: 'learnerId is required.' });
+    if (!requireSessionOrAdmin(req, res, String(learnerId))) return;
+
+    const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+    if (!learner) return res.status(404).json({ success: false, error: 'Learner not found.' });
+
+    const existing = db.prepare('SELECT * FROM sunday_tournament_entries WHERE learnerId = ? AND tournamentDate = ?').get(learnerId, dateKey);
+    if (existing) {
+      return res.json({ success: true, entry: existing, newCoinBalance: learner.coinBalance });
+    }
+
+    const entryFee = 100;
+    if ((learner.coinBalance || 0) < entryFee) {
+      return res.status(400).json({ success: false, error: `Need ${entryFee} Study Coins to enter the Sunday Mega-Tournament.` });
+    }
+
+    const nowIso = new Date().toISOString();
+    const newBal = (learner.coinBalance || 0) - entryFee;
+    db.prepare('UPDATE learners SET coinBalance = ?, updatedAt = ? WHERE id = ?').run(newBal, nowIso, learnerId);
+    db.prepare(`
+      INSERT INTO coin_ledger (entryId, learnerId, amount, transactionType, reasonCode, balanceAfter, metadataJson, timestampUtc, signatureHash)
+      VALUES (?, ?, ?, 'DEBIT', 'SUNDAY_TOURNAMENT_ENTRY', ?, ?, ?, ?)
+    `).run('c_tx_' + Date.now(), learnerId, -entryFee, newBal, JSON.stringify({ dateKey, grade: learner.grade }), nowIso, 'SIG_' + crypto.randomBytes(6).toString('hex'));
+
+    const entryId = 'stour_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+    db.prepare(`
+      INSERT INTO sunday_tournament_entries (id, learnerId, grade, tournamentDate, status, createdAt, updatedAt)
+      VALUES (?, ?, ?, ?, 'ENTERED', ?, ?)
+    `).run(entryId, learnerId, Number(learner.grade) || 10, dateKey, nowIso, nowIso);
+
+    const entry = db.prepare('SELECT * FROM sunday_tournament_entries WHERE id = ?').get(entryId);
+    return res.json({ success: true, entry, newCoinBalance: newBal });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+apiRouter.post('/tournaments/sunday/submit', (req, res) => {
+  try {
+    const { isSunday, dateKey } = getIstDayAndDate();
+    if (!isSunday) {
+      return res.status(403).json({ success: false, error: 'Sunday Mega-Tournament is only open on Sundays.' });
+    }
+    const { learnerId, answers, timeSpentSeconds } = req.body;
+    if (!learnerId || !answers) return res.status(400).json({ success: false, error: 'learnerId and answers are required.' });
+    if (!requireSessionOrAdmin(req, res, String(learnerId))) return;
+
+    const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
+    if (!learner) return res.status(404).json({ success: false, error: 'Learner not found.' });
+
+    const entry = db.prepare('SELECT * FROM sunday_tournament_entries WHERE learnerId = ? AND tournamentDate = ?').get(learnerId, dateKey);
+    if (!entry) return res.status(400).json({ success: false, error: 'Please enter the tournament first.' });
+    if (entry.status === 'COMPLETED') {
+      const lb = buildClassWiseBotLeaderboard(Number(learner.grade) || 10, dateKey, entry, learner.fullName);
+      return res.json({ success: true, entry, leaderboard: lb, alreadyCompleted: true });
+    }
+
+    let score = 0;
+    const qIds = Object.keys(answers);
+    for (const qId of qIds) {
+      const q = db.prepare('SELECT correctIndex FROM question_bank WHERE id = ?').get(qId);
+      if (q && Number(answers[qId]) === Number(q.correctIndex)) {
+        score++;
+      }
+    }
+
+    const grade = Number(learner.grade) || 10;
+    const timeSec = Math.max(10, Number(timeSpentSeconds) || 180);
+    const nowIso = new Date().toISOString();
+
+    const tempEntry = { ...entry, status: 'COMPLETED', score, timeSpentSeconds: timeSec };
+    const leaderboard = buildClassWiseBotLeaderboard(grade, dateKey, tempEntry, learner.fullName);
+    const myRow = leaderboard.find(r => !r.isBot && r.id === learnerId);
+    const rank = myRow ? myRow.rank : 8;
+
+    const prizeMap = { 1: 1500, 2: 800, 3: 400 };
+    const coinsWon = prizeMap[rank] || 0;
+    const badgeAwarded = rank <= 3 ? `Sunday All-India Top ${rank} (Class ${grade})` : null;
+
+    let newBal = learner.coinBalance || 0;
+    if (coinsWon > 0) {
+      newBal += coinsWon;
+      db.prepare('UPDATE learners SET coinBalance = ?, activeTitle = COALESCE(activeTitle, ?), updatedAt = ? WHERE id = ?')
+        .run(newBal, 'Sunday Champion', nowIso, learnerId);
+      db.prepare(`
+        INSERT INTO coin_ledger (entryId, learnerId, amount, transactionType, reasonCode, balanceAfter, metadataJson, timestampUtc, signatureHash)
+        VALUES (?, ?, ?, 'CREDIT', 'SUNDAY_TOURNAMENT_PRIZE', ?, ?, ?, ?)
+      `).run('c_tx_' + Date.now(), learnerId, coinsWon, newBal, JSON.stringify({ rank, grade, dateKey }), nowIso, 'SIG_' + crypto.randomBytes(6).toString('hex'));
+    }
+
+    db.prepare(`
+      UPDATE sunday_tournament_entries
+      SET status = 'COMPLETED', score = ?, totalQuestions = 10, timeSpentSeconds = ?, rankPosition = ?, coinsWon = ?, badgeAwarded = ?, updatedAt = ?
+      WHERE id = ?
+    `).run(score, timeSec, rank, coinsWon, badgeAwarded, nowIso, entry.id);
+
+    const updatedEntry = db.prepare('SELECT * FROM sunday_tournament_entries WHERE id = ?').get(entry.id);
+    return res.json({
+      success: true,
+      entry: updatedEntry,
+      rank,
+      coinsWon,
+      badgeAwarded,
+      newCoinBalance: newBal,
+      leaderboard
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
   }
 });
 

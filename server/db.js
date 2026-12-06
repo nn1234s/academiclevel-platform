@@ -69,6 +69,15 @@ export function initDatabaseSchema() {
     if (!learnerCols.includes('passwordSalt')) {
       db.exec('ALTER TABLE learners ADD COLUMN passwordSalt TEXT;');
     }
+    if (!learnerCols.includes('doubleCoinUntil')) {
+      db.exec('ALTER TABLE learners ADD COLUMN doubleCoinUntil TEXT;');
+    }
+    if (!learnerCols.includes('activeTitle')) {
+      db.exec('ALTER TABLE learners ADD COLUMN activeTitle TEXT;');
+    }
+    if (!learnerCols.includes('unlockedCosmeticsJson')) {
+      db.exec('ALTER TABLE learners ADD COLUMN unlockedCosmeticsJson TEXT;');
+    }
   } catch {}
 
   db.exec(`
@@ -320,6 +329,24 @@ export function initDatabaseSchema() {
       updatedAt TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_wifi_acc_ip ON wifi_account_logs(wifiIp);
+
+    CREATE TABLE IF NOT EXISTS sunday_tournament_entries (
+      id TEXT PRIMARY KEY,
+      learnerId TEXT NOT NULL,
+      grade INTEGER NOT NULL,
+      tournamentDate TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'ENTERED',
+      score INTEGER DEFAULT 0,
+      totalQuestions INTEGER DEFAULT 10,
+      timeSpentSeconds INTEGER DEFAULT 0,
+      rankPosition INTEGER DEFAULT 0,
+      coinsWon INTEGER DEFAULT 0,
+      badgeAwarded TEXT,
+      createdAt TEXT NOT NULL,
+      updatedAt TEXT NOT NULL,
+      UNIQUE(learnerId, tournamentDate)
+    );
+    CREATE INDEX IF NOT EXISTS idx_sunday_tourney ON sunday_tournament_entries(tournamentDate, grade);
     CREATE INDEX IF NOT EXISTS idx_st_pin ON school_tests(pinCode);
 
     CREATE TABLE IF NOT EXISTS school_test_submissions (

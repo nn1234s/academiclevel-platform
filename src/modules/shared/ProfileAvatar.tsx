@@ -81,12 +81,21 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
     return () => window.removeEventListener(LOCAL_PFP_EVENT, onPfpUpdate);
   }, [learner.id]);
 
+  const frameRing =
+    learner.avatarFrame === 'frame:aurora'
+      ? 'ring-2 ring-indigo-400 ring-offset-2 animate-pulse'
+      : learner.avatarFrame === 'frame:crown'
+      ? 'ring-2 ring-amber-400 ring-offset-2 shadow-amber-400/50'
+      : learner.avatarFrame === 'frame:cyber'
+      ? 'ring-2 ring-cyan-400 ring-offset-2 animate-pulse shadow-cyan-400/50'
+      : '';
+
   if (localPhoto) {
     return (
       <img
         src={localPhoto}
         alt={`${learner.fullName} profile`}
-        className={`${sizeClass} ${roundedClass} object-cover border border-indigo-400/40 shadow-md shrink-0`}
+        className={`${sizeClass} ${roundedClass} object-cover border border-indigo-400/40 shadow-md shrink-0 ${frameRing}`}
       />
     );
   }
@@ -95,7 +104,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   if (emoji) {
     return (
       <div
-        className={`${sizeClass} ${roundedClass} bg-indigo-50 border border-indigo-200 flex items-center justify-center ${textClass} shadow-sm shrink-0 select-none`}
+        className={`${sizeClass} ${roundedClass} bg-indigo-50 border border-indigo-200 flex items-center justify-center ${textClass} shadow-sm shrink-0 select-none ${frameRing}`}
         aria-label={`${learner.fullName} avatar`}
       >
         {emoji}
@@ -106,7 +115,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   const initials = (learner.fullName || 'AL').substring(0, 2).toUpperCase();
   return (
     <div
-      className={`${sizeClass} ${roundedClass} bg-indigo-600 text-white flex items-center justify-center ${textClass} font-black shadow-md shrink-0 select-none`}
+      className={`${sizeClass} ${roundedClass} bg-indigo-600 text-white flex items-center justify-center ${textClass} font-black shadow-md shrink-0 select-none ${frameRing}`}
     >
       {initials}
     </div>
