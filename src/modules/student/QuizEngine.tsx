@@ -478,7 +478,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     scrollToQuizTop();
   };
 
-  const handleNextQuestion = () => {
+  const handleNextQuestion = async () => {
     if (currentIndex + 1 < questions.length) {
       setCurrentIndex(prev => prev + 1);
       setSelectedOption(null);
@@ -521,10 +521,9 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       };
       StorageRLSLayer.recordQuizAttempt(attempt);
       if (quizSessionId) {
-        const token = typeof window !== 'undefined' ? (localStorage.getItem('al_student_token') || sessionStorage.getItem('al_student_token') || '') : '';
         fetch('/api/quizzes/finish', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-session-token': token },
+          headers: ApiClient.getAuthHeaders(),
           body: JSON.stringify({
             sessionId: quizSessionId,
             learnerId: learner.id,
@@ -561,11 +560,13 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       StorageRLSLayer.saveProgress(progressRecord);
       ApiClient.recordLevelProgress(progressRecord).catch(() => {});
 
-      // 4. Award Level Completion Reward if passed
+      // 4. Award Level Completion / Chapter Mastery Reward if passed
+      let earnedCoinsForReport = 0;
       if (passed) {
         QuotaService.recordLevelCompletion(learner.id);
+        StorageRLSLayer.saveLearner(learner, learner.id);
 
-        const reward = CoinLedgerService.awardLevelCompletionReward(
+        let reward = CoinLedgerService.awardLevelCompletionReward(
           learner.id,
           board,
           grade,
@@ -574,7 +575,31 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           accuracyPercent,
           antiCheatPassed
         );
+
+        // If first-time node reward was already claimed, still award +10 coins for chapter/practice mastery
+        if (!reward.awarded && antiCheatPassed && existingProgress?.coinRewardClaimed) {
+          const prevBal = learner.coinBalance || 0;
+          const txRes = await CoinLedgerService.appendTransactionAsync(
+            learner.id,
+            10,
+            'QUIZ_PERFECT_SCORE',
+            { board, grade, subjectId, levelNode, chapter, accuracyPercent }
+          );
+          if (txRes.success) {
+            const delta = Math.max(10, (txRes.newBalance || prevBal + 10) - prevBal);
+            reward = {
+              awarded: true,
+              reason: `Quiz mastered (${accuracyPercent}%)! +${delta} Study Coins awarded.`,
+              coinsEarned: delta
+            };
+          }
+        }
+
+        earnedCoinsForReport = reward.coinsEarned;
         setRewardResult(reward);
+        if (reward.awarded) {
+          refreshCurrentLearner();
+        }
 
         // 5. Issue verifiable certificate
         const cert = CertificateService.issueLevelCertificate(
@@ -641,7 +666,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
         totalQuestions,
         accuracyPercent,
         passed,
-        coinsEarned: passed ? 25 : 0,
+        coinsEarned: earnedCoinsForReport,
         antiCheatPassed,
         timeSpentSeconds: totalDwell,
         masteredTopics,

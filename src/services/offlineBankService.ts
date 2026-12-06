@@ -626,7 +626,7 @@ export class OfflineBankService {
 
     if (organized.length < count) {
       const needed = count - organized.length;
-      const generated = this.synthesizeSyntheticQuestions(board, grade, subjectId, levelNode, needed);
+      const generated = this.synthesizeSyntheticQuestions(board, grade, subjectId, levelNode, needed, chapter);
       return [...organized, ...generated];
     }
 
@@ -688,7 +688,8 @@ export class OfflineBankService {
     grade: Grade,
     subjectId: string,
     levelNode: LevelNode,
-    count: number
+    count: number,
+    chapter?: string
   ): Question[] {
     const list: Question[] = [];
     const sId = (subjectId || '').toLowerCase();
@@ -704,16 +705,29 @@ export class OfflineBankService {
       // 1. MATHEMATICS DYNAMIC GENERATOR
       if (sId.includes('math')) {
         if (grade <= 2) {
-          // Grade 1-2 Addition / Subtraction
-          const a = (i * 3) % 9 + 2;
-          const b = (i * 2) % 7 + 1;
-          const sum = a + b;
-          text = `Calculate the sum: What is ${a} + ${b}?`;
-          options = [`${sum - 1}`, `${sum}`, `${sum + 2}`, `${sum + 1}`];
-          correctIndex = 1;
-          explanation = `Adding ${a} and ${b} gives ${sum}: ${a} + ${b} = ${sum}.`;
-          hint = `Count forward ${b} numbers starting from ${a}.`;
-          topicTag = 'Addition & Word Problems';
+          // Grade 1-2 Addition / Subtraction respecting requested chapter
+          const isSubtraction = Boolean(chapter && /subtract/i.test(chapter));
+          if (isSubtraction) {
+            const b = (i * 2) % 6 + 2;
+            const diff = (i * 3) % 8 + 3;
+            const a = b + diff;
+            text = `Find the difference: What is ${a} - ${b}?`;
+            options = [`${diff - 1}`, `${diff}`, `${diff + 2}`, `${diff + 1}`];
+            correctIndex = 1;
+            explanation = `Subtracting ${b} from ${a} leaves ${diff}: ${a} - ${b} = ${diff}.`;
+            hint = `Count backward ${b} steps starting from ${a}.`;
+            topicTag = 'Subtraction & Regrouping';
+          } else {
+            const a = (i * 3) % 9 + 2;
+            const b = (i * 2) % 7 + 1;
+            const sum = a + b;
+            text = `Calculate the sum: What is ${a} + ${b}?`;
+            options = [`${sum - 1}`, `${sum}`, `${sum + 2}`, `${sum + 1}`];
+            correctIndex = 1;
+            explanation = `Adding ${a} and ${b} gives ${sum}: ${a} + ${b} = ${sum}.`;
+            hint = `Count forward ${b} numbers starting from ${a}.`;
+            topicTag = 'Addition & Word Problems';
+          }
         } else if (grade <= 5) {
           // Grade 3-5 Multiplication / Fractions
           const a = (i * 3) % 8 + 3;

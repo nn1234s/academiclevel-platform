@@ -1592,6 +1592,9 @@ apiRouter.post('/coins/transact', (req, res) => {
       if (reasonCode === 'LEVEL_COMPLETED_REWARD' && numAmount > 25) {
         return res.status(400).json({ success: false, error: 'Exceeded maximum level completion reward of 25 coins.' });
       }
+      if (reasonCode === 'QUIZ_PERFECT_SCORE' && numAmount > 25) {
+        return res.status(400).json({ success: false, error: 'Exceeded maximum quiz completion reward of 25 coins.' });
+      }
       if (reasonCode === 'QOTD_COMPLETION' && numAmount > 5) {
         return res.status(400).json({ success: false, error: 'Exceeded maximum QOTD reward of 5 coins.' });
       }
@@ -2529,21 +2532,43 @@ apiRouter.get('/quizzes/fetch-quiz', (req, res) => {
 
     const normalizeQText = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
+    let chapterMatched = false;
     if (chapter) {
-      // 1. Chapter-specific targeted query with randomized distinct rows
+      // 1. Chapter-specific targeted query: exact match first, then safe partial match (never mix chapters if chapter has rows)
       const cleanChapter = String(chapter).trim();
-      const chapterPattern = `%${cleanChapter}%`;
-      const chRows = db.prepare(`
+      const exactRows = db.prepare(`
         SELECT * FROM question_bank
-        WHERE grade = ? AND subjectId = ? AND (topicTag LIKE ? OR ? LIKE '%' || topicTag || '%')
+        WHERE grade = ? AND subjectId = ? AND LOWER(TRIM(topicTag)) = LOWER(?)
         ORDER BY RANDOM() LIMIT ?
-      `).all(Number(grade), targetSub, chapterPattern, cleanChapter, numCount * 4);
+      `).all(Number(grade), targetSub, cleanChapter, numCount * 4);
 
-      candidatePool.push(...chRows);
+      let chRows = exactRows;
+      if (chRows.length === 0) {
+        const allSubRows = db.prepare(`
+          SELECT * FROM question_bank
+          WHERE grade = ? AND subjectId = ? AND topicTag IS NOT NULL AND topicTag != ''
+          ORDER BY RANDOM()
+        `).all(Number(grade), targetSub);
+        const targetLower = cleanChapter.toLowerCase();
+        chRows = allSubRows.filter(r => {
+          const tagLower = String(r.topicTag || '').trim().toLowerCase();
+          if (!tagLower) return false;
+          if (tagLower === targetLower) return true;
+          // Avoid "Addition" matching "Repeated addition" or "Grouping" matching "Regrouping"
+          if (targetLower === 'addition' && tagLower.includes('repeated')) return false;
+          if (targetLower.includes('regrouping') && tagLower === 'grouping') return false;
+          return tagLower.includes(targetLower) || targetLower.split(/[&—\-]/)[0].trim() === tagLower;
+        }).slice(0, numCount * 4);
+      }
+
+      if (chRows.length > 0) {
+        chapterMatched = true;
+        candidatePool.push(...chRows);
+      }
     }
 
-    // 2. Strict Subject Isolation: Candidate queries MUST ONLY pull from the requested subject!
-    if (candidatePool.length < numCount * 2) {
+    // 2. Strict Subject Isolation: Only pull general level/subject rows when no chapter filter matched!
+    if (!chapterMatched && candidatePool.length < numCount * 2) {
       const levelRows = db.prepare(`
         SELECT * FROM question_bank
         WHERE grade = ? AND subjectId = ? AND levelNode = ?
@@ -2552,7 +2577,7 @@ apiRouter.get('/quizzes/fetch-quiz', (req, res) => {
       candidatePool.push(...levelRows);
     }
 
-    if (candidatePool.length < numCount * 2) {
+    if (!chapterMatched && candidatePool.length < numCount * 2) {
       const subRows = db.prepare(`
         SELECT * FROM question_bank
         WHERE grade = ? AND subjectId = ?
@@ -2669,16 +2694,31 @@ apiRouter.post('/quizzes/session', (req, res) => {
     const targetSub = normSubject(subjectId);
 
     let rows = [];
+    let chapterMatched = false;
     if (chapter) {
       const cleanChapter = String(chapter).trim();
-      rows = db.prepare(`SELECT * FROM question_bank WHERE grade = ? AND subjectId = ? AND (topicTag LIKE ? OR ? LIKE '%' || topicTag || '%') ORDER BY RANDOM() LIMIT ?`)
-        .all(Number(grade), targetSub, `%${cleanChapter}%`, cleanChapter, numCount * 4);
+      rows = db.prepare(`SELECT * FROM question_bank WHERE grade = ? AND subjectId = ? AND LOWER(TRIM(topicTag)) = LOWER(?) ORDER BY RANDOM() LIMIT ?`)
+        .all(Number(grade), targetSub, cleanChapter, numCount * 4);
+      if (rows.length === 0) {
+        const allSubRows = db.prepare(`SELECT * FROM question_bank WHERE grade = ? AND subjectId = ? AND topicTag IS NOT NULL AND topicTag != '' ORDER BY RANDOM()`)
+          .all(Number(grade), targetSub);
+        const targetLower = cleanChapter.toLowerCase();
+        rows = allSubRows.filter(r => {
+          const tagLower = String(r.topicTag || '').trim().toLowerCase();
+          if (!tagLower) return false;
+          if (tagLower === targetLower) return true;
+          if (targetLower === 'addition' && tagLower.includes('repeated')) return false;
+          if (targetLower.includes('regrouping') && tagLower === 'grouping') return false;
+          return tagLower.includes(targetLower) || targetLower.split(/[&—\-]/)[0].trim() === tagLower;
+        }).slice(0, numCount * 4);
+      }
+      if (rows.length > 0) chapterMatched = true;
     }
-    if (rows.length < numCount) {
+    if (!chapterMatched && rows.length < numCount) {
       rows = rows.concat(db.prepare(`SELECT * FROM question_bank WHERE grade = ? AND subjectId = ? AND levelNode = ? ORDER BY RANDOM() LIMIT ?`)
         .all(Number(grade), targetSub, String(levelNode), numCount * 4));
     }
-    if (rows.length < numCount) {
+    if (!chapterMatched && rows.length < numCount) {
       rows = rows.concat(db.prepare(`SELECT * FROM question_bank WHERE grade = ? AND subjectId = ? ORDER BY RANDOM() LIMIT ?`)
         .all(Number(grade), targetSub, numCount * 4));
     }

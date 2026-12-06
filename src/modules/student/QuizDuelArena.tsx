@@ -5,6 +5,7 @@ import { CurriculumService } from '../../services/curriculumService';
 import { CoinLedgerService } from '../../services/coinLedgerService';
 import { QuotaService } from '../../services/quotaService';
 import { StorageRLSLayer } from '../../core/storage/StorageRLSLayer';
+import { ApiClient } from '../../core/api/apiClient';
 import { useLanguage } from '../../core/i18n/LanguageContext';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 import confetti from 'canvas-confetti';
@@ -75,6 +76,7 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
   const [opponentScore, setOpponentScore] = useState<number>(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isAnswerSubmitted, setIsAnswerSubmitted] = useState<boolean>(false);
+  const [isGrading, setIsGrading] = useState<boolean>(false);
   const [timeLeft, setTimeLeft] = useState<number>(15);
   const [opponentStatus, setOpponentStatus] = useState<'THINKING' | 'ANSWERED'>('THINKING');
   const [duelHistory, setDuelHistory] = useState<QuizDuel[]>([]);
@@ -139,6 +141,7 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
         setOpponentScore(0);
         setSelectedOption(null);
         setIsAnswerSubmitted(false);
+        setIsGrading(false);
         setTimeLeft(15);
         setGameState('DUELING');
       }, 2000);
@@ -152,7 +155,7 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
 
   // Question countdown timer & Opponent answering simulation
   useEffect(() => {
-    if (gameState !== 'DUELING' || isAnswerSubmitted) {
+    if (gameState !== 'DUELING' || isAnswerSubmitted || isGrading) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -185,7 +188,7 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
       if (timerRef.current) clearInterval(timerRef.current);
       clearTimeout(opponentTimeout);
     };
-  }, [gameState, currentQIndex, isAnswerSubmitted]);
+  }, [gameState, currentQIndex, isAnswerSubmitted, isGrading]);
 
   const handleStartMatchmaking = () => {
     if (isFreeDuelLimitReached) {
@@ -219,19 +222,88 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
     setGameState('MATCHMAKING');
   };
 
-  const handleTimeExpired = () => {
-    if (isAnswerSubmitted) return;
+  const gradeQuestionOnServer = async (questionId: string, selectedIdx: number) => {
+    try {
+      const res = await fetch('/api/quizzes/submit-answer', {
+        method: 'POST',
+        headers: ApiClient.getAuthHeaders(),
+        body: JSON.stringify({
+          sessionId: 'duel_lookup',
+          questionId,
+          selectedIndex: selectedIdx
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && typeof data.correctIndex === 'number') {
+          return {
+            isCorrect: Boolean(data.isCorrect),
+            correctIndex: Number(data.correctIndex)
+          };
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+    return null;
+  };
+
+  const handleTimeExpired = async () => {
+    if (isAnswerSubmitted || isGrading) return;
+    const currentQ = duelQuestions[currentQIndex];
+    if (currentQ && (typeof currentQ.correctIndex !== 'number' || currentQ.correctIndex < 0)) {
+      setIsGrading(true);
+      const graded = await gradeQuestionOnServer(currentQ.id, -1);
+      if (graded) {
+        setDuelQuestions(prev =>
+          prev.map((q, i) => (i === currentQIndex ? { ...q, correctIndex: graded.correctIndex } : q))
+        );
+      }
+      setIsGrading(false);
+    }
     setIsAnswerSubmitted(true);
   };
 
-  const handleSubmitOption = (idx: number) => {
-    if (isAnswerSubmitted) return;
-    setSelectedOption(idx);
-    setIsAnswerSubmitted(true);
-
+  const handleSubmitOption = async (idx: number) => {
+    if (isAnswerSubmitted || isGrading) return;
     const currentQ = duelQuestions[currentQIndex];
-    if (currentQ && idx === Number(currentQ.correctIndex)) {
-      setUserScore(prev => prev + 1);
+    if (!currentQ) return;
+
+    setSelectedOption(idx);
+
+    if (typeof currentQ.correctIndex === 'number' && currentQ.correctIndex >= 0) {
+      setIsAnswerSubmitted(true);
+      if (idx === Number(currentQ.correctIndex)) {
+        setUserScore(prev => prev + 1);
+      }
+      return;
+    }
+
+    setIsGrading(true);
+    try {
+      const graded = await gradeQuestionOnServer(currentQ.id, idx);
+      if (graded) {
+        setDuelQuestions(prev =>
+          prev.map((q, i) => (i === currentQIndex ? { ...q, correctIndex: graded.correctIndex } : q))
+        );
+        if (graded.isCorrect) {
+          setUserScore(prev => prev + 1);
+        }
+      } else {
+        const localPool = OfflineBankService.getQuestions(learner.board, learner.grade, selectedSubjectId, 'FOUNDATION', 200);
+        const localMatch = localPool.find(q => q.id === currentQ.id || q.text === currentQ.text);
+        if (localMatch && typeof localMatch.correctIndex === 'number') {
+          setDuelQuestions(prev =>
+            prev.map((q, i) => (i === currentQIndex ? { ...q, correctIndex: localMatch.correctIndex } : q))
+          );
+          if (idx === Number(localMatch.correctIndex)) {
+            setUserScore(prev => prev + 1);
+          }
+        }
+      }
+    } finally {
+      setIsGrading(false);
+      setIsAnswerSubmitted(true);
     }
   };
 
@@ -240,6 +312,7 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
       setCurrentQIndex(prev => prev + 1);
       setSelectedOption(null);
       setIsAnswerSubmitted(false);
+      setIsGrading(false);
       setTimeLeft(15);
     } else {
       // Duel finished!
@@ -410,7 +483,10 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
           <div className="space-y-3">
             {currentQ.options.map((opt, idx) => {
               const isSelected = selectedOption === idx;
-              const isCorrectOpt = idx === Number(currentQ.correctIndex);
+              const isCorrectOpt =
+                typeof currentQ.correctIndex === 'number' &&
+                currentQ.correctIndex >= 0 &&
+                idx === Number(currentQ.correctIndex);
 
               let style = 'border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
               if (isAnswerSubmitted) {
@@ -428,7 +504,7 @@ export const QuizDuelArena: React.FC<QuizDuelArenaProps> = ({
               return (
                 <button
                   key={idx}
-                  disabled={isAnswerSubmitted}
+                  disabled={isAnswerSubmitted || isGrading}
                   onClick={() => handleSubmitOption(idx)}
                   className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${style}`}
                 >

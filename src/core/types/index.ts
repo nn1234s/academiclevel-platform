@@ -89,6 +89,7 @@ export type CoinTransactionType = 'CREDIT' | 'DEBIT';
 
 export type CoinReasonCode =
   | 'LEVEL_COMPLETED_REWARD' // +25
+  | 'QUIZ_PERFECT_SCORE' // +10
   | 'REFERRAL_SIGNUP_QUALIFIED' // +40 to referrer
   | 'DAILY_SPIN_WHEEL' // +2, +3, +5, +40
   | 'QOTD_COMPLETION' // +1
