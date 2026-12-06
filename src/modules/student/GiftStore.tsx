@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Learner } from '../../core/types';
+import { ApiClient } from '../../core/api/apiClient';
 import { CurriculumService } from '../../services/curriculumService';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 import { ProfileAvatar } from '../shared/ProfileAvatar';
@@ -21,14 +22,6 @@ interface GiftStoreProps {
   learner: Learner;
   onRefreshLearner: () => void;
   onNavigateToPremium?: () => void;
-}
-
-function getSessionToken(): string {
-  try {
-    return localStorage.getItem('al_student_token') || sessionStorage.getItem('al_student_token') || '';
-  } catch {
-    return '';
-  }
 }
 
 const PROFILE_COSMETICS = [
@@ -74,13 +67,9 @@ export const GiftStore: React.FC<GiftStoreProps> = ({ learner, onRefreshLearner 
     setBusyId(key);
     setStatusMsg(null);
     try {
-      const token = getSessionToken();
       const res = await fetch('/api/store/redeem-digital', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { 'x-session-token': token } : {})
-        },
+        headers: ApiClient.getAuthHeaders(),
         body: JSON.stringify({ learnerId: learner.id, ...payload })
       });
       const data = await res.json();

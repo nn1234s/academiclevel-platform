@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Learner } from '../../core/types';
+import { ApiClient } from '../../core/api/apiClient';
 import { Trophy, Clock, Sparkles, CheckCircle2, ArrowRight, Award, Zap } from 'lucide-react';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
 
@@ -25,14 +26,6 @@ interface LeaderboardRow {
   totalQuestions: number;
   timeSpentSeconds: number;
   rank: number;
-}
-
-function getSessionToken(): string {
-  try {
-    return localStorage.getItem('al_student_token') || sessionStorage.getItem('al_student_token') || '';
-  } catch {
-    return '';
-  }
 }
 
 export const SundayMegaTournament: React.FC<SundayMegaTournamentProps> = ({
@@ -89,13 +82,9 @@ export const SundayMegaTournament: React.FC<SundayMegaTournamentProps> = ({
     setErrorMsg('');
     setSubmitting(true);
     try {
-      const token = getSessionToken();
       const res = await fetch('/api/tournaments/sunday/enter', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { 'x-session-token': token } : {})
-        },
+        headers: ApiClient.getAuthHeaders(),
         body: JSON.stringify({ learnerId: learner.id })
       });
       const data = await res.json();
@@ -119,14 +108,10 @@ export const SundayMegaTournament: React.FC<SundayMegaTournamentProps> = ({
     setSubmitting(true);
     setErrorMsg('');
     try {
-      const token = getSessionToken();
       const elapsedSec = Math.max(10, Math.round((Date.now() - startTimeMs) / 1000));
       const res = await fetch('/api/tournaments/sunday/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { 'x-session-token': token } : {})
-        },
+        headers: ApiClient.getAuthHeaders(),
         body: JSON.stringify({
           learnerId: learner.id,
           answers: finalAnswers,

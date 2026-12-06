@@ -231,12 +231,12 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     };
 
     try {
-      const token = typeof window !== 'undefined' ? (localStorage.getItem('al_student_token') || sessionStorage.getItem('al_student_token') || '') : '';
-      if (learner?.id && token) {
+      const authHeaders = ApiClient.getAuthHeaders();
+      if (learner?.id && (authHeaders['x-session-token'] || authHeaders['x-admin-token'])) {
         try {
           const sRes = await fetch('/api/quizzes/session', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-session-token': token },
+            headers: authHeaders,
             body: JSON.stringify({ learnerId: learner.id, board, grade, subjectId, levelNode, count: targetQCount, chapter })
           });
           if (sRes.ok) {
@@ -396,10 +396,9 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
     if (quizSessionId || typeof currentQuestion.correctIndex !== 'number') {
       try {
-        const token = typeof window !== 'undefined' ? (localStorage.getItem('al_student_token') || sessionStorage.getItem('al_student_token') || '') : '';
         const res = await fetch('/api/quizzes/submit-answer', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-session-token': token },
+          headers: ApiClient.getAuthHeaders(),
           body: JSON.stringify({
             sessionId: quizSessionId || 'fallback_lookup',
             questionId: currentQuestion.id,

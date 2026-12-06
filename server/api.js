@@ -307,19 +307,66 @@ export function isValidAdminSession(token) {
   return false;
 }
 
+const SESSION_HMAC_SECRET = process.env.SESSION_SECRET || process.env.ADMIN_PASSKEY || 'al_enterprise_session_hmac_v1';
+
+export function createAndPersistSession(learnerId, email, role = 'STUDENT') {
+  const now = new Date();
+  const createdAt = now.toISOString();
+  const expiresAt = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000).toISOString();
+  const payload = Buffer.from(JSON.stringify({
+    learnerId: String(learnerId),
+    email: String(email || ''),
+    role: String(role || 'STUDENT'),
+    exp: new Date(expiresAt).getTime(),
+    nonce: crypto.randomBytes(8).toString('hex')
+  })).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_HMAC_SECRET).update(payload).digest('base64url');
+  const token = `tok_${payload}.${sig}`;
+
+  db.prepare(`
+    INSERT INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `).run(token, String(learnerId), String(email || ''), String(role || 'STUDENT'), createdAt, expiresAt);
+
+  safeReplicateAsync('sessions', { token, learnerId: String(learnerId), email: String(email || ''), role: String(role || 'STUDENT'), createdAt, expiresAt });
+  return token;
+}
+
 export function isValidLearnerSession(token, learnerId) {
   if (!token || !learnerId) return false;
   const cleanToken = String(token).replace(/^Bearer\s+/i, '').trim();
   try {
     const sess = db.prepare("SELECT * FROM sessions WHERE token = ? AND (learnerId = ? OR role = 'SUPER_ADMIN')").get(cleanToken, String(learnerId));
-    if (!sess) return false;
-    const expTime = new Date(sess.expiresAt).getTime();
-    if (expTime > Date.now()) {
-      return true;
-    } else {
-      db.prepare('DELETE FROM sessions WHERE token = ?').run(cleanToken);
-      return false;
+    if (sess) {
+      const expTime = new Date(sess.expiresAt).getTime();
+      if (expTime > Date.now()) {
+        return true;
+      } else {
+        db.prepare('DELETE FROM sessions WHERE token = ?').run(cleanToken);
+        return false;
+      }
     }
+
+    // Fallback: verify stateless HMAC-signed token (survives container restarts/redeploys)
+    if (cleanToken.startsWith('tok_') && cleanToken.includes('.')) {
+      const raw = cleanToken.slice(4);
+      const [payload, sig] = raw.split('.');
+      if (!payload || !sig) return false;
+      const expectedSig = crypto.createHmac('sha256', SESSION_HMAC_SECRET).update(payload).digest('base64url');
+      if (sig === expectedSig) {
+        const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+        if (decoded && decoded.exp > Date.now() && (String(decoded.learnerId) === String(learnerId) || decoded.role === 'SUPER_ADMIN')) {
+          try {
+            db.prepare(`
+              INSERT OR IGNORE INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
+              VALUES (?, ?, ?, ?, ?, ?)
+            `).run(cleanToken, String(decoded.learnerId), decoded.email || '', decoded.role || 'STUDENT', new Date().toISOString(), new Date(decoded.exp).toISOString());
+          } catch {}
+          return true;
+        }
+      }
+    }
+    return false;
   } catch {
     return false;
   }
@@ -582,18 +629,7 @@ apiRouter.post('/auth/register', authLimiter, (req, res) => {
       'SIG_' + crypto.randomBytes(6).toString('hex')
     );
 
-    const token = 'tok_' + crypto.randomBytes(24).toString('hex');
-    db.prepare(`
-      INSERT INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `).run(
-      token,
-      learnerId,
-      cleanEmail,
-      roleToSet,
-      now,
-      new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
-    );
+    const token = createAndPersistSession(learnerId, cleanEmail, roleToSet);
 
     const newLearner = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
     if (newLearner) {
@@ -749,18 +785,7 @@ apiRouter.post('/auth/login', authLimiter, (req, res) => {
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
       `).run(adminId, cleanEmail, 'Super Administrator', 'CBSE', 12, 'SUPER_ADMIN', 1, 'AL-ADMIN-VAULT', 1, 99, 99, 99999);
       learner = db.prepare('SELECT * FROM learners WHERE email = ?').get(cleanEmail);
-      const token = 'adm_sess_' + crypto.randomBytes(24).toString('hex');
-      db.prepare(`
-        INSERT INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
-        VALUES (?, ?, ?, ?, ?, ?)
-      `).run(
-        token,
-        learner.id,
-        cleanEmail,
-        learner.role,
-        new Date().toISOString(),
-        new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
-      );
+      const token = createAndPersistSession(learner.id, cleanEmail, learner.role);
       delete learner.passwordHash;
       delete learner.passwordSalt;
       return res.json({ success: true, learner, token });
@@ -790,18 +815,7 @@ apiRouter.post('/auth/login', authLimiter, (req, res) => {
 
     clearFailedLogin(cleanEmail);
 
-    const token = (learner.role === 'SUPER_ADMIN' ? 'adm_sess_' : 'tok_') + crypto.randomBytes(24).toString('hex');
-    db.prepare(`
-      INSERT INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
-      VALUES (?, ?, ?, ?, ?, ?)
-    `).run(
-      token,
-      learner.id,
-      cleanEmail,
-      learner.role,
-      new Date().toISOString(),
-      new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
-    );
+    const token = createAndPersistSession(learner.id, cleanEmail, learner.role);
 
     delete learner.passwordHash;
     delete learner.passwordSalt;
@@ -3479,17 +3493,7 @@ apiRouter.post('/school/student-redeem', authLimiter, (req, res) => {
         nowIso
       );
 
-      sessionToken = 'tok_' + crypto.randomBytes(24).toString('hex');
-      db.prepare(`
-        INSERT INTO sessions (token, learnerId, email, role, createdAt, expiresAt)
-        VALUES (?, ?, ?, 'STUDENT', ?, ?)
-      `).run(
-        sessionToken,
-        targetLearnerId,
-        finalEmail,
-        nowIso,
-        new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
-      );
+      sessionToken = createAndPersistSession(targetLearnerId, finalEmail, 'STUDENT');
     }
 
     // Redeem A-Code & Create Active Subscription
