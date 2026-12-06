@@ -8,7 +8,7 @@ export class OfflineBankService {
   private static CURATED_BANK: Question[] = [];
 
   /**
-   * Fetches questions dynamically from the secure SQLite server question bank (3,600+ questions),
+   * Fetches questions dynamically from the secure SQLite server question bank (3,000+ questions),
    * preventing client bundle bloat and protecting question keys from browser extraction.
    */
   public static async fetchServerQuestions(
@@ -359,36 +359,6 @@ export class OfflineBankService {
       hint: 'It follows immediately after Bowman\'s capsule in the nephron.',
       difficulty: 'MEDIUM',
       topicTag: 'Life Processes — Excretion'
-    },
-
-    // --- CLASS 12 PHYSICS (CBSE/ICSE) ---
-    {
-      id: 'q_cbse_12_p_01',
-      board: 'CBSE',
-      grade: 12,
-      subjectId: 'physics',
-      levelNode: 'FOUNDATION',
-      text: 'According to Gauss\'s Law in electrostatics, the total electric flux through any closed Gaussian surface enclosing a net charge Q is equal to:',
-      options: ['Q / ε₀', 'Q · ε₀', '4πε₀ · Q', 'Zero regardless of charge'],
-      correctIndex: 0,
-      explanation: 'Gauss\'s Law states that ∮ E · dA = Q_enclosed / ε₀.',
-      hint: 'Flux is directly proportional to charge enclosed divided by permittivity.',
-      difficulty: 'EASY',
-      topicTag: 'Electrostatics & Gauss Law'
-    },
-    {
-      id: 'q_cbse_12_p_02',
-      board: 'CBSE',
-      grade: 12,
-      subjectId: 'physics',
-      levelNode: 'EXAM_READY',
-      text: 'In an LCR series AC circuit at resonance, the phase difference between applied voltage and resultant current is:',
-      options: ['π/2 radians', 'π radians', 'Zero radians (in-phase)', 'π/4 radians'],
-      correctIndex: 2,
-      explanation: 'At electrical resonance, inductive reactance equals capacitive reactance (X_L = X_C). Hence impedance Z = R (purely resistive) and current is in phase with voltage (φ = 0).',
-      hint: 'Consider what happens when X_L = X_C in the impedance formula.',
-      difficulty: 'MEDIUM',
-      topicTag: 'Alternating Current'
     },
 
     // --- CLASS 4 PRIMARY FOUNDATION ---
