@@ -121,8 +121,8 @@ export const CertificateVault: React.FC<CertificateVaultProps> = ({ learner }) =
                   </span>
                   <p className="text-[10px] text-amber-800">Learn in your era • Official Credential</p>
                 </div>
-                <div className="w-12 h-12 rounded-full border-2 border-amber-600/40 flex items-center justify-center text-amber-700 font-bold text-xs bg-amber-100">
-                  AL
+                <div className="w-12 h-12 rounded-full border-2 border-amber-600/40 flex items-center justify-center text-amber-700 font-bold text-sm bg-amber-100">
+                  A✦
                 </div>
               </div>
 

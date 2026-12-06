@@ -497,7 +497,7 @@ export const SchoolPortalPage: React.FC<SchoolPortalPageProps> = ({ onNavigate, 
             className="flex items-center space-x-2.5 cursor-pointer group"
           >
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white font-black text-sm shadow-md">
-              AL
+              A✦
             </div>
             <div>
               <span className="font-extrabold text-sm tracking-tight text-slate-900 block leading-none">

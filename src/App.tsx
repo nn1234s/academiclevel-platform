@@ -633,7 +633,7 @@ export const App: React.FC = () => {
                 title="AcademicLevel"
               >
                 <div className="w-9 h-9 rounded-[3px] bg-[#3F51B5] flex items-center justify-center text-white font-bold text-sm sm:text-base shadow-dp1 group-hover:bg-[#303F9F] transition-colors shrink-0">
-                  AL
+                  A✦
                 </div>
                 {!isAuthenticated ? (
                   <div className="min-w-0">
@@ -2155,7 +2155,7 @@ export const App: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
               <div className="flex items-center space-x-3">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center text-white font-black text-sm shadow-md shrink-0">
-                  AL
+                  A✦
                 </div>
                 <div>
                   <span className="font-black text-slate-900 text-sm sm:text-base tracking-wider uppercase block leading-none">

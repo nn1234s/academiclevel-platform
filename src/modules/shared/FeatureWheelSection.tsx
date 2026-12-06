@@ -31,7 +31,7 @@ const WHEEL_FEATURES: WheelFeature[] = [
     icon: <BarChart3 className="w-6 h-6 text-indigo-600" />,
     accentColor: '#4F46E5',
     bullets: [
-      'Adaptive NCERT & CBSE diagnostics across 3,600+ curated questions.',
+      'Adaptive NCERT & CBSE diagnostics across 3,000+ curated questions.',
       'Instant Mistake Vault tracking to pinpoint weak chapters before exams.',
       'Immediate quiz feedback with step-by-step explanations on core concepts.',
       'Personalized mailbox study notes & progress reports every session.'
@@ -46,7 +46,7 @@ const WHEEL_FEATURES: WheelFeature[] = [
     icon: <Bot className="w-6 h-6 text-sky-600" />,
     accentColor: '#0284C7',
     bullets: [
-      'Instant doubt solving for Classes 1–12 in English and Hinglish.',
+      'Instant doubt solving for Classes 1–10 in English and Hinglish.',
       'Attach textbook question photos for step-by-step visual explanations.',
       'Warm, child-safe study buddy designed specifically for school learners.',
       'Always online 24/7 for late-night revision and homework help.'
@@ -239,12 +239,12 @@ export const FeatureWheelSection: React.FC = () => {
                 })}
               </svg>
 
-              {/* Center Hub with "AL" */}
+              {/* Center Hub with "A✦" */}
               <div
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[94px] h-[94px] rounded-full bg-white border-2 border-slate-100 shadow-[0_6px_24px_rgba(15,23,42,0.1)] flex flex-col items-center justify-center pointer-events-none z-10"
               >
                 <span className="text-2xl font-black tracking-tight bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 bg-clip-text text-transparent leading-none">
-                  AL
+                  A✦
                 </span>
                 <span className="text-[8px] font-bold uppercase tracking-widest text-slate-400 mt-1">
                   AcademicLevel
