@@ -1437,7 +1437,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
 
               {/* Class Buttons Quick Bar */}
               <div className="flex flex-wrap gap-1.5">
-                {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(c => (
+                {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(c => (
                   <button
                     key={c}
                     type="button"
@@ -2485,7 +2485,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
                           onChange={e => setSelectedClass(Number(e.target.value) as Grade)}
                           className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-[#f95a00]"
                         >
-                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => (
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => (
                             <option key={g} value={g}>Class {g}</option>
                           ))}
                         </select>

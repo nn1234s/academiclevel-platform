@@ -106,10 +106,10 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
   const trackInfo = {
     CBSE: {
       badge: 'NCERT & NEP 2020 Aligned',
-      title: 'CBSE Classes 1 to 12 Curriculum',
+      title: 'CBSE Classes 1 to 10 Curriculum',
       subtitle: 'Complete chapter-wise curriculum, past-year board exam questions (PYQs), and competency-based assessments mapped strictly to the latest CBSE and NCERT guidelines.',
       features: [
-        'All 12 Classes covered from Primary to Senior Secondary',
+        'All 10 Classes covered from Primary to Senior Secondary',
         'Mathematics, Science (Physics/Chemistry/Biology), Computer Science, English & Social',
         'Complete Chapter-Wise Syllabi: Calibrated topics, practice tests, and Olympiad HOTS',
         '100% verified question bank with step-by-step Study Buddy explanations'
@@ -118,12 +118,12 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
     },
     ICSE: {
       badge: 'CISCE Standards & Analytical Mastery',
-      title: 'ICSE & CISCE Classes 1 to 12 Curriculum',
+      title: 'ICSE & CISCE Classes 1 to 10 Curriculum',
       subtitle: 'In-depth analytical syllabi emphasizing structured problem-solving, detailed step marking, and comprehensive scientific clarity across all CISCE subjects.',
       features: [
         'Rigorous analytical problem sets tailored to CISCE standards',
         'Detailed step-marking rubrics and theoretical question banks',
-        'Complete coverage of Classes 1–10 (ICSE) and Classes 11–12 (ISC)',
+        'Complete coverage of Classes 1–10 (ICSE) ',
         'Nova AI Tutor to break down complex proofs and equations'
       ],
       tagColor: 'bg-blue-50 border-blue-200 text-blue-700'
@@ -142,7 +142,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
     },
     OLYMPIAD: {
       badge: 'National & International Olympiad Foundations',
-      title: 'Olympiad & Competitive Foundations (Classes 1–12)',
+      title: 'Olympiad & Competitive Foundations (Classes 1–10)',
       subtitle: 'High-order thinking skills (HOTS), speed simulation, pattern recognition, and elite math/science olympiad training (IMO, NSO, NTSE).',
       features: [
         'Challenging HOTS questions designed for top percentile ranks',
@@ -157,7 +157,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
       title: 'Full Curriculum & Grade Progression Directory',
       subtitle: 'Select any Board (CBSE, ICSE, Cambridge) or Olympiad track to explore syllabus nodes and test drive real sample questions.',
       features: [
-        '3,600+ Syllabus-Verified Questions across all boards and classes',
+        '3,000+ Syllabus-Verified Questions across all boards and classes',
         'Nova AI Tutor available 24/7 for instant friendly help',
         '3 Full Curriculum Levels 100% Free for every registered learner',
         'Physical rewards: books, stationery, plushies, and certificates'
@@ -226,7 +226,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
                 : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
             }`}
           >
-            📘 CBSE Classes 1–12
+            📘 CBSE Classes 1–10
           </button>
           <button
             onClick={() => onNavigate('CURRICULUM_OLYMPIAD')}
@@ -258,7 +258,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
               Try a Real {track === 'ALL' ? 'CBSE' : track} Sample Question
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
-              Select your Class and Subject below to preview authentic questions from our 3,600+ question syllabus bank.
+              Select your Class and Subject below to preview authentic questions from our 3,000+ question syllabus bank.
             </p>
           </div>
 
@@ -270,7 +270,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
               className="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-indigo-500 cursor-pointer shadow-xs"
               aria-label="Select Class"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => (
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => (
                 <option key={g} value={g}>Class {g}</option>
               ))}
             </select>
@@ -394,7 +394,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
           <div className="space-y-1 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start space-x-2">
               <span className="text-xs font-black uppercase text-amber-800 tracking-wider">
-                🚀 Want to solve the full 3,600+ Questions?
+                🚀 Want to solve the full 3,000+ Questions?
               </span>
               <span className="text-[10px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">
                 100% Free
@@ -448,7 +448,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-              Classes 1–12 Subjects for {activeBoard}
+              Classes 1–10 Subjects for {activeBoard}
             </h2>
             <p className="text-xs text-slate-600">
               Explore chapter-wise syllabus modules, interactive practice questions, and Nova AI support.

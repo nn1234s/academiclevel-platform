@@ -33,7 +33,7 @@ export const PublicCourses: React.FC<PublicCoursesProps> = ({
           Curriculum &amp; Syllabus Chapters
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 mt-2">
-          Strictly aligned with official syllabus frameworks for CBSE across Classes 1 to 12.
+          Strictly aligned with official syllabus frameworks for CBSE across Classes 1 to 10.
         </p>
 
         {/* Filter controls */}
@@ -57,7 +57,7 @@ export const PublicCourses: React.FC<PublicCoursesProps> = ({
             onChange={e => setGrade(Number(e.target.value) as Grade)}
             className="bg-white border border-slate-300 rounded-2xl px-4 py-2 text-xs text-slate-900 focus:outline-none shadow-xs"
           >
-            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(g => (
+            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(g => (
               <option key={g} value={g}>Class {g}</option>
             ))}
           </select>

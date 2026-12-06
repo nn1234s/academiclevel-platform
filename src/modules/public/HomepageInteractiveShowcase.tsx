@@ -80,18 +80,18 @@ const DEMO_QUESTIONS: DemoQuestion[] = [
     examTrick: 'Always underline the last word in fraction word problems ("eaten" vs "LEFT") — most students lose 1 mark by picking 5/8 instead of 3/8!'
   },
   {
-    id: 'demo-cs-12',
-    gradeLabel: 'Class 12 • Physics',
-    grade: 12,
-    subject: 'Physics',
-    chapter: 'Electrostatics & Capacitance',
-    question: 'If the distance between the plates of a parallel-plate capacitor is doubled (air medium), its capacitance becomes:',
-    options: ['Doubled (2C)', 'Halved (C/2)', 'Four times (4C)', 'Unchanged (C)'],
+    id: 'demo-cs-10',
+    gradeLabel: 'Class 10 • Science',
+    grade: 10,
+    subject: 'Science / EVS',
+    chapter: 'Electricity & Ohm\'s Law',
+    question: 'If the potential difference across a 5 Ω resistor is 10 V, what current flows through it?',
+    options: ['0.5 A', '2 A', '15 A', '50 A'],
     correctIndex: 1,
-    hint: 'Recall C = ε₀A / d — how does C depend on plate separation d?',
+    hint: 'Recall Ohm\'s Law: V = I × R — rearrange for current I!',
     novaExplanation:
-      'For a parallel-plate capacitor, C = ε₀A / d. Capacitance C is inversely proportional to separation d. Doubling d cuts C in half (C/2)!',
-    examTrick: 'Remember "Area helps, Distance hurts": C ∝ A/d. Double A → 2C; Double d → C/2!'
+      'By Ohm\'s Law, I = V / R = 10 V / 5 Ω = 2 A. Always check units: Volts divided by Ohms gives Amperes!',
+    examTrick: 'Draw the V-I-R triangle in your rough sheet: cover I to see V / R!'
   }
 ];
 
@@ -227,7 +227,7 @@ export const InteractiveQuizDemoSection: React.FC<InteractiveDemoProps> = ({ onS
                   onClick={onStartFree}
                   className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#FF6D00] hover:bg-[#E65100] text-white text-xs font-bold shadow-sm cursor-pointer"
                 >
-                  <span>Unlock 3,600+ Free &amp; Pro Quizzes</span>
+                  <span>Unlock 3,000+ Free &amp; Pro Quizzes</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -327,13 +327,13 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerProps> = ({
           <div>
             <span className="inline-flex items-center space-x-1.5 text-[10px] font-mono font-bold tracking-widest text-indigo-700 uppercase bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
               <Layers className="w-3 h-3" />
-              <span>Curriculum Explorer • Classes 1–12</span>
+              <span>Curriculum Explorer • Classes 1–10</span>
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
               Explore Classes, Subjects &amp; Chapters Before Signing Up
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Browse the live {selectedBoard} Class 1–12 syllabus, inspect chapter topics, or jump straight into a sample quiz.
+              Browse the live {selectedBoard} Class 1–10 syllabus, inspect chapter topics, or jump straight into a sample quiz.
             </p>
           </div>
           <button
@@ -346,13 +346,13 @@ export const CurriculumExplorerSection: React.FC<CurriculumExplorerProps> = ({
           </button>
         </div>
 
-        {/* Class 1-12 Selector Pills */}
+        {/* Class 1-10 Selector Pills */}
         <div>
           <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-            1. Select Class (1 to 12)
+            1. Select Class (1 to 10)
           </p>
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5">
-            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(g => (
+            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(g => (
               <button
                 key={g}
                 type="button"
@@ -503,7 +503,7 @@ export const MeetNovaSection: React.FC<MeetNovaProps> = ({ onTryNova }) => {
               Not a Robotic Chatbot — A Warm, Kid-Safe Tutor Built for CBSE
             </h2>
             <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
-              Nova adapts to Classes 1–12, uses everyday analogies instead of dry jargon, shares <em>*Psst...*</em> exam shortcuts, and stays 100% child-safe with zero distracting ads.
+              Nova adapts to Classes 1–10, uses everyday analogies instead of dry jargon, shares <em>*Psst...*</em> exam shortcuts, and stays 100% child-safe with zero distracting ads.
             </p>
             <div className="space-y-2 pt-1">
               {NOVA_EXAMPLES.map((item, idx) => (

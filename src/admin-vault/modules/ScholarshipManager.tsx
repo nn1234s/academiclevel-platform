@@ -356,7 +356,7 @@ export const ScholarshipManager: React.FC = () => {
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Eligible Audience</span>
           <div className="flex items-center space-x-2 mt-1">
             <Flame className="w-4 h-4 text-rose-400" />
-            <span className="text-xl font-black text-white">Classes 1–12</span>
+            <span className="text-xl font-black text-white">Classes 1–10</span>
             <span className="text-xs text-slate-500 font-normal">CBSE / ICSE / State</span>
           </div>
         </div>
@@ -637,7 +637,7 @@ export const ScholarshipManager: React.FC = () => {
                     className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500"
                   >
                     <option value="ALL">All Classes (1 to 12)</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => (
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => (
                       <option key={g} value={g}>Class {g}</option>
                     ))}
                   </select>

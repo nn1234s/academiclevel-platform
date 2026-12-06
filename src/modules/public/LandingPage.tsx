@@ -1386,7 +1386,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           onChange={e => setRegGrade(Number(e.target.value) as Grade)}
                           className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-slate-900 text-xs focus:outline-none focus:border-indigo-500"
                         >
-                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => (
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => (
                             <option key={g} value={g}>Class {g}</option>
                           ))}
                         </select>

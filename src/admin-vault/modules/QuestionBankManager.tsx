@@ -609,7 +609,7 @@ export const QuestionBankManager: React.FC = () => {
             }}
             className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-white"
           >
-            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(g => (
+            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(g => (
               <option key={g} value={g}>Class {g}</option>
             ))}
           </select>

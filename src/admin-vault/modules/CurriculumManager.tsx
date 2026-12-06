@@ -17,7 +17,7 @@ export const CurriculumManager: React.FC = () => {
           <span>Curriculum & Board Alignment Manager</span>
         </h2>
         <p className="text-xs text-slate-400 mt-0.5">
-          Inspect syllabus mappings, curriculum chapters, and board-specific topic boundaries across Classes 1–12.
+          Inspect syllabus mappings, curriculum chapters, and board-specific topic boundaries across Classes 1–10.
         </p>
       </div>
 
@@ -47,7 +47,7 @@ export const CurriculumManager: React.FC = () => {
             onChange={e => setSelectedGrade(Number(e.target.value) as Grade)}
             className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1 text-xs text-white focus:outline-none"
           >
-            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(g => (
+            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(g => (
               <option key={g} value={g}>Class {g}</option>
             ))}
           </select>

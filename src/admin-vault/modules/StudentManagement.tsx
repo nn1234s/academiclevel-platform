@@ -965,13 +965,13 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({ initialLea
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Target Class (1 to 12)</label>
+                  <label className="block text-[11px] text-slate-400 mb-1">Target Class (1 to 10)</label>
                   <select
                     value={editGrade}
                     onChange={e => setEditGrade(Number(e.target.value) as Grade)}
                     className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
                   >
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => (
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => (
                       <option key={g} value={g}>
                         Class {g}
                       </option>

@@ -488,7 +488,7 @@ export const StudentProfile: React.FC<StudentProfileProps> = ({ learner, onRefre
             onChange={e => setSelectedGrade(Number(e.target.value) as Grade)}
             className="w-full sm:w-64 bg-slate-50 border border-slate-300 focus:border-indigo-500 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:outline-none cursor-pointer"
           >
-            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as Grade[]).map(g => (
+            {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as Grade[]).map(g => (
               <option key={g} value={g}>
                 Class {g} ({learner.board})
               </option>

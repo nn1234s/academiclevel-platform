@@ -400,7 +400,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   onChange={e => setGrade(Number(e.target.value) as Grade)}
                   className="w-full bg-[#f0f2f5] text-slate-800 px-3 py-2 rounded-lg font-medium focus:outline-none border border-transparent"
                 >
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(g => (
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(g => (
                     <option key={g} value={g}>Class {g}</option>
                   ))}
                 </select>

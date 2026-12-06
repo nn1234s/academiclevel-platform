@@ -172,6 +172,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           const saved = JSON.parse(savedRaw);
           if (saved && Array.isArray(saved.questions) && saved.questions.length > 0 && !saved.isCompleted) {
             setQuestions(saved.questions);
+            if (saved.quizSessionId) setQuizSessionId(saved.quizSessionId);
             setCurrentIndex(saved.currentIndex || 0);
             setScore(saved.score || 0);
             setAnswersLog(saved.answersLog || []);
@@ -323,6 +324,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           sessionKey,
           JSON.stringify({
             questions,
+            quizSessionId,
             currentIndex,
             score,
             answersLog,
@@ -392,13 +394,17 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     let revealedQuestion = currentQuestion;
     let verifiedByServer = false;
 
-    if (quizSessionId) {
+    if (quizSessionId || typeof currentQuestion.correctIndex !== 'number') {
       try {
         const token = typeof window !== 'undefined' ? (localStorage.getItem('al_student_token') || sessionStorage.getItem('al_student_token') || '') : '';
         const res = await fetch('/api/quizzes/submit-answer', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-session-token': token },
-          body: JSON.stringify({ sessionId: quizSessionId, questionId: currentQuestion.id, selectedIndex: selectedOption })
+          body: JSON.stringify({
+            sessionId: quizSessionId || 'fallback_lookup',
+            questionId: currentQuestion.id,
+            selectedIndex: selectedOption
+          })
         });
         if (res.ok) {
           const data = await res.json();
