@@ -15,7 +15,7 @@ export const ClassSwitcherBar: React.FC<ClassSwitcherBarProps> = ({
   showTitle = true
 }) => {
   const currentTheme = getClassTheme(activeGrade);
-  const grades: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const grades: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-sm">

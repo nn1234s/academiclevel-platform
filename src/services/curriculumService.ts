@@ -8,7 +8,7 @@ export class CurriculumService {
       icon: '📐',
       color: 'from-blue-600 to-indigo-600',
       description: 'Arithmetic, Algebra, Geometry, Trigonometry, Calculus & Mathematical Reasoning.',
-      grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       boards: ['CBSE']
     },
     {
@@ -35,43 +35,7 @@ export class CurriculumService {
       icon: '📚',
       color: 'from-sky-600 to-cyan-600',
       description: 'Grammar mechanics, vocabulary enrichment, critical comprehension & literary composition.',
-      grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      boards: ['CBSE']
-    },
-    {
-      id: 'physics',
-      name: 'Physics',
-      icon: '⚡',
-      color: 'from-violet-600 to-purple-600',
-      description: 'Mechanics, Electromagnetism, Optics, Modern Physics & Wave Phenomena.',
-      grades: [11, 12],
-      boards: ['CBSE']
-    },
-    {
-      id: 'chemistry',
-      name: 'Chemistry',
-      icon: '🧪',
-      color: 'from-rose-600 to-pink-600',
-      description: 'Physical, Organic, Inorganic Chemistry, Chemical Bonding & Thermodynamics.',
-      grades: [11, 12],
-      boards: ['CBSE']
-    },
-    {
-      id: 'biology',
-      name: 'Biology',
-      icon: '🧬',
-      color: 'from-emerald-500 to-green-600',
-      description: 'Genetics, Cell Physiology, Ecology, Human Physiology & Biotechnology.',
-      grades: [11, 12],
-      boards: ['CBSE']
-    },
-    {
-      id: 'humanities',
-      name: 'Integrated Humanities',
-      icon: '🏛️',
-      color: 'from-amber-700 to-yellow-600',
-      description: 'History, Geography, Political Science, Economics & Global Human Societies.',
-      grades: [11, 12],
+      grades: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       boards: ['CBSE']
     }
   ];
