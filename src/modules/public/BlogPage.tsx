@@ -49,6 +49,30 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'test12-qa-account-seeded-dec8',
+    date: 'Dec 8, 2026',
+    readTime: '1 min read',
+    category: 'UPDATES',
+    tag: 'Migration & QA',
+    title: 'Permanent Class 12 Migration Test Account Seeded in DB',
+    summary:
+      'Added permanent Class 12 QA seeding in server/db.js and Turso sync so the Class 11–12 free migration banner, Mailbox notice, and account deletion flow remain continuously testable across database resets.',
+    highlights: [
+      'Seeded test12scholar@academiclevel.in cleanly in SQLite and Turso',
+      'Preserves Class 11–12 free switch & deletion testability across deploys'
+    ],
+    sections: [
+      {
+        heading: 'Persistent QA Seeding',
+        body: 'The Class 12 test scholar record is now seeded automatically on database initialization and replicated to Turso.'
+      }
+    ],
+    ctaLabel: 'Open Dashboard',
+    ctaRoute: 'DASHBOARD',
+    icon: <UserCheck className="w-5 h-5 text-indigo-600" />,
+    accentBg: 'bg-indigo-50 border-indigo-200'
+  },
+  {
     id: 'profile-frames-titles-navbar-dashboard-dec8',
     date: 'Dec 8, 2026',
     readTime: '2 min read',

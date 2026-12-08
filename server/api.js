@@ -4602,6 +4602,8 @@ function ensureClass11_12MigrationNotice(learner) {
 
 function dispatchClass11_12MigrationNotices() {
   try {
+    const test12 = db.prepare("SELECT * FROM learners WHERE email = 'test12scholar@academiclevel.in'").get();
+    if (test12) safeReplicateAsync('learners', test12);
     const seniorLearners = db.prepare("SELECT id, fullName, grade, role FROM learners WHERE grade >= 11 AND role != 'SUPER_ADMIN'").all();
     for (const l of seniorLearners) {
       ensureClass11_12MigrationNotice(l);

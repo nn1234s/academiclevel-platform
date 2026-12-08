@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -489,6 +490,42 @@ export function initDatabaseSchema() {
       9999,
       new Date().toISOString(),
       new Date().toISOString()
+    );
+  }
+
+  // Seed permanent Class 12 QA test scholar account if missing
+  const test12Email = 'test12scholar@academiclevel.in';
+  const existingTest12 = db.prepare('SELECT id FROM learners WHERE id = ? OR email = ?').get('lrn_test12_scholar_001', test12Email);
+  if (!existingTest12) {
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.pbkdf2Sync('Test12@2026', salt, 10000, 64, 'sha512').toString('hex');
+    const nowIso = new Date().toISOString();
+    db.prepare(`
+      INSERT OR IGNORE INTO learners (
+        id, email, fullName, board, grade, role, isActive,
+        referralCode, referralQualified, currentStreakDays, longestStreakDays,
+        lastStudyDate, streakFreezesAvailable, coinBalance, passwordHash, passwordSalt,
+        createdAt, updatedAt
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      'lrn_test12_scholar_001',
+      test12Email,
+      'Test Class 12 Scholar',
+      'CBSE',
+      12,
+      'STUDENT',
+      1,
+      'AL-TEST12-QA',
+      0,
+      3,
+      3,
+      nowIso.split('T')[0],
+      1,
+      500,
+      hash,
+      salt,
+      nowIso,
+      nowIso
     );
   }
 
