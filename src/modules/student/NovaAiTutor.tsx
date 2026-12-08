@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Board, Grade, Learner, Question } from '../../core/types';
 import { NovaAiService, NovaMessage, StudentAiQuota } from '../../services/novaAiService';
+import { MathMarkdown } from '../shared/MathMarkdown';
 import {
   Sparkles,
   Send,
@@ -784,7 +785,7 @@ export const NovaAiTutor: React.FC<NovaAiTutorProps> = ({
             </div>
 
             <div
-              className={`max-w-[88%] sm:max-w-[84%] rounded-2xl p-3 sm:p-4 text-[13px] sm:text-xs leading-relaxed whitespace-pre-wrap ${
+              className={`max-w-[88%] sm:max-w-[84%] rounded-2xl p-3 sm:p-4 text-[13px] sm:text-xs leading-relaxed ${
                 msg.sender === 'STUDENT'
                   ? 'bg-indigo-600 text-white rounded-tr-none shadow-md'
                   : 'bg-white border border-slate-200 text-slate-800 rounded-tl-none shadow-sm'
@@ -795,7 +796,7 @@ export const NovaAiTutor: React.FC<NovaAiTutorProps> = ({
                   <img src={msg.imageUrl} alt="Uploaded doubt problem" className="w-full max-h-48 object-contain bg-black/20" />
                 </div>
               )}
-              {msg.text}
+              <MathMarkdown text={msg.text} inverted={msg.sender === 'STUDENT'} />
 
               <div
                 className={`text-[9px] mt-2 pt-1 border-t flex items-center justify-between ${
