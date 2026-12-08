@@ -41,11 +41,11 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ onNavigate }) => {
     {
       title: 'Curriculum & Academic Tracks',
       icon: BookOpen,
-      description: 'Comprehensive K-12 learning modules mapped strictly to national and international boards.',
-      badge: 'Classes 1–12',
+      description: 'Comprehensive Classes 1–10 learning modules mapped strictly to the CBSE syllabus.',
+      badge: 'Classes 1–10',
       items: [
         {
-          label: 'CBSE Curriculum (Classes 1–12)',
+          label: 'CBSE Curriculum (Classes 1–10)',
           description: 'NCERT-aligned Mathematics, Science, Social Sciences, and English adaptive quizzes.',
           route: 'PUBLIC_COURSES',
           pill: 'CBSE'
@@ -280,7 +280,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ onNavigate }) => {
           AcademicLevel Sitemap
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Explore all public sections of India&apos;s premier AI-powered K-12 educational platform. Discover curricula, school institutional packs, pricing plans, Nova AI Tutor tools, and legal compliance documentation.
+          Explore all public sections of India&apos;s premier AI-powered Classes 1–10 educational platform. Discover curricula, school institutional packs, pricing plans, Nova AI Study Buddy tools, and legal compliance documentation.
         </p>
       </div>
 

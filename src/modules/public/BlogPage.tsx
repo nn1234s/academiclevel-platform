@@ -49,6 +49,31 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'public-pages-classes-1-10-copy-cleanup-dec8',
+    date: 'Dec 8, 2026',
+    readTime: '2 min read',
+    category: 'UPDATES',
+    tag: 'Curriculum',
+    title: 'Aligned All Public Pages & Ad Landers to CBSE Classes 1–10',
+    summary:
+      'Removed the remaining legacy K-12 and Class 11–12 syllabus copy from the Landing Page, Curriculum Overview, Sitemap, EdTech Award page, and Special ₹49 Ads Landing Page so every public route reflects CBSE Classes 1–10.',
+    highlights: [
+      'Removed Class 11 & 12 entries from Special ₹49 Ads syllabus showcase',
+      'Updated Landing Page, Curriculum Page, Sitemap, and EdTech Award copy from K-12 to Classes 1–10',
+      'Consistent CBSE Classes 1–10 positioning across every public route'
+    ],
+    sections: [
+      {
+        heading: 'Clean Classes 1–10 Messaging Everywhere',
+        body: 'Every public page and ad landing page now consistently highlights CBSE Classes 1–10, matching our active syllabus bank and student experience.'
+      }
+    ],
+    ctaLabel: 'Explore Curriculum',
+    ctaRoute: 'COURSES',
+    icon: <BookOpen className="w-5 h-5 text-indigo-600" />,
+    accentBg: 'bg-indigo-50 border-indigo-200'
+  },
+  {
     id: 'digital-rewards-copy-cleanup-dec8',
     date: 'Dec 8, 2026',
     readTime: '2 min read',

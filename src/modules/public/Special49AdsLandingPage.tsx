@@ -253,28 +253,6 @@ const CLASS_SYLLABUS_INFO: Record<number, {
       a: '1',
       explanation: 'This is the fundamental Pythagorean trigonometric identity: sin²θ + cos²θ = 1.'
     }
-  },
-  11: {
-    tagline: 'Calculus Foundations, Mechanics, Thermodynamics, Organic Chemistry & Python',
-    subjects: ['Mathematics (Sets, Limits & Conics)', 'Physics (Kinematics & Laws of Motion)', 'Chemistry (Atomic Structure & Bonding)', 'Computer Science / Biology'],
-    keyHighlights: ['JEE / NEET & CBSE Class 11 foundations', 'Step-by-step derivation breakdowns', '24/7 Nova AI Tutor support'],
-    targetExams: 'CBSE Class 11 Annuals & JEE / NEET Foundation',
-    sampleQuestion: {
-      q: 'What is the derivative of sin(x) with respect to x?',
-      a: 'cos(x)',
-      explanation: 'The standard calculus derivative d/dx[sin(x)] = cos(x).'
-    }
-  },
-  12: {
-    tagline: 'Integration, Electrostatics, Optics, Electrochemistry & Board Master Prep',
-    subjects: ['Mathematics (Calculus, Vectors & 3D)', 'Physics (Electrostatics & Modern Physics)', 'Chemistry (Solutions & Organic)', 'Computer Science / Biology'],
-    keyHighlights: ['CBSE Class 12 Board Paper Mastery', 'High-yield PYQ numerical drills', 'Full Syllabus Revision & Mock Tests'],
-    targetExams: 'CBSE Class 12 Board Exams, CUET & JEE / NEET',
-    sampleQuestion: {
-      q: 'What is the SI unit of electric capacitance?',
-      a: 'Farad (F)',
-      explanation: 'Capacitance C = Q/V is measured in Coulombs per Volt, known as Farad (F).'
-    }
   }
 };
 

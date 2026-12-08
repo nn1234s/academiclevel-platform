@@ -153,7 +153,7 @@ export const CurriculumPage: React.FC<CurriculumPageProps> = ({
       tagColor: 'bg-amber-50 border-amber-200 text-amber-700'
     },
     ALL: {
-      badge: 'Comprehensive K-12 Multi-Board Curriculum',
+      badge: 'Comprehensive Classes 1–10 CBSE Curriculum',
       title: 'Full Curriculum & Grade Progression Directory',
       subtitle: 'Select any Board (CBSE, ICSE, Cambridge) or Olympiad track to explore syllabus nodes and test drive real sample questions.',
       features: [

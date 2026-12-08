@@ -411,7 +411,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </h2>
 
               <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
-                Accelerate K-12 academic growth with our autonomous AI curriculum. Bridge learning gaps before term exams with daily AI diagnostic quizzes, 1-on-1 Nova AI Tutor feedback, and real-time concept clarity.
+                Accelerate Classes 1–10 academic growth with our autonomous AI curriculum. Bridge learning gaps before term exams with daily AI diagnostic quizzes, 1-on-1 Nova AI Study Buddy feedback, and real-time concept clarity.
               </p>
 
               {/* 3 Pillars */}

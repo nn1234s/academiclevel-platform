@@ -106,7 +106,7 @@ export const InnovativeEdtechPage: React.FC<InnovativeEdtechPageProps> = ({ onBa
                 </h1>
 
                 <p className="text-xs sm:text-sm text-[#424242] leading-relaxed">
-                  Recognized as India&apos;s leading next-generation K-12 learning architecture. Featuring adaptive Nova AI tutoring, 3,600+ syllabus-mapped questions for CBSE, and zero-ad student privacy.
+                  Recognized as India&apos;s leading next-generation Classes 1–10 learning architecture. Featuring adaptive Nova AI tutoring, 3,000+ syllabus-mapped questions for CBSE, and zero-ad student privacy.
                 </p>
 
                 {/* Rating & Star Badge */}
@@ -137,7 +137,7 @@ export const InnovativeEdtechPage: React.FC<InnovativeEdtechPageProps> = ({ onBa
                   #1 IN INNOVATION
                 </div>
                 <div className="text-[10px] text-[#616161] mt-1">
-                  K-12 AI Learning Ecosystem
+                  Classes 1–10 AI Learning Ecosystem
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-[#E0E0E0] text-[10px] text-amber-300/80 font-mono">
                   EdTech Century • Nov 2026
@@ -153,7 +153,7 @@ export const InnovativeEdtechPage: React.FC<InnovativeEdtechPageProps> = ({ onBa
               </div>
               <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/60 border border-[#E0E0E0] text-xs text-[#424242]">
                 <CheckCircle2 className="w-4 h-4 text-[#00796B] shrink-0" />
-                <span>3,600+ Questions Bank</span>
+                <span>3,000+ Questions Bank</span>
               </div>
               <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-900/60 border border-[#E0E0E0] text-xs text-[#424242]">
                 <CheckCircle2 className="w-4 h-4 text-[#00796B] shrink-0" />
