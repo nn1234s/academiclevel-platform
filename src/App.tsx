@@ -1989,10 +1989,7 @@ export const App: React.FC = () => {
                     navigateTo('NOVA_AI');
                   }}
                   onExitQuiz={() => {
-                    setPendingQuizExit({ route: 'DASHBOARD' });
-                    setExitPinInput('');
-                    setExitPinError('');
-                    setQuizExitModalOpen(true);
+                    navigateTo(activeChapter ? 'COURSE_LEVELS' : 'DASHBOARD', { forceExit: true });
                   }}
                 />
               )}

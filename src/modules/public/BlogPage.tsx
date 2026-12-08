@@ -49,6 +49,30 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'quiz-instant-leave-button-dec8',
+    date: 'Dec 8, 2026',
+    readTime: '1 min read',
+    category: 'UPDATES',
+    tag: 'Quiz UX',
+    title: 'Instant Quiz Leave / Back Button Without Parent PIN Lock',
+    summary:
+      'Updated the in-quiz Back and Exit buttons so students who open a quiz by mistake can leave immediately back to their chapter list or dashboard without getting stuck on a Parent PIN prompt.',
+    highlights: [
+      'Clicking Back or Exit inside a quiz exits immediately',
+      'Returns chapter quiz learners straight to their chapter list'
+    ],
+    sections: [
+      {
+        heading: 'No More Accidental Quiz Traps',
+        body: 'The quiz header Back and Exit buttons now bypass the Parent PIN lock and exit cleanly with forceExit.'
+      }
+    ],
+    ctaLabel: 'Explore Courses',
+    ctaRoute: 'COURSES',
+    icon: <BookOpen className="w-5 h-5 text-indigo-600" />,
+    accentBg: 'bg-indigo-50 border-indigo-200'
+  },
+  {
     id: 'test12-qa-account-seeded-dec8',
     date: 'Dec 8, 2026',
     readTime: '1 min read',

@@ -959,7 +959,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
           {onExitQuiz && (
             <button
               onClick={onExitQuiz}
-              title="Return / Exit Assessment (Requires Parent PIN)"
+              title="Leave Quiz"
               className="px-3 py-1.5 text-xs rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 flex items-center space-x-1 border border-rose-200 transition-all cursor-pointer font-bold active:scale-95 shadow-xs"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-rose-600" />
