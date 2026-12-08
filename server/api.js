@@ -1969,20 +1969,30 @@ apiRouter.post('/store/redeem-digital', (req, res) => {
 
       const certId = 'cert_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
       const token = `AL-${certTier}-${now.getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+      const academicYear = `${now.getFullYear()}-${now.getFullYear() + 1}`;
+      const levelLabel = `${certTier} Mastery (${bestAcc}%)`;
+      const subjectLabel = subId.toUpperCase();
       db.prepare(`
         INSERT INTO certificates (
-          id, learnerId, board, grade, subjectId, levelNode, percentageScore, verificationToken, issuedAt
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+          id, certificateId, learnerId, learnerName, certificateType,
+          subjectId, subjectName, grade, board, levelName,
+          academicYear, issueDate, issuedAt, verificationToken
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         certId,
+        certId,
         learnerId,
-        learner.board || 'CBSE',
-        learner.grade || 10,
-        subId,
+        learner.fullName || 'Scholar',
         `${certTier}_MASTERY`,
-        bestAcc,
-        token,
-        nowIso
+        subId,
+        subjectLabel,
+        Number(learner.grade) || 10,
+        learner.board || 'CBSE',
+        levelLabel,
+        academicYear,
+        nowIso,
+        nowIso,
+        token
       );
 
       const cert = db.prepare('SELECT * FROM certificates WHERE id = ?').get(certId);

@@ -49,6 +49,30 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'tiered-certificate-redemption-fix-dec8',
+    date: 'Dec 8, 2026',
+    readTime: '2 min read',
+    category: 'UPDATES',
+    tag: 'Certificates & Store',
+    title: 'Fixed Tiered Gold & Platinum Subject Certificate Redemption',
+    summary:
+      'Resolved a SQLite column mismatch (levelNode) when redeeming Gold and Platinum Subject Mastery Certificates in the Digital Rewards Store, so certificates now mint cleanly and verify immediately on /verify.',
+    highlights: [
+      'Aligned /api/store/redeem-digital certificate insert with the certificates table schema',
+      'Instant Gold/Platinum Subject Mastery Certificate issuance & /verify portal support'
+    ],
+    sections: [
+      {
+        heading: 'Schema Alignment & Instant Verification',
+        body: 'Store certificate redemptions now write directly to certificateId, learnerName, certificateType, subjectName, levelName, academicYear, issueDate, issuedAt, and verificationToken — matching /api/certificates/verify/:token.'
+      }
+    ],
+    ctaLabel: 'Open Digital Rewards Store',
+    ctaRoute: 'GIFT_STORE',
+    icon: <Award className="w-5 h-5 text-emerald-600" />,
+    accentBg: 'bg-emerald-50 border-emerald-200'
+  },
+  {
     id: 'public-pages-classes-1-10-copy-cleanup-dec8',
     date: 'Dec 8, 2026',
     readTime: '2 min read',
