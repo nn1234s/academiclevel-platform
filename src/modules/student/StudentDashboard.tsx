@@ -81,8 +81,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   initialOpenMailbox = false,
   initialMailboxReportId = null,
 }) => {
-  const { refreshCurrentLearner } = useAuth();
+  const { refreshCurrentLearner, logout } = useAuth();
   const { t, isHinglish } = useLanguage();
+
+  // Class 11-12 Retirement Migration State (Free switch to Classes 1-10 or Account Deletion)
+  const [migrationBoard, setMigrationBoard] = useState<Board>(learner.board || 'CBSE');
+  const [migrationGrade, setMigrationGrade] = useState<Grade>(10);
+  const [migrationBusy, setMigrationBusy] = useState<'SWITCH' | 'DELETE' | null>(null);
+  const [migrationConfirmDelete, setMigrationConfirmDelete] = useState<boolean>(false);
+  const [migrationError, setMigrationError] = useState<string>('');
 
   // Student Mailbox & Parent Report State
   const [isMailboxOpen, setIsMailboxOpen] = useState<boolean>(false);
@@ -866,6 +873,103 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               <span className="text-lg font-black text-cyan-800 mt-1 block font-mono">{theme.specialWidget.statValue}</span>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Class 11-12 Retired Notice: Free Class Update (1-10) or Account Deletion */}
+      {Number(learner.grade) >= 11 && learner.role !== 'SUPER_ADMIN' && (
+        <div className="bg-gradient-to-br from-amber-50 via-white to-rose-50 border-2 border-amber-300 rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-200 text-amber-950">
+                Important Class {learner.grade} Account Update
+              </span>
+              <h3 className="text-base sm:text-lg font-black text-slate-900">
+                Classes 11 &amp; 12 Have Been Retired — Switch Class Free or Delete Account
+              </h3>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                AcademicLevel now focuses exclusively on <strong>Classes 1–10</strong>. Update your class to any Class 1–10 <strong>free of charge</strong> (keeping all your Study Coins, streaks &amp; active pass), or permanently delete your account if you no longer need it.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
+              <select
+                value={migrationBoard}
+                onChange={(e) => setMigrationBoard(e.target.value as Board)}
+                className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800"
+              >
+                <option value="CBSE">CBSE</option>
+                <option value="ICSE">ICSE</option>
+              </select>
+              <select
+                value={migrationGrade}
+                onChange={(e) => setMigrationGrade(Number(e.target.value) as Grade)}
+                className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((g) => (
+                  <option key={g} value={g}>Class {g}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                disabled={migrationBusy !== null}
+                onClick={async () => {
+                  setMigrationError('');
+                  setMigrationBusy('SWITCH');
+                  try {
+                    const res = await ApiClient.updateCurriculum(learner.id, migrationBoard, migrationGrade);
+                    if (res.success) {
+                      if (onSelectGradeOverride) onSelectGradeOverride(migrationGrade);
+                      refreshCurrentLearner();
+                    }
+                  } catch (err: any) {
+                    setMigrationError(err?.message || 'Failed to update class.');
+                  } finally {
+                    setMigrationBusy(null);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-black shadow-xs cursor-pointer transition-all"
+              >
+                {migrationBusy === 'SWITCH' ? 'Updating...' : 'Update Class Free'}
+              </button>
+
+              {!migrationConfirmDelete ? (
+                <button
+                  type="button"
+                  disabled={migrationBusy !== null}
+                  onClick={() => setMigrationConfirmDelete(true)}
+                  className="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold cursor-pointer transition-all"
+                >
+                  Delete Account
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={migrationBusy !== null}
+                  onClick={async () => {
+                    setMigrationError('');
+                    setMigrationBusy('DELETE');
+                    try {
+                      const res = await ApiClient.deleteMyAccount('DELETE_MY_ACCOUNT');
+                      if (res.success) {
+                        logout();
+                      }
+                    } catch (err: any) {
+                      setMigrationError(err?.message || 'Failed to delete account.');
+                    } finally {
+                      setMigrationBusy(null);
+                    }
+                  }}
+                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-black cursor-pointer transition-all"
+                >
+                  {migrationBusy === 'DELETE' ? 'Deleting...' : 'Confirm Permanent Delete'}
+                </button>
+              )}
+            </div>
+          </div>
+          {migrationError && (
+            <p className="text-xs font-semibold text-rose-700">{migrationError}</p>
+          )}
         </div>
       )}
 

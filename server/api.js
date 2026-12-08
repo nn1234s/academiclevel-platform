@@ -901,11 +901,16 @@ apiRouter.post('/auth/delete-account', (req, res) => {
     }
 
     const sess = db.prepare('SELECT * FROM sessions WHERE token = ?').get(token);
-    if (!sess || !sess.learnerId) {
+    let learnerId = sess?.learnerId;
+    if (!learnerId) {
+      const verified = verifySignedSessionToken(token);
+      if (verified?.learnerId) learnerId = verified.learnerId;
+    }
+    if (!learnerId) {
       return res.status(401).json({ success: false, error: 'Invalid or expired session token.' });
     }
 
-    const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(sess.learnerId);
+    const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(learnerId);
     if (!learner) {
       return res.status(404).json({ success: false, error: 'Learner profile not found.' });
     }
@@ -1161,8 +1166,15 @@ apiRouter.patch('/students/:id/curriculum', (req, res) => {
     }
 
     const { board, grade } = req.body;
+    const targetGrade = Number(grade);
+    if (!Number.isInteger(targetGrade) || targetGrade < 1 || targetGrade > 10) {
+      return res.status(400).json({ success: false, error: 'AcademicLevel now supports Classes 1 to 10 only.' });
+    }
+
     const learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(req.params.id);
     if (!learner) return res.status(404).json({ success: false, error: 'Learner not found' });
+
+    const isRetiredSeniorClass = Number(learner.grade) >= 11;
 
     // Check active subscription
     const activeSub = db.prepare(`
@@ -1171,7 +1183,14 @@ apiRouter.patch('/students/:id/curriculum', (req, res) => {
       LIMIT 1
     `).get(learner.id);
 
-    if (activeSub) {
+    if (isRetiredSeniorClass) {
+      // Free of charge migration for retired Class 11 & 12 students moving to Classes 1-10
+      db.prepare(`
+        UPDATE learners
+        SET board = ?, grade = ?, updatedAt = datetime('now')
+        WHERE id = ?
+      `).run(board, targetGrade, learner.id);
+    } else if (activeSub) {
       if (learner.classChangesUsedPremium >= 1) {
         return res.status(403).json({ success: false, error: 'Class Change Policy: You have already used your 1 permitted class change for this active subscription cycle.' });
       }
@@ -1179,7 +1198,7 @@ apiRouter.patch('/students/:id/curriculum', (req, res) => {
         UPDATE learners
         SET board = ?, grade = ?, classChangesUsedPremium = classChangesUsedPremium + 1, updatedAt = datetime('now')
         WHERE id = ?
-      `).run(board, Number(grade), learner.id);
+      `).run(board, targetGrade, learner.id);
     } else {
       if (learner.classChangesUsedPostExpiry >= 1) {
         return res.status(403).json({ success: false, error: 'Class Change Policy: Maximum 1 post-cycle class change permitted. Please upgrade or contact support.' });
@@ -1188,11 +1207,12 @@ apiRouter.patch('/students/:id/curriculum', (req, res) => {
         UPDATE learners
         SET board = ?, grade = ?, classChangesUsedPostExpiry = classChangesUsedPostExpiry + 1, updatedAt = datetime('now')
         WHERE id = ?
-      `).run(board, Number(grade), learner.id);
+      `).run(board, targetGrade, learner.id);
     }
 
     const refreshed = db.prepare('SELECT * FROM learners WHERE id = ?').get(learner.id);
-    res.json({ success: true, learner: refreshed });
+    if (refreshed) safeReplicateAsync('learners', refreshed);
+    res.json({ success: true, learner: sanitizeLearnerDto(refreshed) });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -4549,6 +4569,41 @@ apiRouter.post('/student-packs/message', (req, res) => {
 // ==========================================
 // Student Mailbox & Quiz Diagnostic Reports
 // ==========================================
+function ensureClass11_12MigrationNotice(learner) {
+  try {
+    if (!learner || !learner.id || learner.role === 'SUPER_ADMIN') return;
+    if (Number(learner.grade) < 11) return;
+    const msgId = `notice_class_1_10_migration_${learner.id}`;
+    const now = new Date().toISOString();
+    const subject = 'Important Update: Classes 11–12 Retired — Switch Class Free (1–10) or Delete Account';
+    const preview = 'AcademicLevel now focuses on Classes 1–10. Update your class free of charge or delete your account anytime.';
+    const body = `Hi ${learner.fullName || 'Scholar'},\n\nAcademicLevel now focuses exclusively on Classes 1–10.\n\nSince your account is currently registered in Class ${learner.grade}, you have two options:\n1. Update your Class to any Class 1–10 FREE of charge (all your Study Coins, streaks, and active subscription remain intact) using the banner on your Dashboard.\n2. Permanently delete your AcademicLevel account anytime from the Dashboard banner or at https://academiclevel.in/delete-account if you no longer need it for Classes 1–10.\n\nThank you for learning with AcademicLevel!`;
+    const info = db.prepare(`
+      INSERT OR IGNORE INTO mailbox_messages (
+        id, learnerId, sender, senderName, senderAvatar, subject, preview, body, category, isRead, isStarred, quizReportJson, createdAt
+      ) VALUES (?, ?, 'SYSTEM', 'AcademicLevel Team', NULL, ?, ?, ?, 'SYSTEM_NOTICE', 0, 1, NULL, ?)
+    `).run(msgId, learner.id, subject, preview, body, now);
+    if (info && info.changes > 0) {
+      const row = db.prepare('SELECT * FROM mailbox_messages WHERE id = ?').get(msgId);
+      if (row) safeReplicateAsync('mailbox_messages', row);
+    }
+  } catch {}
+}
+
+function dispatchClass11_12MigrationNotices() {
+  try {
+    const seniorLearners = db.prepare("SELECT id, fullName, grade, role FROM learners WHERE grade >= 11 AND role != 'SUPER_ADMIN'").all();
+    for (const l of seniorLearners) {
+      ensureClass11_12MigrationNotice(l);
+    }
+    if (seniorLearners.length > 0) {
+      console.log(`[MigrationNotice] Verified Class 11-12 migration notice for ${seniorLearners.length} registered student(s).`);
+    }
+  } catch {}
+}
+
+setTimeout(dispatchClass11_12MigrationNotices, 15000);
+
 apiRouter.get('/mailbox', (req, res) => {
   try {
     const learnerId = req.query.learnerId;
@@ -4556,6 +4611,9 @@ apiRouter.get('/mailbox', (req, res) => {
       return res.status(400).json({ success: false, error: 'learnerId query parameter is required' });
     }
     if (!requireSessionOrAdmin(req, res, String(learnerId))) return;
+
+    const learner = db.prepare('SELECT id, fullName, grade, role FROM learners WHERE id = ?').get(String(learnerId));
+    if (learner) ensureClass11_12MigrationNotice(learner);
 
     const rows = db.prepare('SELECT * FROM mailbox_messages WHERE learnerId = ? ORDER BY createdAt DESC').all(learnerId);
     const messages = rows.map(r => ({
