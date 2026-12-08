@@ -109,39 +109,9 @@ function logWifiAccountWithSubscription(req, learner, planTier = 'FREE', source 
 }
 
 apiRouter.get('/auth/wifi-account', (req, res) => {
-  try {
-    const wifiIp = getClientIp(req);
-    const row = db.prepare(`
-      SELECT w.learnerId, w.email, w.planTier, w.wifiIp, w.source, w.updatedAt, l.fullName, l.grade, l.board
-      FROM wifi_account_logs w
-      LEFT JOIN learners l ON l.id = w.learnerId
-      WHERE w.wifiIp = ? AND w.planTier != 'FREE'
-      ORDER BY w.updatedAt DESC
-      LIMIT 1
-    `).get(wifiIp);
-    if (!row) {
-      return res.json({ success: true, found: false });
-    }
-    const maskedEmail = row.email && row.email.includes('@')
-      ? row.email.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => `${a}${'*'.repeat(Math.min(4, b.length))}${c}`)
-      : row.email;
-    return res.json({
-      success: true,
-      found: true,
-      account: {
-        learnerId: row.learnerId,
-        email: row.email,
-        maskedEmail,
-        fullName: row.fullName,
-        planTier: row.planTier,
-        grade: row.grade,
-        board: row.board,
-        updatedAt: row.updatedAt
-      }
-    });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
-  }
+  // Disabled unauthenticated IP-based account lookup to prevent customer PII leakage
+  // across shared Wi-Fi, school networks, or mobile carrier CGNAT IPs.
+  return res.json({ success: true, found: false });
 });
 
 function checkRateLimit(store, key, limit, windowMs) {
@@ -842,45 +812,62 @@ apiRouter.post('/auth/login', authLimiter, (req, res) => {
 
 apiRouter.get('/auth/me', (req, res) => {
   try {
+    const authCtx = extractAuthContext(req);
+    const authHeader = req.headers.authorization;
+    const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.substring(7).trim() : '';
+    const token = authCtx.sessionToken || bearerToken;
+
+    if (!authCtx.isAdmin && !token) {
+      return res.status(401).json({ success: false, error: 'Unauthorized: Valid session token required.' });
+    }
+
     let learnerId = req.query.learnerId || req.headers['x-learner-id'];
     let email = req.query.email || req.headers['x-learner-email'];
 
-    const authHeader = req.headers.authorization;
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      const token = authHeader.substring(7).trim();
+    if (token) {
       const session = db.prepare("SELECT * FROM sessions WHERE token = ? AND (expiresAt IS NULL OR expiresAt > datetime('now'))").get(token);
       if (session) {
         learnerId = session.learnerId;
         email = session.email;
+      } else {
+        const verified = verifySignedSessionToken(token);
+        if (verified) {
+          learnerId = verified.learnerId;
+          email = verified.email;
+        }
       }
     }
 
     let learner = null;
     if (learnerId) {
       learner = db.prepare('SELECT * FROM learners WHERE id = ?').get(String(learnerId));
-    } else if (email) {
+    } else if (email && authCtx.isAdmin) {
       learner = db.prepare('SELECT * FROM learners WHERE email = ?').get(String(email).trim().toLowerCase());
     }
 
     if (!learner) return res.status(404).json({ success: false, error: 'Learner not found' });
-    delete learner.passwordHash;
-    delete learner.passwordSalt;
+
+    if (!authCtx.isAdmin && !isValidLearnerSession(token, learner.id)) {
+      return res.status(403).json({ success: false, error: 'Forbidden: Cross-tenant profile access denied.' });
+    }
+
+    const safeLearner = sanitizeLearnerDto(learner);
 
     const activeSub = getActiveSubscriptionForLearner(learner);
     if (activeSub) {
-      learner.hasActiveSubscription = true;
-      learner.activePlan = activeSub.planTier;
-      learner.planTier = activeSub.planTier;
-      learner.subscriptionExpiresAt = activeSub.expiresAt;
-      learner.subscriptionId = activeSub.id;
+      safeLearner.hasActiveSubscription = true;
+      safeLearner.activePlan = activeSub.planTier;
+      safeLearner.planTier = activeSub.planTier;
+      safeLearner.subscriptionExpiresAt = activeSub.expiresAt;
+      safeLearner.subscriptionId = activeSub.id;
     } else {
-      learner.hasActiveSubscription = false;
-      learner.activePlan = 'FREE';
-      learner.planTier = 'FREE';
-      learner.subscriptionExpiresAt = null;
+      safeLearner.hasActiveSubscription = false;
+      safeLearner.activePlan = 'FREE';
+      safeLearner.planTier = 'FREE';
+      safeLearner.subscriptionExpiresAt = null;
     }
 
-    res.json({ success: true, learner, activeSub: activeSub || null });
+    res.json({ success: true, learner: safeLearner, activeSub: activeSub || null });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -2060,12 +2047,16 @@ apiRouter.get('/tournaments/sunday/status', (req, res) => {
     let entry = null;
 
     if (learnerId) {
-      const learner = db.prepare('SELECT id, fullName, grade FROM learners WHERE id = ?').get(learnerId);
-      if (learner) {
-        grade = Number(learner.grade) || grade;
-        studentName = learner.fullName || studentName;
+      const authCtx = extractAuthContext(req);
+      const isAuthorized = authCtx.isAdmin || (authCtx.sessionToken && isValidLearnerSession(authCtx.sessionToken, learnerId));
+      if (isAuthorized) {
+        const learner = db.prepare('SELECT id, fullName, grade FROM learners WHERE id = ?').get(learnerId);
+        if (learner) {
+          grade = Number(learner.grade) || grade;
+          studentName = learner.fullName || studentName;
+        }
+        entry = db.prepare('SELECT * FROM sunday_tournament_entries WHERE learnerId = ? AND tournamentDate = ?').get(learnerId, dateKey);
       }
-      entry = db.prepare('SELECT * FROM sunday_tournament_entries WHERE learnerId = ? AND tournamentDate = ?').get(learnerId, dateKey);
     }
 
     const rawQs = db.prepare(`
@@ -4479,6 +4470,7 @@ apiRouter.get('/student-packs/messages', (req, res) => {
     if (!learnerId || !peerId) {
       return res.status(400).json({ success: false, error: 'learnerId and peerId are required' });
     }
+    if (!requireSessionOrAdmin(req, res, String(learnerId))) return;
 
     const messages = db.prepare(`
       SELECT * FROM student_messages
@@ -4499,6 +4491,7 @@ apiRouter.post('/student-packs/message', (req, res) => {
     if (!senderId || !receiverId || !content || !String(content).trim()) {
       return res.status(400).json({ success: false, error: 'senderId, receiverId, and non-empty content are required' });
     }
+    if (!requireSessionOrAdmin(req, res, String(senderId))) return;
 
     const sender = db.prepare('SELECT id, fullName FROM learners WHERE id = ?').get(senderId);
     if (!sender) return res.status(404).json({ success: false, error: 'Sender not found' });
@@ -6024,6 +6017,7 @@ apiRouter.get('/ai/config', (req, res) => {
 // Student AI Message Quota Endpoint
 apiRouter.get('/ai/quota/:learnerId', (req, res) => {
   try {
+    if (!requireSessionOrAdmin(req, res, req.params.learnerId)) return;
     const quota = getStudentAiQuota(req.params.learnerId);
     res.json({ success: true, quota });
   } catch (err) {

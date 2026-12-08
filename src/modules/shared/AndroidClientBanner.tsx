@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Smartphone, LogIn, Sparkles, Wifi, Download } from 'lucide-react';
+import React from 'react';
+import { Smartphone, LogIn, Sparkles, Download } from 'lucide-react';
 
 export const ANDROID_APP_DOWNLOAD_URL = ''; // Link to be added when Android APK / Play Store URL is ready
 
@@ -42,28 +42,6 @@ export const AndroidClientBanner: React.FC<AndroidClientBannerProps> = ({
   onTryFree,
   compact = false
 }) => {
-  const [wifiAccount, setWifiAccount] = useState<{
-    maskedEmail: string;
-    planTier: string;
-    fullName?: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!isAndroidClient()) return;
-    let cancelled = false;
-    fetch('/api/auth/wifi-account')
-      .then(r => (r.ok ? r.json() : null))
-      .then(data => {
-        if (!cancelled && data?.found && data?.account) {
-          setWifiAccount(data.account);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   if (!isAndroidClient()) return null;
 
   return (
@@ -85,17 +63,8 @@ export const AndroidClientBanner: React.FC<AndroidClientBannerProps> = ({
           </div>
 
           <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
-            Using Android? First go to <strong>academiclevel.in/special49</strong> from our ad to pay &amp; create your account. Your subscription is automatically saved to your <strong>current Wi-Fi &amp; cloud (Turso)</strong> — then just <strong>Sign In</strong> here or download the AcademicLevel Android app!
+            Using Android? First go to <strong>academiclevel.in/special49</strong> from our ad to pay &amp; create your account. Your subscription is automatically saved to your <strong>cloud account (Turso)</strong> — then just <strong>Sign In</strong> here or download the AcademicLevel Android app!
           </p>
-
-          {wifiAccount && (
-            <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs text-emerald-200 font-semibold">
-              <Wifi className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-              <span>
-                Active <strong>{wifiAccount.planTier}</strong> account found on this Wi-Fi ({wifiAccount.maskedEmail}) — tap Sign In!
-              </span>
-            </div>
-          )}
 
           <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] font-bold text-emerald-200">
             <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
