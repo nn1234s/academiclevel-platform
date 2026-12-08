@@ -49,6 +49,31 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'digital-rewards-copy-cleanup-dec8',
+    date: 'Dec 8, 2026',
+    readTime: '2 min read',
+    category: 'UPDATES',
+    tag: 'Rewards Store',
+    title: '100% Instant Digital Rewards Store Copy Cleanup Across Site',
+    summary:
+      'Removed all remaining legacy references to physical gift shipping, Pokémon cards, and smartwatches across the comparison table, Help Center, checkout, and Student Dashboard — aligning every page with our instant Digital Rewards Store.',
+    highlights: [
+      'Updated comparison table, Help Center, checkout, and dashboard labels to Digital Rewards Store',
+      'Aligned all plan feature lists with 24-Hour Pro Passes, 2x Coin Boosters, Frames & Titles',
+      'Zero shipping delays — every reward unlocks immediately in your account'
+    ],
+    sections: [
+      {
+        heading: 'Consistent Instant-Unlock Messaging',
+        body: 'We swept the remaining UI cards, Help Center documentation, and pricing feature lists so every page accurately reflects our zero-shipping Digital Rewards Store (24-Hour Pro Pass, 30-Min 2x Coin Boosters, Rare Profile Frames & Titles, and Tiered Gold/Platinum Certificates).'
+      }
+    ],
+    ctaLabel: 'Open Digital Rewards Store',
+    ctaRoute: 'GIFT_STORE',
+    icon: <Coins className="w-5 h-5 text-amber-600" />,
+    accentBg: 'bg-amber-50 border-amber-200'
+  },
+  {
     id: 'nova-math-renderer-friendly-study-buddy',
     date: 'Dec 8, 2026',
     readTime: '3 min read',
