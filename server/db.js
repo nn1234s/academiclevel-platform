@@ -806,7 +806,7 @@ function migrateFromJsonStore() {
           liteFeatures: [
             'Unlimited Quizzes & Adaptive Assessments',
             'Full Access to All 4 Progression Levels',
-            'Nova AI — Your Cute & Warm Study Buddy 24/7',
+            'Nova — Your Friendly 24/7 Study Buddy',
             'Level Mastery Certificates',
             'Max 1 Class Change during active cycle'
           ],
@@ -821,7 +821,7 @@ function migrateFromJsonStore() {
         }),
         cfg_home: JSON.stringify({
           heroTitle: 'Master Your School Curriculum with Adaptive AI Quizzes',
-          heroSubtitle: 'CBSE for Classes 1 to 10. Meet Nova AI, your cute & warm study buddy with gentle step-by-step guidance, verifiable certificates, and an earnable Study Coin economy.',
+          heroSubtitle: 'CBSE Classes 1 to 10 ✨ Learn alongside Nova, your cozy 24/7 study buddy — with friendly step-by-step hints, certificates, and Study Coins!',
           announcementActive: true,
           announcementText: '🚀 3,600+ CBSE Questions for Classes 1-10 live! Unlimited Concept Booster pass included with every signup.',
           statsStudents: '10,000+',
@@ -840,7 +840,7 @@ function migrateFromJsonStore() {
         }),
         cfg_ads: JSON.stringify({
           mainHeading: 'Score 95%+ in School Exams Without Expensive Tuitions',
-          subHeading: 'CBSE Classes 1 to 10: Adaptive Daily Quizzes, Your Cute & Warm 24/7 Nova AI Study Buddy & Real Study Coin Rewards.',
+          subHeading: 'CBSE Classes 1 to 10: Cozy daily quizzes, Nova your friendly 24/7 study buddy, and real Study Coin rewards.',
           offerPriceInr: 49,
           originalPriceInr: 999,
           discountPercent: 95,

@@ -7061,7 +7061,7 @@ const DEFAULT_CONFIG = {
     liteFeatures: [
       'Unlimited Quizzes & Adaptive Assessments',
       'Full Access to All 4 Progression Levels',
-      'Nova AI — Your Cute & Warm Study Buddy 24/7',
+      'Nova — Your Friendly 24/7 Study Buddy',
       'Level Mastery Certificates',
       'Max 1 Class Change during active cycle'
     ],
@@ -7082,13 +7082,13 @@ const DEFAULT_CONFIG = {
       'Exclusive Gold Scholar Profile Badge & Frame',
       'Olympiad, NTSE & National Foundation Track',
       'Annual Master Certificate of Academic Excellence',
-      '24/7 Cute & Warm Nova AI Study Buddy with Priority Pool',
+      '24/7 Nova Study Buddy with Priority Help',
       'Max 2 Class Changes during active cycle'
     ]
   },
   home: {
     heroTitle: 'Master Your School Curriculum with Adaptive AI Quizzes',
-    heroSubtitle: 'CBSE for Classes 1 to 10. Meet Nova AI, your cute & warm study buddy with gentle step-by-step guidance, verifiable certificates, and an earnable Study Coin economy.',
+    heroSubtitle: 'CBSE Classes 1 to 10 ✨ Learn alongside Nova, your cozy 24/7 study buddy — with friendly step-by-step hints, certificates, and Study Coins!',
     announcementActive: true,
     announcementText: '🚀 3,600+ CBSE Questions for Classes 1-10 live! Start free or unlock full Concept Booster access.',
     statsStudents: '10,000+',
@@ -7107,7 +7107,7 @@ const DEFAULT_CONFIG = {
   },
   ads: {
     mainHeading: 'Score 95%+ in School Exams Without Expensive Tuitions',
-    subHeading: 'CBSE Classes 1 to 10: Adaptive Daily Quizzes, Your Cute & Warm 24/7 Nova AI Study Buddy & Real Study Coin Rewards.',
+    subHeading: 'CBSE Classes 1 to 10: Cozy daily quizzes, Nova your friendly 24/7 study buddy, and real Study Coin rewards.',
     offerPriceInr: 49,
     originalPriceInr: 999,
     discountPercent: 95,
@@ -7128,10 +7128,11 @@ function sanitizeCmsBoardCopy(obj) {
         .replace(/ICSE|IGCSE|Cambridge/gi, 'CBSE')
         .replace(/Classes\s*1\s*(to|-|–)\s*12/gi, 'Classes 1$110')
         .replace(/K-12/gi, 'Classes 1-10')
-        .replace(/Instant\s+Socratic\s+guidance/gi, 'Meet Nova AI, your cute & warm study buddy with gentle step-by-step guidance')
-        .replace(/Nova\s+AI\s+Socratic\s+Tutor/gi, 'Nova AI — Your Cute & Warm Study Buddy')
-        .replace(/Socratic\s+Nova\s+AI\s+Tutor/gi, 'Your Cute & Warm Nova AI Study Buddy')
-        .replace(/Socratic/gi, 'Warm Study Buddy')
+        .replace(/Meet\s+Nova\s+AI,\s+your\s+cute\s+&\s+warm\s+study\s+buddy\s+with\s+gentle\s+step-by-step\s+guidance/gi, 'Learn alongside Nova, your cozy 24/7 study buddy — with friendly step-by-step hints')
+        .replace(/Instant\s+Socratic\s+guidance/gi, 'Learn alongside Nova, your cozy 24/7 study buddy — with friendly step-by-step hints')
+        .replace(/Nova\s+AI\s+Socratic\s+Tutor/gi, 'Nova — Your Friendly 24/7 Study Buddy')
+        .replace(/Socratic\s+Nova\s+AI\s+Tutor/gi, 'Nova, your friendly 24/7 study buddy')
+        .replace(/Socratic/gi, 'Friendly Study Buddy')
     : Array.isArray(v) ? v.map(cleanStr) : v;
   const out = {};
   for (const [k, v] of Object.entries(obj)) {
