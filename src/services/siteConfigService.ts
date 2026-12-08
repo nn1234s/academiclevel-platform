@@ -88,7 +88,7 @@ const DEFAULT_CONFIG: SiteConfig = {
     goldFeatures: [
       'Full 365-Day Academic Year Unrestricted Syllabus Coverage',
       'Both Terms, Midterms, Pre-Boards & Board Final Exams Covered',
-      'VIP Priority Physical Store Rewards Eligibility (Pokémon Sets, Milton & Mystery Box)',
+      'Instant Digital Rewards Store (Pro Passes, 2x Boosters, Frames & Titles)',
       'Exclusive Gold Scholar Profile Badge & Frame',
       'Olympiad, NTSE & National Foundation Track',
       'Annual Master Certificate of Academic Excellence',
@@ -98,12 +98,12 @@ const DEFAULT_CONFIG: SiteConfig = {
   },
   home: {
     heroTitle: 'Master Your School Curriculum with Adaptive AI Quizzes',
-    heroSubtitle: 'CBSE Classes 1 to 12. Instant step-by-step Nova AI Tutor guidance, verifiable certificates, and an earnable Study Coin economy.',
+    heroSubtitle: 'CBSE Classes 1 to 10. Instant step-by-step Nova AI Tutor guidance, verifiable certificates, and an earnable Study Coin economy.',
     announcementActive: true,
-    announcementText: '🚀 3,600+ CBSE Questions for Classes 1-12 live! Start free or unlock full Concept Booster access.',
+    announcementText: '🚀 3,000+ CBSE Questions for Classes 1-10 live! Start free or unlock full Concept Booster access.',
     statsStudents: 'Nova AI Tutor 24/7',
-    statsQuizzes: '3,600+ Questions',
-    statsPassRate: 'CBSE Classes 1–12',
+    statsQuizzes: '3,000+ Questions',
+    statsPassRate: 'CBSE Classes 1–10',
     bannerCtaText: 'Start Free Practice Now'
   },
   legal: {
@@ -117,7 +117,7 @@ const DEFAULT_CONFIG: SiteConfig = {
   },
   ads: {
     mainHeading: 'Score 95%+ in School Exams Without Expensive Tuitions',
-    subHeading: 'CBSE Classes 1 to 12: Adaptive Daily Quizzes, 24/7 Nova AI Tutor & Real Study Coin Rewards.',
+    subHeading: 'CBSE Classes 1 to 10: Adaptive Daily Quizzes, 24/7 Nova AI Tutor & Real Study Coin Rewards.',
     offerPriceInr: 49,
     originalPriceInr: 999,
     discountPercent: 95,

@@ -7078,7 +7078,7 @@ const DEFAULT_CONFIG = {
     goldFeatures: [
       'Full 365-Day Complete Academic Year Coverage',
       'Both Terms, Midterms & Final Board Exams Covered',
-      'VIP Priority Physical Store Rewards Eligibility',
+      'Instant Digital Rewards Store (Pro Passes, 2x Boosters, Frames & Titles)',
       'Exclusive Gold Scholar Profile Badge & Frame',
       'Olympiad, NTSE & National Foundation Track',
       'Annual Master Certificate of Academic Excellence',

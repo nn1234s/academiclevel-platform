@@ -1154,7 +1154,7 @@ export const Special49AdsLandingPage: React.FC<Special49AdsLandingPageProps> = (
               <ul className="text-[11px] text-slate-700 mt-2 space-y-1 font-semibold">
                 <li>✓ Covers both midterm &amp; annual exam prep</li>
                 <li>✓ 8,500 AI credits limit with priority speeds</li>
-                <li>✓ Physical rewards store eligible</li>
+                <li>✓ Digital Rewards Store (Pro Passes, 2x Boosters &amp; Rare Titles)</li>
               </ul>
             </button>
 

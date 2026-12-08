@@ -65,7 +65,7 @@ export const PricingManager: React.FC = () => {
       goldFeatures: [
         'Full 365-Day Academic Year Unrestricted Syllabus Coverage',
         'Both Terms, Midterms, Pre-Boards & Board Final Exams Covered',
-        'VIP Priority Physical Store Rewards Eligibility',
+        'Instant Digital Rewards Store (Pro Passes, 2x Boosters, Frames & Titles)',
         'Exclusive Gold Scholar Profile Badge & Frame',
         'Olympiad, NTSE & National Foundation Track',
         'Annual Master Certificate of Academic Excellence',

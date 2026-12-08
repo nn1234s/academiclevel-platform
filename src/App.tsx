@@ -1869,7 +1869,7 @@ export const App: React.FC = () => {
                   Earn Study Coins &amp; Claim Real Doorstep Delivery
                 </h2>
                 <p className="text-xs text-slate-600 max-w-xl mx-auto mt-1">
-                  Preview all physical rewards available to AcademicLevel students. Complete daily quizzes and redeem stationery, books, plushies, smartwatches, and tablets!
+                  Unlock instant digital rewards with your Study Coins — 24-Hour Pro Passes, 30-Min 2x Coin Boosters, rare Profile Frames &amp; Titles, and Tiered Gold/Platinum Certificates!
                 </p>
                 <button
                   onClick={() => {

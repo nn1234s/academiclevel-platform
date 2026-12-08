@@ -441,7 +441,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                 onClick={() => onNavigate('GIFT_STORE')}
                 className="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-emerald-800 flex items-center space-x-1.5 transition-all self-start sm:self-auto flex-shrink-0 shadow-xs cursor-pointer"
               >
-                <span>{isHinglish ? 'Rewards Store Kholein' : 'Physical Rewards Store'}</span>
+                <span>{isHinglish ? 'Digital Rewards Store' : 'Digital Rewards Store'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

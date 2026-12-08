@@ -172,7 +172,7 @@ export const UPIQRCheckout: React.FC<UPIQRCheckoutProps> = ({
               {plan.name}
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
-              {plan.durationDays} Days Unrestricted Syllabus Coverage • Classes 1 to 12
+              {plan.durationDays} Days Unrestricted Syllabus Coverage • Classes 1 to 10
             </p>
           </div>
 
@@ -427,7 +427,7 @@ export const UPIQRCheckout: React.FC<UPIQRCheckoutProps> = ({
           </span>
           <span className="flex items-center gap-1.5">
             <Check className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Physical Rewards Store Eligible</span>
+            <span>Digital Rewards Store Eligible</span>
           </span>
           <span className="flex items-center gap-1.5">
             <Check className="w-3.5 h-3.5 text-emerald-600" />

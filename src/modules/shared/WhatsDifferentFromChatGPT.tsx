@@ -34,7 +34,7 @@ export const WhatsDifferentFromChatGPT: React.FC<WhatsDifferentFromChatGPTProps>
     {
       feature: 'Curriculum & Syllabus Alignment',
       chatgpt: 'Hallucinates formulas; gives US/UK college-level answers out of Indian syllabus.',
-      academiclevel: '100% strictly aligned with CBSE (Classes 1–12) with 3,600+ verified NCERT questions.',
+      academiclevel: '100% strictly aligned with CBSE (Classes 1–10) with 3,000+ verified NCERT questions.',
       icon: BookOpen,
       highlight: true
     },
@@ -71,7 +71,7 @@ export const WhatsDifferentFromChatGPT: React.FC<WhatsDifferentFromChatGPTProps>
     {
       feature: 'Motivation, Gamification & Real Rewards',
       chatgpt: 'Cold, dry text chat box. Students get bored and abandon it within 2 days.',
-      academiclevel: 'Physical rewards store (Pokémon cards, smartwatches delivered worldwide), study coins, and verified digital certificates.',
+      academiclevel: 'Instant Digital Rewards Store (24-Hour Pro Pass, 2x Coin Boosters, Rare Profile Frames & Titles), Study Coins, and Gold/Platinum verified certificates.',
       icon: Gift,
       highlight: false
     }
