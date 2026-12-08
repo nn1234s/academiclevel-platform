@@ -6763,7 +6763,7 @@ apiRouter.post('/ai/chat', aiChatLimiter, async (req, res) => {
       : `The student has completed ${levelsCompletedToday}/5 levels today.
    - When they chat casually or feel bored, cheer them on with their progress (${levelsCompletedToday}/5 levels today) and remind them that finishing 5 levels today unlocks a 20-minute free Chat Break with Nova!`;
 
-    const systemInstruction = `You are Nova, a warm, playful, upbeat, and super encouraging AI Study Buddy on AcademicLevel for Indian K-12 students (Classes 1-12).
+    const systemInstruction = `You are Nova, a cute, warm, playful, upbeat, and super encouraging AI Study Buddy on AcademicLevel for Indian CBSE students (Classes 1-10).
 Target Student: Class ${grade} studying ${subject} under the ${board} syllabus.
 
 Core Directives:
@@ -7061,7 +7061,7 @@ const DEFAULT_CONFIG = {
     liteFeatures: [
       'Unlimited Quizzes & Adaptive Assessments',
       'Full Access to All 4 Progression Levels',
-      'Nova AI Socratic Tutor 24/7',
+      'Nova AI — Your Cute & Warm Study Buddy 24/7',
       'Level Mastery Certificates',
       'Max 1 Class Change during active cycle'
     ],
@@ -7082,15 +7082,15 @@ const DEFAULT_CONFIG = {
       'Exclusive Gold Scholar Profile Badge & Frame',
       'Olympiad, NTSE & National Foundation Track',
       'Annual Master Certificate of Academic Excellence',
-      '24/7 Nova AI Socratic Tutor with Priority Pool',
+      '24/7 Cute & Warm Nova AI Study Buddy with Priority Pool',
       'Max 2 Class Changes during active cycle'
     ]
   },
   home: {
     heroTitle: 'Master Your School Curriculum with Adaptive AI Quizzes',
-    heroSubtitle: 'CBSE Classes 1 to 12. Instant step-by-step Nova AI guidance, verifiable certificates, and an earnable Study Coin economy.',
+    heroSubtitle: 'CBSE for Classes 1 to 10. Meet Nova AI, your cute & warm study buddy with gentle step-by-step guidance, verifiable certificates, and an earnable Study Coin economy.',
     announcementActive: true,
-    announcementText: '🚀 3,600+ CBSE Questions for Classes 1-12 live! Start free or unlock full Concept Booster access.',
+    announcementText: '🚀 3,600+ CBSE Questions for Classes 1-10 live! Start free or unlock full Concept Booster access.',
     statsStudents: '10,000+',
     statsQuizzes: '500,000+',
     statsPassRate: '99.4%',
@@ -7107,7 +7107,7 @@ const DEFAULT_CONFIG = {
   },
   ads: {
     mainHeading: 'Score 95%+ in School Exams Without Expensive Tuitions',
-    subHeading: 'CBSE Classes 1 to 12: Adaptive Daily Quizzes, 24/7 Nova AI Tutor & Real Study Coin Rewards.',
+    subHeading: 'CBSE Classes 1 to 10: Adaptive Daily Quizzes, Your Cute & Warm 24/7 Nova AI Study Buddy & Real Study Coin Rewards.',
     offerPriceInr: 49,
     originalPriceInr: 999,
     discountPercent: 95,
@@ -7126,7 +7126,13 @@ function sanitizeCmsBoardCopy(obj) {
         .replace(/CBSE,?\s*ICSE,?\s*and\s*Cambridge/gi, 'CBSE')
         .replace(/CBSE\s*(&|and|\/)\s*ICSE/gi, 'CBSE')
         .replace(/ICSE|IGCSE|Cambridge/gi, 'CBSE')
-    : v;
+        .replace(/Classes\s*1\s*(to|-|–)\s*12/gi, 'Classes 1$110')
+        .replace(/K-12/gi, 'Classes 1-10')
+        .replace(/Instant\s+Socratic\s+guidance/gi, 'Meet Nova AI, your cute & warm study buddy with gentle step-by-step guidance')
+        .replace(/Nova\s+AI\s+Socratic\s+Tutor/gi, 'Nova AI — Your Cute & Warm Study Buddy')
+        .replace(/Socratic\s+Nova\s+AI\s+Tutor/gi, 'Your Cute & Warm Nova AI Study Buddy')
+        .replace(/Socratic/gi, 'Warm Study Buddy')
+    : Array.isArray(v) ? v.map(cleanStr) : v;
   const out = {};
   for (const [k, v] of Object.entries(obj)) {
     out[k] = cleanStr(v);

@@ -806,7 +806,7 @@ function migrateFromJsonStore() {
           liteFeatures: [
             'Unlimited Quizzes & Adaptive Assessments',
             'Full Access to All 4 Progression Levels',
-            'Nova AI Socratic Tutor 24/7',
+            'Nova AI — Your Cute & Warm Study Buddy 24/7',
             'Level Mastery Certificates',
             'Max 1 Class Change during active cycle'
           ],
@@ -821,9 +821,9 @@ function migrateFromJsonStore() {
         }),
         cfg_home: JSON.stringify({
           heroTitle: 'Master Your School Curriculum with Adaptive AI Quizzes',
-          heroSubtitle: 'CBSE, ICSE & Cambridge IGCSE for Classes 1 to 12. Instant Socratic guidance, verifiable certificates, and an earnable Study Coin economy.',
+          heroSubtitle: 'CBSE for Classes 1 to 10. Meet Nova AI, your cute & warm study buddy with gentle step-by-step guidance, verifiable certificates, and an earnable Study Coin economy.',
           announcementActive: true,
-          announcementText: '🚀 3,600+ Questions across CBSE, ICSE, and Cambridge Classes 1-12 live! Unlimited Concept Booster pass included with every signup.',
+          announcementText: '🚀 3,600+ CBSE Questions for Classes 1-10 live! Unlimited Concept Booster pass included with every signup.',
           statsStudents: '10,000+',
           statsQuizzes: '500,000+',
           statsPassRate: '99.4%',
@@ -840,7 +840,7 @@ function migrateFromJsonStore() {
         }),
         cfg_ads: JSON.stringify({
           mainHeading: 'Score 95%+ in School Exams Without Expensive Tuitions',
-          subHeading: 'CBSE & ICSE Classes 1 to 12: Adaptive Daily Quizzes, 24/7 Socratic Nova AI Tutor & Real Study Coin Rewards.',
+          subHeading: 'CBSE Classes 1 to 10: Adaptive Daily Quizzes, Your Cute & Warm 24/7 Nova AI Study Buddy & Real Study Coin Rewards.',
           offerPriceInr: 49,
           originalPriceInr: 999,
           discountPercent: 95,
