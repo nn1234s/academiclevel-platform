@@ -49,6 +49,123 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'nova-math-renderer-friendly-study-buddy',
+    date: 'Dec 8, 2026',
+    readTime: '3 min read',
+    category: 'INNOVATIONS',
+    tag: 'Nova AI',
+    title: 'Nova AI Local Math Equation Processor & Cozy Study Buddy Refresh',
+    summary:
+      'Added a zero-dependency local MathMarkdown processor so Nova AI renders stacked fractions, roots, superscripts, and Greek symbols as real math equations instead of raw code — alongside a warmer Study Buddy tone for Classes 1–10.',
+    highlights: [
+      'Real stacked vertical fractions, square roots, exponents & subscripts in Nova AI chat',
+      'Clean formatting for inline ($...$) and display ($$...$$) equations with zero external bloat',
+      'Rebranded Nova AI copy across the platform as a warm, encouraging 24/7 Study Buddy'
+    ],
+    sections: [
+      {
+        heading: 'Real Math Equations, Zero External Bloat',
+        body: 'Previously, math responses in Nova AI displayed raw LaTeX tokens like \\frac and \\theta. Our new local MathMarkdown component parses display and inline math expressions directly in React — rendering stacked fractions, roots, powers, subscripts, and symbols cleanly on every device.'
+      },
+      {
+        heading: 'A Warmer Study Buddy Experience',
+        body: 'We updated homepage, pricing, and help copy to reflect Nova’s friendly Study Buddy personality for CBSE Classes 1–10.'
+      }
+    ],
+    ctaLabel: 'Chat with Nova',
+    ctaRoute: 'NOVA_AI',
+    icon: <Bot className="w-5 h-5 text-indigo-600" />,
+    accentBg: 'bg-indigo-50 border-indigo-200'
+  },
+  {
+    id: 'classes-1-10-focus-security-hardening',
+    date: 'Dec 8, 2026',
+    readTime: '4 min read',
+    category: 'UPDATES',
+    tag: 'Platform & Security',
+    title: 'CBSE Classes 1–10 Focus, Free Class 11–12 Migration & Security Hardening',
+    summary:
+      'AcademicLevel now focuses exclusively on CBSE Classes 1–10. Existing Class 11–12 students receive an official Mailbox notice & Dashboard banner to switch to Classes 1–10 free of charge or delete their account, alongside major API privacy fixes.',
+    highlights: [
+      'Automatic Mailbox update & Dashboard banner for all registered Class 11–12 students',
+      'Free-of-charge switch to any Class 1–10 (keeping Study Coins, streaks & active passes)',
+      'Closed unauthenticated PII & private message endpoints while keeping logins persistent via HMAC + Turso'
+    ],
+    sections: [
+      {
+        heading: 'Respectful Migration for Class 11–12 Scholars',
+        body: 'With AcademicLevel narrowing its syllabus depth to Classes 1–10, registered Class 11–12 students can either switch to any Class 1–10 free of charge (bypassing class-change limits) or permanently delete their account directly from the Dashboard or /delete-account.'
+      },
+      {
+        heading: 'Zero-Leak Privacy & Persistent Sessions',
+        body: 'We audited all API routes and enforced strict session verification on /auth/me, /student-packs/messages, /ai/quota, and /tournaments/sunday/status, disabled cross-IP account lookups, and added HMAC-SHA256 + Turso session persistence so logins survive every deploy.'
+      }
+    ],
+    ctaLabel: 'Open Dashboard',
+    ctaRoute: 'DASHBOARD',
+    icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
+    accentBg: 'bg-emerald-50 border-emerald-200'
+  },
+  {
+    id: 'digital-rewards-sunday-tournaments-quiz-fixes',
+    date: 'Dec 6, 2026',
+    readTime: '5 min read',
+    category: 'INNOVATIONS',
+    tag: 'Rewards & Quizzes',
+    title: 'Instant Digital Rewards Store, Sunday Mega-Tournament & Quiz/Duel Grading Fixes',
+    summary:
+      'Replaced physical rewards with instant zero-shipping digital perks, launched the Sunday-Only Class-Wise All-India Mock Test, fixed Battle Arena & chapter quiz grading, and locked every quiz to 5 topic-isolated questions.',
+    highlights: [
+      'New Store Perks: 24-Hour Pro Pass (2,000c), 30-Min 2x Coin Booster (1,000c), Profile Frames & Titles',
+      'Tiered Gold & Platinum Subject Mastery Certificates verifiable on /verify',
+      'Sunday-Only Class-Wise Mega-Tournament (100c entry, 1,500 / 800 / 400 Coin Top-3 pot)',
+      'Server-verified Battle Arena grading, reliable async Study Coin credits & strict chapter isolation'
+    ],
+    sections: [
+      {
+        heading: 'Instant Digital Rewards & Sunday Mock Tests',
+        body: 'Students can now burn Study Coins on a 24-Hour Pro Pass, a 30-Minute 2x Coin Booster before study sprints, animated Profile Frames and Titles, Tiered Mastery Certificates, and Sunday-only class-wise Mock Tests.'
+      },
+      {
+        heading: 'Reliable Coins, Battle Arena Grading & Clean Chapters',
+        body: 'Battle Arena (QuizDuelArena) now grades answers against the server bank, QuizEngine awaits server coin credits before refreshing balances, every quiz serves 5 questions, and Addition/Subtraction chapters never mix.'
+      }
+    ],
+    ctaLabel: 'Visit Rewards Store',
+    ctaRoute: 'GIFT_STORE',
+    icon: <Coins className="w-5 h-5 text-amber-600" />,
+    accentBg: 'bg-amber-50 border-amber-200'
+  },
+  {
+    id: 'brand-refresh-support-hub-school-acodes',
+    date: 'Dec 2, 2026',
+    readTime: '4 min read',
+    category: 'UPDATES',
+    tag: 'Brand & Schools',
+    title: 'A✦ Brand Refresh, In-Site Help Center & Real School A-Code Analytics',
+    summary:
+      'Rolled out the new A✦ AcademicLevel logo and favicon site-wide, launched our dedicated Help Center and ZingQuark Support Widget, and upgraded School Portal A-Codes with real student quiz analytics.',
+    highlights: [
+      'New A✦ AcademicLevel brand badge and favicon across the app',
+      'Dedicated Help Center (/help/helprotocol/zingquark/help.html) & 24/7 ZingQuark Support Widget',
+      'Real teacher A-Code analytics & seamless /redeemsc/student/panel voucher activation'
+    ],
+    sections: [
+      {
+        heading: 'Unified Support & Brand Identity',
+        body: 'Students and parents now have one-tap access to our Help Center and ZingQuark Support Widget right from the Landing Page and Student Dashboard.'
+      },
+      {
+        heading: 'School & Partner A-Code Analytics',
+        body: 'Teachers and partners can generate A-Codes, share them in one tap, and track real quiz performance from students who redeemed their vouchers.'
+      }
+    ],
+    ctaLabel: 'Explore Courses',
+    ctaRoute: 'COURSES',
+    icon: <Sparkles className="w-5 h-5 text-violet-600" />,
+    accentBg: 'bg-violet-50 border-violet-200'
+  },
+  {
     id: 'chapters-5q-top5-league-bonus',
     date: 'Nov 26, 2026',
     readTime: '4 min read',
@@ -56,7 +173,7 @@ const BLOG_POSTS: BlogPost[] = [
     tag: 'Curriculum & Leagues',
     title: '5-Question Chapter Quizzes, Expanded Chapters & Top-5 League +50 Coin Bonus',
     summary:
-      'Upgraded chapter quizzes from 3 to 5 questions, expanded chapter counts across Classes 1–12 to match our 3,600-question bank (15 chapters/subject for Classes 1–10; 10 chapters/subject for Classes 11–12), and added a +50 Study Coin Top-5 League reward.',
+      'Upgraded chapter quizzes from 3 to 5 questions, expanded chapter counts across Classes 1–10 to match our 3,000-question bank (15 chapters/subject for Classes 1–10; 10 chapters/subject for Classes 11–12), and added a +50 Study Coin Top-5 League reward.',
     highlights: [
       'Classes 1–10: 15 chapters × 5 questions = 75 questions per subject',
       'Classes 11–12: 10 chapters × 5 questions = 50 questions per subject',
@@ -65,7 +182,7 @@ const BLOG_POSTS: BlogPost[] = [
     ],
     sections: [
       {
-        heading: 'Matching Chapters to Our 3,600-Question Bank',
+        heading: 'Matching Chapters to Our 3,000-Question Bank',
         body: 'Previously, each chapter quiz was capped at 3 questions and subjects had fewer chapter cards than their question pool supported. Now every chapter quiz delivers 5 focused questions: Classes 1–10 expand to 15 chapters per subject (75 questions), and Classes 11–12 expand to 10 chapters per subject (50 questions) — giving every learner complete 300-question coverage per class.'
       },
       {
@@ -84,11 +201,11 @@ const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     category: 'UPDATES',
     tag: 'Question Bank',
-    title: 'Master Question Bank Upgrade: 3,600 Curated 4-Option MCQs (Classes 1–12)',
+    title: 'Master Question Bank Upgrade: 3,000 Curated 4-Option MCQs (Classes 1–10)',
     summary:
-      'Imported the new Master Question Bank & Curriculum Blueprint across Classes 1–12 with curated 4-option MCQs, verified answer keys, topic tags, and step-by-step explanations.',
+      'Imported the new Master Question Bank & Curriculum Blueprint across Classes 1–10 with curated 4-option MCQs, verified answer keys, topic tags, and step-by-step explanations.',
     highlights: [
-      '300 curated questions per class across CBSE Classes 1–12 (3,600 total)',
+      '300 curated questions per class across CBSE Classes 1–10 (3,000 total)',
       '100% verified 4 distinct options, exact answer keys, and explanations',
       'Synced into both curatedQuestionBank.json and SQLite question_bank',
       'Validated automatically in CI with zero duplicate options or missing keys'
@@ -96,11 +213,11 @@ const BLOG_POSTS: BlogPost[] = [
     sections: [
       {
         heading: 'Why We Upgraded to Curated 4-Option MCQs',
-        body: 'Earlier question bank imports relied on automated distractor generation for some items when only the answer text was available. While that worked as a baseline, great multiple-choice practice depends on realistic, pedagogically sound distractors that reflect actual student misconceptions — like off-by-one arithmetic errors, sign flips, or closely related scientific terms. With the new Master Question Bank & Curriculum Blueprint, every single question from Class 1 to Class 12 now ships with four hand-curated, distinct options (A, B, C, and D), an exact verified answer key, and a clear explanation.'
+        body: 'Earlier question bank imports relied on automated distractor generation for some items when only the answer text was available. While that worked as a baseline, great multiple-choice practice depends on realistic, pedagogically sound distractors that reflect actual student misconceptions — like off-by-one arithmetic errors, sign flips, or closely related scientific terms. With the new Master Question Bank & Curriculum Blueprint, every single question from Class 1 to Class 10 now ships with four hand-curated, distinct options (A, B, C, and D), an exact verified answer key, and a clear explanation.'
       },
       {
         heading: 'Class-Wise & Subject-Wise Coverage Across CBSE',
-        body: 'Every grade receives balanced, age-appropriate depth. Classes 1 through 10 include 75 questions per subject across Mathematics, Science / EVS, Social Science / General Knowledge, and English — totaling 300 questions per class. For senior secondary students in Classes 11 and 12, the bank expands to stream-specific subjects: Mathematics, Physics, Chemistry, Biology, English, and Integrated Humanities (50 questions per subject, 300 per class). Altogether, 3,600 curated MCQs are immediately available across Foundation, Concept, Exam Ready, and Olympiad levels.'
+        body: 'Every grade receives balanced, age-appropriate depth. Classes 1 through 10 include 75 questions per subject across Mathematics, Science / EVS, Social Science / General Knowledge, and English — totaling 300 questions per class. For senior secondary students in Classes 11 and 12, the bank expands to stream-specific subjects: Mathematics, Physics, Chemistry, Biology, English, and Integrated Humanities (50 questions per subject, 300 per class). Altogether, 3,000 curated MCQs are immediately available across Foundation, Concept, Exam Ready, and Olympiad levels.'
       },
       {
         heading: 'How Explanations Turn Practice Into Mastery',
@@ -142,7 +259,7 @@ const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: 'Strict Child-Safe Boundaries & Zero Chat Upsells',
-        body: 'Because AcademicLevel serves students from Class 1 to Class 12, fun never comes at the expense of safety. Nova keeps every conversation strictly platonic and age-appropriate, steers personal off-topic prompts cheerfully back to study goals, and never pushes paid subscription upsells inside the tutor chat. Learning help stays focused 100% on the student.'
+        body: 'Because AcademicLevel serves students from Class 1 to Class 10, fun never comes at the expense of safety. Nova keeps every conversation strictly platonic and age-appropriate, steers personal off-topic prompts cheerfully back to study goals, and never pushes paid subscription upsells inside the tutor chat. Learning help stays focused 100% on the student.'
       },
       {
         heading: 'Resilient Live + Offline Architecture',
@@ -262,7 +379,7 @@ const BLOG_POSTS: BlogPost[] = [
     tag: 'UI & Curriculum',
     title: 'Child-Friendly Rounded UI, 100% CBSE Focus & Popup Checkout',
     summary:
-      'Softened the interface with kid-friendly rounded geometry, unified every page around CBSE Classes 1–12, and streamlined Special ₹49 into a responsive popup checkout.',
+      'Softened the interface with kid-friendly rounded geometry, unified every page around CBSE Classes 1–10, and streamlined Special ₹49 into a responsive popup checkout.',
     highlights: [
       'Friendly rounded cards and buttons designed for young learners',
       'Consistent CBSE-only curriculum across homepage, ads, and CMS',
@@ -276,7 +393,7 @@ const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: 'Unified 100% CBSE Curriculum Messaging',
-        body: 'To eliminate confusion for parents and students, we cleaned up stale multi-board references across the homepage, ad landing pages, and cached CMS defaults so AcademicLevel clearly presents its focused CBSE Classes 1–12 curriculum and single CBSE board selector.'
+        body: 'To eliminate confusion for parents and students, we cleaned up stale multi-board references across the homepage, ad landing pages, and cached CMS defaults so AcademicLevel clearly presents its focused CBSE Classes 1–10 curriculum and single CBSE board selector.'
       },
       {
         heading: 'Streamlined Popup Checkout on Special ₹49',
@@ -292,9 +409,9 @@ const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     category: 'INNOVATIONS',
     tag: 'Question Bank',
-    title: '3,600+ CBSE Question Bank with Offline-First SQLite Engine',
+    title: '3,000+ CBSE Question Bank with Offline-First SQLite Engine',
     summary:
-      'Every CBSE Class 1–12 subject is backed by a structured MCQ bank with step-by-step explanations, hints, and instant SQLite + offline fallback retrieval.',
+      'Every CBSE Class 1–10 subject is backed by a structured MCQ bank with step-by-step explanations, hints, and instant SQLite + offline fallback retrieval.',
     highlights: [
       'Class-wise and chapter-wise progression across Foundation, Mastery, and Exam levels',
       'Built-in question bank integrity validator in CI',
@@ -307,12 +424,12 @@ const BLOG_POSTS: BlogPost[] = [
         body: 'Many students practice on shared family phones or variable 4G connections. Waiting several seconds between every quiz question breaks focus. AcademicLevel combines an indexed SQLite question_bank table on the server with a bundled offline fallback bank on the client.'
       },
       {
-        heading: 'Structured Mastery Levels (Class 1 to Class 12)',
+        heading: 'Structured Mastery Levels (Class 1 to Class 10)',
         body: 'Instead of dumping random questions into one giant list, every subject is organized into progressive tiers — Foundation, Concept, Exam Ready, and Olympiad — so beginners build confidence first before tackling multi-step board and competitive problems.'
       },
       {
         heading: 'Hints, Explanations & Integrity Guarantees',
-        body: 'Every question includes a conceptual hint before submission and a detailed explanation afterward. Automated CI scripts verify all 3,600+ records on every commit so students never encounter broken options or missing answers.'
+        body: 'Every question includes a conceptual hint before submission and a detailed explanation afterward. Automated CI scripts verify all 3,000+ records on every commit so students never encounter broken options or missing answers.'
       }
     ],
     ctaLabel: 'Browse Question Bank',
@@ -590,7 +707,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBack, onNavigate, initialP
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
           Click any post below to open the full article covering our latest updates, Nova AI Study Buddy,
-          3,600+ CBSE Question Bank, Study Coins, Quiz Duels, and verifiable certificates.
+          3,000+ CBSE Question Bank, Study Coins, Quiz Duels, and verifiable certificates.
         </p>
         {onNavigate && (
           <div className="pt-1 flex flex-wrap gap-2.5">
