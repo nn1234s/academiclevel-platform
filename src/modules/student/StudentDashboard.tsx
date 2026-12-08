@@ -8,6 +8,7 @@ import { CurriculumService } from '../../services/curriculumService';
 import { CLASS_THEMES, getClassTheme } from '../../core/theme/classThemes';
 import { ClassSwitcherBar } from '../shared/ClassSwitcherBar';
 import { StudyCoinIcon } from '../shared/StudyCoinIcon';
+import { ProfileAvatar } from '../shared/ProfileAvatar';
 import { WorldwideScholarships } from './WorldwideScholarships';
 import { LeoStickerBookModal, ALL_STICKERS } from './LeoStickerBookModal';
 import { CadetLogbookModal, ALL_CADET_STAMPS } from './CadetLogbookModal';
@@ -345,9 +346,19 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               )}
             </div>
 
-            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black mt-1.5 sm:mt-2 leading-tight drop-shadow-sm">
-              {isHinglish ? 'Wapas Swagat Hai' : 'Welcome back'}, {learner.fullName.split(' ')[0]}! {theme.mascot.emoji}
-            </h1>
+            <div className="flex items-center space-x-3.5 mt-1.5 sm:mt-2">
+              <ProfileAvatar learner={learner} sizeClass="w-12 h-12 sm:w-14 sm:h-14 shrink-0" textClass="text-lg sm:text-xl" roundedClass="rounded-2xl" />
+              <div>
+                <h1 className="text-xl sm:text-3xl lg:text-4xl font-black leading-tight drop-shadow-sm">
+                  {isHinglish ? 'Wapas Swagat Hai' : 'Welcome back'}, {learner.fullName.split(' ')[0]}! {theme.mascot.emoji}
+                </h1>
+                {learner.activeTitle && (
+                  <span className="inline-flex items-center mt-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-xs">
+                    ✦ {learner.activeTitle}
+                  </span>
+                )}
+              </div>
+            </div>
 
             <p className="text-xs sm:text-sm text-white/95 mt-1.5 sm:mt-2 leading-relaxed max-w-xl font-medium">
               &quot;{theme.motto}&quot;

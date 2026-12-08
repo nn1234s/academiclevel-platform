@@ -83,11 +83,11 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
 
   const frameRing =
     learner.avatarFrame === 'frame:aurora'
-      ? 'ring-2 ring-indigo-400 ring-offset-2 animate-pulse'
+      ? 'ring-[3px] ring-indigo-500 ring-offset-2 shadow-[0_0_12px_rgba(99,102,241,0.75)] animate-pulse'
       : learner.avatarFrame === 'frame:crown'
-      ? 'ring-2 ring-amber-400 ring-offset-2 shadow-amber-400/50'
+      ? 'ring-[3px] ring-amber-400 ring-offset-2 shadow-[0_0_14px_rgba(251,191,36,0.85)]'
       : learner.avatarFrame === 'frame:cyber'
-      ? 'ring-2 ring-cyan-400 ring-offset-2 animate-pulse shadow-cyan-400/50'
+      ? 'ring-[3px] ring-cyan-400 ring-offset-2 shadow-[0_0_14px_rgba(34,211,238,0.85)] animate-pulse'
       : '';
 
   if (localPhoto) {

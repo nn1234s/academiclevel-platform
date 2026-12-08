@@ -1219,6 +1219,11 @@ export const App: React.FC = () => {
                     <span className="hidden xl:inline truncate max-w-[90px]">
                       {currentLearner?.fullName.split(' ')[0]}
                     </span>
+                    {currentLearner?.activeTitle && (
+                      <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-black uppercase tracking-tight shrink-0">
+                        {currentLearner.activeTitle}
+                      </span>
+                    )}
                   </button>
 
                   {/* Logout Button */}

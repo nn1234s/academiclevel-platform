@@ -49,6 +49,30 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'profile-frames-titles-navbar-dashboard-dec8',
+    date: 'Dec 8, 2026',
+    readTime: '2 min read',
+    category: 'UPDATES',
+    tag: 'Profile Cosmetics',
+    title: 'Equipped Profile Frames & Prestige Titles Now Flex on Navbar & Dashboard',
+    summary:
+      'Equipped titles (like NCERT Legend, Board Topper, Physics Wizard) now display directly next to your name in the top navbar and Dashboard hero, alongside stronger glowing avatar frame borders.',
+    highlights: [
+      'Equipped Title badge visible in the top-right Profile pill and Dashboard hero',
+      'Enhanced Aurora Pulse, Golden Crown, and Cyber Neon avatar frame glow rings'
+    ],
+    sections: [
+      {
+        heading: 'Show Off Your Cosmetics Everywhere',
+        body: 'Unlocked Titles and Avatar Frames from the Digital Rewards Store now appear right in your navbar profile pill and Student Dashboard header immediately upon equipping.'
+      }
+    ],
+    ctaLabel: 'Visit Rewards Store',
+    ctaRoute: 'GIFT_STORE',
+    icon: <Award className="w-5 h-5 text-amber-600" />,
+    accentBg: 'bg-amber-50 border-amber-200'
+  },
+  {
     id: 'tiered-certificate-redemption-fix-dec8',
     date: 'Dec 8, 2026',
     readTime: '2 min read',
