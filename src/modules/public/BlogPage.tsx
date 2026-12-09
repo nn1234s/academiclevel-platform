@@ -50,6 +50,30 @@ interface BlogPost {
 
 const BLOG_POSTS: BlogPost[] = [
   {
+    id: 'official-nova-logo-dec9',
+    date: 'Dec 9, 2026',
+    readTime: '1 min read',
+    category: 'INNOVATIONS',
+    tag: 'Nova AI',
+    title: 'Official Nova AI Cosmic N✦ Logo Live Across Chat & UI',
+    summary:
+      'Updated Nova’s avatar in Nova AI chat and across the platform to the official cosmic N✦ Nova AI logo.',
+    highlights: [
+      'Official Nova AI logo added at /nova-logo.jpg',
+      'Live in Nova AI header and every Nova Study Buddy chat bubble'
+    ],
+    sections: [
+      {
+        heading: 'Official Nova Identity',
+        body: 'Nova AI now displays the official glowing cosmic N✦ emblem across the Study Buddy interface.'
+      }
+    ],
+    ctaLabel: 'Chat with Nova',
+    ctaRoute: 'NOVA_AI',
+    icon: <NovaBuddyIcon className="w-5 h-5" />,
+    accentBg: 'bg-indigo-50 border-indigo-200'
+  },
+  {
     id: 'nova-cute-study-buddy-mascot-dec9',
     date: 'Dec 9, 2026',
     readTime: '1 min read',
