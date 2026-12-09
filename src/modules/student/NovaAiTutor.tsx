@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Board, Grade, Learner, Question } from '../../core/types';
 import { NovaAiService, NovaMessage, StudentAiQuota } from '../../services/novaAiService';
 import { MathMarkdown } from '../shared/MathMarkdown';
+import { NovaBuddyIcon } from '../shared/NovaBuddyIcon';
 import {
   Sparkles,
   Send,
@@ -601,14 +602,14 @@ export const NovaAiTutor: React.FC<NovaAiTutorProps> = ({
       <div className="bg-slate-50 p-3 sm:p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center justify-between sm:justify-start space-x-2.5 sm:space-x-3 min-w-0">
           <div className="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
-              <Bot className="w-5 h-5" />
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-100 via-orange-50 to-rose-100 border border-amber-200 flex items-center justify-center shadow-sm shrink-0">
+              <NovaBuddyIcon className="w-8 h-8" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <h3 className="font-bold text-sm text-slate-900 flex items-center gap-1">
                   <span>Nova</span>
-                  <span className="text-[10px] sm:text-[11px] font-normal text-slate-500 hidden xs:inline">• AI Study Helper</span>
+                  <span className="text-[10px] sm:text-[11px] font-medium text-amber-700 hidden xs:inline">• Your Study Buddy</span>
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
                   Class {grade} {board}
@@ -621,7 +622,7 @@ export const NovaAiTutor: React.FC<NovaAiTutorProps> = ({
               </div>
               <p className="text-[10px] sm:text-[11px] text-slate-500 flex items-center space-x-1.5 mt-0.5 truncate">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0" />
-                <span className="truncate">Step-by-step syllabus & exam tutor</span>
+                <span className="truncate">Friendly study buddy • Always here to help ✨</span>
               </p>
             </div>
           </div>
@@ -778,10 +779,10 @@ export const NovaAiTutor: React.FC<NovaAiTutorProps> = ({
               className={`w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 text-xs ${
                 msg.sender === 'STUDENT'
                   ? 'bg-indigo-600 text-white shadow-md'
-                  : 'bg-indigo-100 text-indigo-700 border border-indigo-200'
+                  : 'bg-amber-50 border border-amber-200'
               }`}
             >
-              {msg.sender === 'STUDENT' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+              {msg.sender === 'STUDENT' ? <User className="w-4 h-4" /> : <NovaBuddyIcon className="w-6 h-6" />}
             </div>
 
             <div

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { NovaBuddyIcon } from '../shared/NovaBuddyIcon';
 import {
   Sparkles,
   BookOpen,
@@ -48,6 +49,30 @@ interface BlogPost {
 }
 
 const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'nova-cute-study-buddy-mascot-dec9',
+    date: 'Dec 9, 2026',
+    readTime: '1 min read',
+    category: 'INNOVATIONS',
+    tag: 'Nova Study Buddy',
+    title: 'Meet Nova’s New Cute Study Buddy Mascot (Goodbye Robot Icon!)',
+    summary:
+      'Replaced the cold robot icon in Nova AI chat with a custom, warm Study Buddy mascot avatar and friendly subtitle so learning feels welcoming for Classes 1–10.',
+    highlights: [
+      'Custom NovaBuddyIcon mascot in Nova AI header and every chat bubble',
+      'Warm, friendly Study Buddy subtitle and visual tone'
+    ],
+    sections: [
+      {
+        heading: 'A Friendlier Look for Nova',
+        body: 'Nova is meant to feel like a warm, encouraging study buddy rather than a cold robot — now reflected directly in Nova’s mascot avatar and chat UI.'
+      }
+    ],
+    ctaLabel: 'Chat with Nova',
+    ctaRoute: 'NOVA_AI',
+    icon: <NovaBuddyIcon className="w-5 h-5" />,
+    accentBg: 'bg-amber-50 border-amber-200'
+  },
   {
     id: 'quiz-instant-leave-button-dec8',
     date: 'Dec 8, 2026',
